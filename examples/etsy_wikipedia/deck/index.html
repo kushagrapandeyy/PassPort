@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport · Etsy filing study</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--muted); font-size: 14px; line-height: 1.5; }
+code { font: 400 0.9em var(--font-mono); padding: 1px 5px; border-radius: 2px; background: var(--muted); border: 1px solid var(--border); }
+
+.stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 20px; container-type: size; }
+.deck { position: relative; width: min(100cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; }
+.slide {
+  position: absolute; inset: 0; display: none; flex-direction: column;
+  padding: 6.5% 7%; border: 1px solid var(--border); border-radius: 6px; background: var(--background);
+  font-size: clamp(11px, 1.9cqw, 22px); container-type: inline-size;
+}
+.slide.is-active { display: flex; }
+.eyebrow { align-self: flex-start; margin: 0 0 0.9em !important; padding: 0.2em 0.5em; border-radius: 2px; background: var(--muted); color: var(--muted-foreground); font: 500 0.6em/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.slide h1 { margin: auto 0 0.4em; font-size: 2.6em; line-height: 1.08; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+.slide h2 { margin: 0 0 0.8em; font-size: 1.6em; line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.slide p { margin: 0; max-width: 42em; text-wrap: pretty; }
+.lede { color: var(--muted-foreground); font-size: 1.05em; }
+.byline { max-width: none !important; margin-top: auto !important; padding-top: 1.2em; border-top: 1px solid var(--border); color: var(--muted-foreground); font-size: 0.75em; }
+
+.points { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.7em; }
+.points li { position: relative; padding-left: 1.3em; text-wrap: pretty; }
+.points li::before { content: ""; position: absolute; left: 0.1em; top: 0.62em; width: 0.35em; height: 0.35em; background: var(--faint); }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; overflow: hidden; border: 1px solid var(--border); border-radius: 4px; }
+.card + .card { border-left: 1px solid var(--border); }
+.card h3 { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: 0.45em 0.9em; background: var(--muted); border-bottom: 1px solid var(--border); font-size: 0.75em; font-weight: 500; }
+.card .points { gap: 0; font: 0.8em/1.4 var(--font-mono); }
+.card .points li { padding: 0.65em 0.9em; }
+.card .points li + li { border-top: 1px solid var(--border); }
+.card .points li::before { display: none; }
+.card .points code { padding: 0; border: 0; background: none; font-size: 1em; }
+.card.is-new .points li::after { content: "+"; float: right; color: var(--git-green); }
+.tag { padding: 0.15em 0.45em; border-radius: 2px; background: color-mix(in oklab, var(--git-green) 14%, transparent); color: var(--git-green); font: 500 0.8em/1.4 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+
+.slide .callout { margin-top: auto; padding: 0.8em 1.1em; border: 1px solid var(--border); border-left: 2px solid var(--highlight-foreground); border-radius: 4px; background: var(--highlight); color: var(--highlight-foreground); font-size: 0.85em; }
+
+nav { flex: none; display: flex; align-items: center; justify-content: center; gap: 0; padding: 0 20px 16px; color: var(--muted-foreground); font: 400 12px/1 var(--font-mono); }
+nav > button, nav > span, nav > .dots { height: 30px; border: 1px solid var(--border); background: var(--background); }
+nav > * + * { margin-left: -1px; }
+nav > :first-child { border-radius: 4px 0 0 4px; }
+nav > :last-child { border-radius: 0 4px 4px 0; }
+nav > span { display: grid; place-items: center; padding: 0 12px; color: var(--muted-foreground); }
+nav > .dots { align-items: center; padding: 0 12px; }
+nav > button { width: 30px; color: var(--foreground); font: 500 14px/1 var(--font-sans); cursor: pointer; }
+nav > button:hover:not(:disabled) { background: var(--accent); }
+nav > button:disabled { color: var(--faint); cursor: default; }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 1px; background: var(--border); cursor: pointer; }
+.dots button[aria-current="true"] { background: var(--foreground); }
+ 
+:root{--muted:#e7e8dd;--border:#bec4b5;--background:#faf8ee;--foreground:#162e23;--muted-foreground:#475a4d;--font-mono:ui-monospace,Menlo,monospace}
+body{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--foreground)}
+.slide{padding:5% 6%;border-radius:2px;justify-content:center}
+.slide h1,.slide h2,.big,.number{font-family:Georgia,serif;font-weight:400}
+.slide h1{font-size:3.25em;margin:.35em 0}
+.slide h2{font-size:2.15em;margin:.3em 0 .6em}
+.slide:first-child{background:#163929;color:#fbf7e7}
+.slide:first-child .lede,.slide:first-child .byline{color:#dbe9d8}
+.eyebrow{background:none;padding:0;letter-spacing:.12em}
+.slide:first-child .eyebrow{color:#c4daa8}
+.rule{border-top:2px solid #788776;margin:1em 0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin:.6em 0 1em}
+.metrics>div{border-top:2px solid #447555;padding-top:.6em}
+.number{display:block;font-size:2.35em;line-height:1.15;color:#285a3e}
+label,small{display:block;font-size:.77em}
+.bar{height:.78em;background:#306044;margin:.2em 0 .7em}
+.bar.second{width:92.05%;background:#b56b46}
+.big{font-size:2.4em;line-height:1.2}
+pre{background:#173729;color:#f5f6e8;padding:1em;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85em}
+@media(max-width:650px){.stage{padding:7px}.deck{aspect-ratio:auto;width:100%;height:100%}.slide{font-size:clamp(14px,3.8vw,19px);overflow:auto}.metrics{grid-template-columns:1fr}.number{font-size:1.8em}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="deck" data-auto="deck">
+<section class="slide"><p class="eyebrow">Passport / Phase 01</p><h1>Etsy revenue,<br>as filed.</h1><p class="lede">What could an analyst have known about Q3 2025, and when?</p><p class="byline">SEC EDGAR filing study · December 2026</p></section><section class="slide"><p class="eyebrow">The filing comparison</p><h2>Etsy reported two figures for the same quarter.</h2><label>October 2025 filing · originally reported</label><b>$678.026 million</b><div class="bar"></div><label>October 2026 filing · continuing operations comparison</label><b>$624.153 million</b><div class="bar second"></div><p>The later presentation reduced the comparison figure by $53.873 million.</p><p class="byline">Source · Etsy Forms 10-Q for the quarters ended September 30, 2025 and 2026</p></section><section class="slide"><p class="eyebrow">Point-in-time evidence</p><h2>When could a forecast use each figure?</h2><div class="metrics"><div><small>Fiscal period ends</small><strong>Sep 30, 2025</strong><p>Both figures describe this quarter.</p></div><div><small>First vintage usable</small><strong>Oct 30, 2025</strong><p>$678.026m enters the eligible history.</p></div><div><small>Later vintage usable</small><strong>Oct 29, 2026</strong><p>$624.153m becomes eligible.</p></div></div><p class="byline">Passport models usability at midnight Eastern on the next business day after SEC acceptance.</p></section><section class="slide"><p class="eyebrow">Collection coverage</p><h2>One Etsy retrieval spanned 51 fiscal quarters.</h2><div class="metrics"><div><span class="number">129/129</span>source facts matched a filing timestamp</div><div><span class="number">72</span>reported quarterly vintages</div><div><span class="number">43</span>derived Q4 vintages</div></div><p>Each vintage preserves a filing version. Each derived Q4 records the annual and nine-month inputs used to calculate it.</p><p class="byline">Scope · USD revenue facts retained from annual and quarterly filings and their amendments</p></section><section class="slide"><p class="eyebrow">Filing spot check</p><h2>The Q3 2026 value matches the income statement.</h2><div class="big">$692.469 million</div><div class="rule"></div><p>Etsy reported 692,469 in thousands of dollars. Passport stored 692,469,000 USD and joined the fact to its submission using the accession number.</p><p class="byline">Etsy Form 10-Q · 0001370637-26-000092 · accepted October 28, 2026</p></section><section class="slide"><p class="eyebrow">Explore the evidence</p><h2>Inspect both vintages offline.</h2><pre>.venv/bin/passport vintages edgar:ETSY:revenue \
+  --project .context/etsy --period-end 2025-09-30</pre><p>Each row shows the filing accession, acceptance time, modeled usable time and raw retrieval ID.</p><p class="byline">Next research question · Can Wikipedia pageviews improve on a seasonal baseline?</p></section>  </div>
+</main>
+<nav>
+  <button type="button" data-auto="prev" aria-label="Previous slide">‹</button>
+  <div class="dots" data-auto="dots"></div>
+  <span data-auto="count"></span>
+  <button type="button" data-auto="next" aria-label="Next slide">›</button>
+</nav>
+
+<script type="module">
+const auto = (name) => document.querySelector(`[data-auto="${name}"]`);
+const slides = [...auto("deck").querySelectorAll(".slide")];
+const dots = slides.map((_, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.setAttribute("aria-label", `Slide ${i + 1}`);
+  b.addEventListener("click", () => show(i));
+  auto("dots").append(b);
+  return b;
+});
+let current = 0;
+function show(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, j) => s.classList.toggle("is-active", j === current));
+  dots.forEach((d, j) => d.setAttribute("aria-current", String(j === current)));
+  auto("count").textContent = `${current + 1} / ${slides.length}`;
+  auto("prev").disabled = current === 0;
+  auto("next").disabled = current === slides.length - 1;
+}
+auto("prev").addEventListener("click", () => show(current - 1));
+auto("next").addEventListener("click", () => show(current + 1));
+addEventListener("keydown", (e) => {
+  if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); show(current + 1); }
+  if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); show(current - 1); }
+  if (e.key === "Home") show(0);
+  if (e.key === "End") show(slides.length - 1);
+});
+show(Number(new URLSearchParams(location.search).get("slide") ?? 1) - 1);
+</script>
+</body>
+</html>

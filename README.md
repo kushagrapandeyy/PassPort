@@ -3,6 +3,8 @@
 A Python library and CLI for evaluating alternative-data signals with declared
 provenance, point-in-time data and out-of-sample comparisons.
 
+Read the [product brief](docs/product.md) for the intended user experience and release criteria, and the [fintech research](docs/fintech-research.md) for comparable tools and pilot use cases.
+
 **Current stage.** Initialize a project, fetch SEC financial facts, inspect their filing
 vintages offline, and check provenance declarations. The research engine and Wikimedia
 connector are planned in the [roadmap](docs/roadmap.md).
