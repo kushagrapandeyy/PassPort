@@ -21,6 +21,15 @@ passport pull ETSY --inspection
 
 The command creates the project, resolves Etsy's SEC identifier, and prints the completed bundle directory. Add `--article Etsy` to collect Wikipedia pageviews for the latest fiscal quarter available at the cutoff. Use `--as-of 2026-01-01T00:00:00Z` to reproduce the historical selection. Inspection bundles include unsigned-source findings. Once the source declarations and required reviews are complete, use `passport pull ETSY` for a declared feed.
 
+## Markdown, JSON and MCP
+
+Install the optional server with `python -m pip install '.[mcp]'`. Use
+`passport pull ETSY --inspection --format md > revenue.md` for a readable table,
+or `--format json` for structured records. An MCP host can launch
+`passport-mcp --project /absolute/path/to/research` and call the `observations` tool.
+See the [installation and MCP guide](docs/install-and-mcp.md) for download options,
+host configuration, and an example fiscal-period query.
+
 ## Use from Python
 
 ```python

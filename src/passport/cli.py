@@ -1,5 +1,7 @@
 """Local bootstrap and provenance checks. Research execution is not implemented yet."""
 
+import json
+from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
 
@@ -208,6 +210,12 @@ def csv_snapshot(
     typer.echo(f"Imported {count} observations. Series prefix: csv:{source}:")
 
 
+class OutputFormat(StrEnum):
+    path = "path"
+    json = "json"
+    md = "md"
+
+
 @app.command()
 def pull(
     ticker: Annotated[str, typer.Argument(help="SEC ticker symbol, e.g. ETSY.")],
@@ -222,6 +230,9 @@ def pull(
     project: Annotated[Path, typer.Option(help="Project directory; created if needed.")] = Path(
         "."
     ),
+    output_format: Annotated[
+        OutputFormat, typer.Option("--format", help="Output to stdout.")
+    ] = OutputFormat.path,
     inspection: Annotated[bool, typer.Option(help="Write a labeled inspection bundle.")] = False,
 ) -> None:
     """Fetch eligible financial history and print the completed bundle's absolute path."""
@@ -238,7 +249,12 @@ def pull(
             out=out,
             inspection=inspection,
         )
+        if output_format == OutputFormat.json:
+            typer.echo(json.dumps(feed.to_dict(), allow_nan=False))
+        elif output_format == OutputFormat.md:
+            typer.echo(feed.to_markdown(), nl=False)
+        else:
+            typer.echo(feed.directory)
     except (OSError, ValueError, KeyError, TypeError, duckdb.Error, yaml.YAMLError) as exc:
         typer.echo(f"Pull failed: {exc}", err=True)
         raise typer.Exit(1) from exc
-    typer.echo(feed.directory)

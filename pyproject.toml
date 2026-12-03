@@ -20,7 +20,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+mcp = ["mcp>=1.25,<2"]
 dev = [
+  "mcp>=1.25,<2",
   "build>=1.2,<2",
   "hypothesis>=6.120,<7",
   "mypy>=1.14,<2",
@@ -31,6 +33,7 @@ dev = [
 
 [project.scripts]
 passport = "passport.cli:app"
+passport-mcp = "passport.mcp_server:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/passport"]
