@@ -11,7 +11,9 @@ from typing import Any
 from passport.render import read_bundle
 
 
-def reconcile(extract: str | Path, bundle: str | Path) -> dict[str, Any]:
+def reconcile(
+    extract: str | Path, bundle: str | Path, *, expected_series: str | None = None
+) -> dict[str, Any]:
     """Check the submitted rows only. Report exact differences in the supplied unit."""
     snapshot = read_bundle(bundle)
     reference = {
@@ -36,6 +38,8 @@ def reconcile(extract: str | Path, bundle: str | Path) -> dict[str, Any]:
                 raise ValueError
         except (ValueError, InvalidOperation) as exc:
             raise ValueError(f"Invalid or duplicate extract row on line {reader.line_num}") from exc
+        if expected_series is not None and key[0] != expected_series:
+            raise ValueError(f"Line {reader.line_num}: expected series {expected_series}")
         seen.add(key)
         fact = reference.get(key)
         if fact is None:

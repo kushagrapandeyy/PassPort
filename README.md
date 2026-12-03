@@ -14,6 +14,10 @@ The installer creates a private Python environment, installs the development bui
 
 For source, pinned installs, Windows, Python imports, npm or MCP, see the [installation guide](docs/installation.md).
 
+## Monitor a desk and take an incident
+
+Run `passport demo --incident-account desk-demo` for an offline replay that leaves an open Etsy discrepancy ready for review. Run `passport watch --account desk-demo show 1` to inspect the evidence. For a live account, bookmark tickers once and run the watchlist on an interval. A new discrepancy prompts the operator and gets an incident ID for assignment, escalation and resolution. [Account monitoring walkthrough](docs/account-monitoring.md)
+
 ## Put it in a warehouse job
 
 Export the periods you want checked as a CSV. Give each row a series ID, start date, end date, value and unit. For example:

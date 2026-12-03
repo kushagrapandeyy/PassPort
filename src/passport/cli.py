@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from passport import Project, __version__, read_bundle
 from passport.config import load_config
 from passport.passport_.gate import check_file
+from passport.watch_cli import app as watch_app
 
 app = typer.Typer(
     no_args_is_help=True,
@@ -19,6 +20,9 @@ app = typer.Typer(
     context_settings={"help_option_names": ["-h", "--help"]},
     epilog="Start with passport pull ETSY --inspection. Run passport COMMAND --help for options.",
 )
+
+
+app.add_typer(watch_app, name="watch")
 
 
 def show_version(value: bool) -> None:
@@ -349,7 +353,11 @@ def reconcile_csv(
 
 
 @app.command()
-def demo() -> None:
+def demo(
+    incident_account: Annotated[
+        Path | None, typer.Option(help="Replay the incident in a new local account directory.")
+    ] = None,
+) -> None:
     """Verify the installation offline by investigating a recorded Etsy filing revision."""
     from importlib.resources import files
 
@@ -372,3 +380,21 @@ def demo() -> None:
         f"At {later['as_of']}: {issue['reason']}, filing reports USD {fact['value']:,.0f}.\n"
         f"Investigate accession {fact['vintage_id']}. Reference is an inspection bundle."
     )
+    if incident_account is not None:
+        from passport import watch
+
+        try:
+            incident_account.mkdir(parents=True, exist_ok=False)
+        except FileExistsError as exc:
+            raise typer.BadParameter("Choose a new directory for the demo account") from exc
+        with watch.store(incident_account) as db:
+            for vintage in ("before", "after"):
+                watch.bookmark(
+                    db, "ETSY", "revenue", examples / "warehouse.csv", examples / vintage
+                )
+                batch = watch.run(db, incident_account, inspection=True)
+                if batch["errors"]:
+                    raise ValueError(str(batch["errors"]))
+            alert = batch["new_incidents"][0]
+        typer.echo(f"NEW #{alert['id']} {alert['ticker']} {alert['period_end']} {alert['reason']}")
+        typer.echo(f"Account: {incident_account.resolve()} · use watch show {alert['id']}")

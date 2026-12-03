@@ -9,15 +9,20 @@ from passport.render import read_bundle
 def compare_bundles(before: str | Path, after: str | Path) -> dict[str, Any]:
     """Compare periods across bundles, including absences and changes in source vintage."""
 
-    def read(path: Path) -> tuple[dict[str, Any], dict[tuple[str, ...], dict[str, Any]]]:
-        data = read_bundle(path)
+    return compare_documents(read_bundle(before), read_bundle(after))
+
+
+def compare_documents(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    """Compare two already validated observation documents."""
+
+    def read(data: dict[str, Any]) -> tuple[dict[str, Any], dict[tuple[str, ...], dict[str, Any]]]:
         rows: dict[tuple[str, ...], dict[str, Any]] = {
             (r["series_id"], r["period_start"], r["period_end"]): r for r in data["observations"]
         }
         return {k: data[k] for k in ("as_of", "purpose", "declaration_status", "sources")}, rows
 
-    left, old = read(Path(before))
-    right, new = read(Path(after))
+    left, old = read(before)
+    right, new = read(after)
     changes = []
     counts: dict[str, int] = {}
     for key in sorted(old.keys() | new.keys()):

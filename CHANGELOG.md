@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bookmark companies per local account, run recurring batch checks, and take, escalate or resolve incidents with a retained evidence trail.
+
 - Install and verify the CLI with one shell command. Run `passport demo` offline from the installed package.
 - Reconcile a warehouse CSV against a dated bundle using `passport reconcile` or the public Python function. Route exceptions with `--fail-on-difference`.
 
