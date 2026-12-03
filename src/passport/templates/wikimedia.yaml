@@ -1,0 +1,31 @@
+# Unsigned draft. Policy names reserve the architecture contract; implementations follow.
+passport_version: 1
+source:
+  id: wikimedia-pageviews
+  name: Wikimedia Analytics API, per-article pageviews
+  url: https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html
+  access: public_api
+  public: true
+  license: CC0-1.0
+  terms_url: https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html
+  personal_data: false
+collection:
+  method: rest
+  user_agent_declared: false
+  rate_limit_respected: false
+  code_version: 0.1.0.dev0
+timing:
+  period_granularity: daily
+  timing_policy: wikimedia_next_day_v1
+  verified_history: false
+transformations: []
+risk_flags:
+  mnpi_risk: unknown
+  scraping_risk: unknown
+declaration:
+  declared_by: null
+  declared_at: null
+review:
+  reviewer: null
+  reviewed_at: null
+  notes: ''
