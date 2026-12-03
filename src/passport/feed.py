@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import duckdb
 import yaml
 
-from passport import __version__
+from passport._version import __version__
 from passport.config import load_config
 from passport.passport_.gate import gate
 from passport.passport_.schema import Passport

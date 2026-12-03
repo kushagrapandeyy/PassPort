@@ -1,5 +1,6 @@
 """Local project configuration; no network access or credentials at import time."""
 
+import os
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -21,9 +22,12 @@ class ProjectConfig(BaseModel):
 
     def require_client_label(self) -> str:
         """Connectors must call this before making an external request."""
-        if self.client_label is None:
-            raise ValueError("Set client_label in passport.yaml with your name and contact email.")
-        return self.client_label
+        label = os.environ.get("PASSPORT_USER_AGENT") or self.client_label
+        if not label:
+            raise ValueError(
+                "Set PASSPORT_USER_AGENT or client_label in passport.yaml with a contact email."
+            )
+        return label
 
 
 def load_config(project: Path) -> ProjectConfig:

@@ -1,6 +1,5 @@
 """Local bootstrap and provenance checks. Research execution is not implemented yet."""
 
-from importlib.resources import files
 from pathlib import Path
 from typing import Annotated
 
@@ -8,10 +7,9 @@ import typer
 import yaml
 from pydantic import ValidationError
 
-from passport import __version__
-from passport.config import ProjectConfig, load_config
+from passport import Project, __version__
+from passport.config import load_config
 from passport.passport_.gate import check_file
-from passport.store.duck import open_store
 
 app = typer.Typer(no_args_is_help=True, help="Passport: provenance and point-in-time research.")
 
@@ -38,24 +36,7 @@ def init(
     """Create config, unsigned passports and a local database; preserve existing files."""
     project = path.resolve()
     try:
-        project.mkdir(parents=True, exist_ok=True)
-        config_path = project / "passport.yaml"
-        if not config_path.exists():
-            with config_path.open("x") as stream:
-                yaml.safe_dump(ProjectConfig().model_dump(), stream, sort_keys=False)
-        config = load_config(project)
-        passport_dir = project / "passports"
-        passport_dir.mkdir(exist_ok=True)
-        for name in ("edgar.yaml", "wikimedia.yaml"):
-            destination = passport_dir / name
-            if not destination.exists():
-                with destination.open("x") as stream:
-                    stream.write(files("passport.templates").joinpath(name).read_text())
-        storage = config.storage_dir(project)
-        (storage / "raw").mkdir(parents=True, exist_ok=True)
-        (storage / "parquet").mkdir(exist_ok=True)
-        connection = open_store(storage / "passport.duckdb")
-        connection.close()
+        Project.init(project)
     except (OSError, ValueError, yaml.YAMLError) as exc:
         typer.echo(f"Initialization failed: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -105,25 +86,17 @@ def fetch_edgar(
     cik: Annotated[int | None, typer.Option(help="Use a known CIK and verify its ticker.")] = None,
 ) -> None:
     """Collect SEC facts and report their filing-time coverage."""
-    from passport.connectors.edgar import collect, persist, reader
-
     try:
-        config = load_config(project)
-        storage = config.storage_dir(project)
-        draft = files("passport.templates").joinpath("edgar.yaml").read_text()
-        ticker = ticker.upper()
-        with open_store(storage / "passport.duckdb") as db:
-            read = reader(db, storage / "raw", config.require_client_label())
-            facts = collect(read, ticker, concept, cik)
-            count = persist(db, f"edgar:{ticker}:{concept}", draft, facts)
+        quarters, count, joined, total = Project(project).fetch_edgar(
+            ticker, concept=concept, cik=cik
+        )
     except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
         typer.echo(f"EDGAR collection failed: {exc}", err=True)
         raise typer.Exit(1) from exc
-    quarters = [f for f in facts if f.kind == "quarterly"]
     typer.echo(
-        f"{ticker} {concept}: {len(quarters)} reported quarterly vintages, "
+        f"{ticker} {concept}: {quarters} reported quarterly vintages, "
         f"{count} derived Q4 vintages. Filing times joined for "
-        f"{sum(not f.assumed for f in facts)}/{len(facts)} source facts."
+        f"{joined}/{total} source facts."
     )
 
 
@@ -140,15 +113,7 @@ def vintages(
 
     try:
         end = date.fromisoformat(period_end)
-        path = load_config(project).storage_dir(project) / "passport.duckdb"
-        with duckdb.connect(str(path), read_only=True) as db:
-            db.execute("SET TimeZone='UTC'")
-            rows = db.execute(
-                "SELECT period_start, value, unit, vintage_id, observed_at, usable_from, "
-                "availability_basis, fetch_id FROM observation WHERE series_id=? AND period_end=? "
-                "ORDER BY usable_from, observed_at, vintage_id",
-                [series, end],
-            ).fetchall()
+        rows = Project(project).vintages(series, period_end=end)
     except (OSError, ValueError, yaml.YAMLError, duckdb.Error) as exc:
         typer.echo(f"Cannot read vintages: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -175,19 +140,10 @@ def fetch_wikimedia(
 
     import duckdb
 
-    from passport.connectors.http import json_reader
-    from passport.connectors.wikimedia import CLIENT, SOURCE, collect_views
-
     try:
-        storage = load_config(project).storage_dir(project)
-        with open_store(storage / "passport.duckdb") as db:
-            count = collect_views(
-                db,
-                json_reader(db, storage / "raw", CLIENT, SOURCE, 0.5),
-                article,
-                date.fromisoformat(start),
-                date.fromisoformat(end),
-            )
+        count = Project(project).fetch_wikimedia(
+            article, start=date.fromisoformat(start), end=date.fromisoformat(end)
+        )
         typer.echo(
             f"Collected {count} daily observations for {article}. Historical timing: assumed."
         )
@@ -211,10 +167,12 @@ def export_snapshot(
 
     import duckdb
 
-    from passport.feed import export_feed
-
     try:
-        count = export_feed(project, series, datetime.fromisoformat(as_of), out, inspection)
+        count = (
+            Project(project)
+            .export(series, as_of=datetime.fromisoformat(as_of), out=out, inspection=inspection)
+            .row_count
+        )
     except (OSError, ValueError, KeyError, duckdb.Error, yaml.YAMLError) as exc:
         typer.echo(f"Export failed: {exc}", err=True)
         raise typer.Exit(1) from exc
@@ -234,10 +192,8 @@ def csv_snapshot(
 
     import duckdb
 
-    from passport.connectors.csvfile import import_csv
-
     try:
-        count = import_csv(project, source, path)
+        count = Project(project).import_csv(path, source=source)
     except (
         OSError,
         ValueError,
@@ -250,3 +206,39 @@ def csv_snapshot(
         typer.echo(f"Import failed: {exc}", err=True)
         raise typer.Exit(1) from exc
     typer.echo(f"Imported {count} observations. Series prefix: csv:{source}:")
+
+
+@app.command()
+def pull(
+    ticker: Annotated[str, typer.Argument(help="SEC ticker symbol, e.g. ETSY.")],
+    article: Annotated[str | None, typer.Option(help="Add English Wikipedia pageviews.")] = None,
+    concept: Annotated[
+        str, typer.Option(help="SEC concept: revenue or operating_income.")
+    ] = "revenue",
+    as_of: Annotated[str | None, typer.Option(help="Offset-aware timestamp; default: now.")] = None,
+    out: Annotated[
+        Path | None, typer.Option(help="New bundle directory; generated if omitted.")
+    ] = None,
+    project: Annotated[Path, typer.Option(help="Project directory; created if needed.")] = Path(
+        "."
+    ),
+    inspection: Annotated[bool, typer.Option(help="Write a labeled inspection bundle.")] = False,
+) -> None:
+    """Fetch eligible financial history and print the completed bundle's absolute path."""
+    from datetime import datetime
+
+    import duckdb
+
+    try:
+        feed = Project(project).pull(
+            ticker,
+            article=article,
+            concept=concept,
+            as_of=datetime.fromisoformat(as_of) if as_of is not None else None,
+            out=out,
+            inspection=inspection,
+        )
+    except (OSError, ValueError, KeyError, TypeError, duckdb.Error, yaml.YAMLError) as exc:
+        typer.echo(f"Pull failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(feed.directory)

@@ -1,55 +1,39 @@
 # Passport
 
-A Python library and CLI for evaluating alternative-data signals with declared
-provenance, point-in-time data and out-of-sample comparisons.
+Passport is a Python library and command-line tool for building point-in-time financial data feeds. Give it a ticker and it retrieves SEC revenue facts, selects eligible filing vintages, and writes a Parquet bundle with the evidence behind each row.
 
-Read the [product brief](docs/product.md) for the intended user experience and release criteria, and the [fintech research](docs/fintech-research.md) for comparable tools and pilot use cases.
+## Quick start
 
-**Current stage.** Collect SEC filings and Wikimedia daily pageviews, ingest a CSV snapshot,
-and export point-in-time observations as Parquet with source declarations and audit evidence.
-See the [feed walkthrough](docs/data-feeds.md) for CLI commands, schema and a DuckDB query.
-
-After initializing a project and setting its contact User-Agent, run:
-
-```bash
-passport fetch edgar --project ./research --ticker ETSY --concept revenue
-passport vintages edgar:ETSY:revenue --project ./research --period-end 2025-09-30
-```
-
-The December 2026 Etsy retrieval matched acceptance times for all 129 retained source
-facts. The September 2025 quarter has two revenue values in successive filings.
-The CLI prints the accession, clocks and raw fetch ID for each. The Q3 2026 value
-of $692.469 million matches the [filed income statement](https://www.sec.gov/Archives/edgar/data/1370637/000137063726000092/etsy-20260930.htm).
-Timing uses observed US federal holidays and weekends. Derived Q4 values subtract
-nine-month year-to-date revenue from the annual total. Filings can change accounting
-scope, so inspect both inputs before comparing derived values across vintages.
-
-## Start locally
-
-Requires Python 3.11 or later. The distribution is named `passport-research`; the
-Python import and CLI are `passport`. Nothing has been published to PyPI.
+Install from this checkout with Python 3.11 or later:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
-passport --help
-passport init ./research
-passport check --project ./research
+python -m pip install .
 ```
 
-The last command intentionally exits with status 1: generated passports are unsigned,
-with `mnpi_risk: unknown`. Edit `research/passport.yaml` to set `client_label` to your
-name and contact email before future network use. Complete source declarations in
-`research/passports/`; sources with review triggers also require a separate reviewer.
-SEC's license field is deliberately unset for human review, not invented by the template.
-No API calls occur during initialization or validation. No keys or paid datasets are needed
-for SEC and Wikimedia collection.
+Set your SEC contact identity once in the environment (replace the example), or use an existing project's `client_label`. From the directory where you want to keep the research project, run:
 
-`init` preserves existing config and templates on repeated runs. Paths in `data_dir`
-are resolved relative to the project. Generated state lives in `.passport/`: a DuckDB
-database, content-addressed raw bytes, and a directory available for Parquet exports. Exclude this directory from
-version control in your research project. Keep completed passport declarations in version control.
+```bash
+export PASSPORT_USER_AGENT='Passport/0.1 (Your Name, you@example.org)'
+passport pull ETSY --inspection
+```
+
+The command creates the project, resolves Etsy's SEC identifier, and prints the completed bundle directory. Add `--article Etsy` to collect Wikipedia pageviews for the latest fiscal quarter available at the cutoff. Use `--as-of 2026-01-01T00:00:00Z` to reproduce the historical selection. Inspection bundles include unsigned-source findings. Once the source declarations and required reviews are complete, use `passport pull ETSY` for a declared feed.
+
+## Use from Python
+
+```python
+from passport import Project
+
+project = Project("research")
+feed = project.pull("ETSY", article="Etsy", inspection=True)
+print(feed.row_count, feed.observations, feed.manifest)
+```
+
+Read `feed.observations` directly with a Parquet reader. Pass the same project directory in both interfaces to share stored evidence. For an existing project, `project.export(["edgar:ETSY:revenue"])` uses local data without fetching.
+
+See the [CLI and Python reference](docs/usage.md) for methods, defaults, errors, and format conventions. The [feed contract](docs/data-feeds.md) details CSV intake, output fields, and the manifest checks for downstream jobs. The [product brief](docs/product.md) and [fintech research](docs/fintech-research.md) describe the intended signal evaluation workflow.
 
 ## Implemented foundation
 
