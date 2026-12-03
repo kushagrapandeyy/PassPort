@@ -27,3 +27,20 @@ For setup, activate a virtual environment and run `python -m pip install -e '.[d
 ## Release checklist
 
 Keep Python metadata and `_version.py` aligned. Express the corresponding npm version in SemVer (for example Python `0.1.0.dev0` maps to npm `0.1.0-dev.0`). Run `bash scripts/check.sh`, build the npm archive with `npm pack`, and inspect its file list with `npm pack --dry-run`. Install the wheel and the npm archive outside the checkout. Check CLI help, a real record, and stdio tool discovery. Supply the MIT license, source, version, checksums and release notes with distributed artifacts. Registry publication requires a maintainer-controlled package name and account.
+
+## Branches and promotion
+
+Use `dev` for integration and `main` for production source. Start a topic branch
+from the latest `origin/dev`, keep each commit focused on one change and its tests,
+and target `dev` for review. Explain the user-visible change in the subject;
+use the body to document evidence, data or API compatibility, and failure behavior.
+
+For a release, identify the exact tested `dev` commit, fetch both branches, and
+confirm that `origin/main` is its ancestor. Promote that commit to `main` with
+a fast-forward so both branches share the reviewed commits. If production has
+diverged, integrate the production change into dev and retest before promotion.
+To undo a published change, revert it on a topic branch and promote the fix.
+Package publication is a separate maintainer action.
+
+See the [developer handbook](docs/development.md) for the data flow, test strategy,
+and release verification commands.

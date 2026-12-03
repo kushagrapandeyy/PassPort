@@ -82,6 +82,8 @@ a filesystem and DuckDB transaction cannot be committed atomically.
 
 ## Develop
 
+Use the [developer handbook](docs/development.md) for local setup, the request path, testing and the dev-to-main release workflow.
+
 ```bash
 bash scripts/check.sh
 ```
