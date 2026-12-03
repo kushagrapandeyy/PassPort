@@ -10,7 +10,7 @@ CREATE TABLE fetch_event (
     url TEXT NOT NULL,
     requested_at TIMESTAMPTZ NOT NULL,
     response_received_at TIMESTAMPTZ NOT NULL,
-    http_status INTEGER NOT NULL CHECK (http_status BETWEEN 100 AND 599),
+    http_status INTEGER CHECK (http_status BETWEEN 100 AND 599),
     response_headers JSON NOT NULL,
     client_label TEXT NOT NULL,
     CHECK (response_received_at >= requested_at)

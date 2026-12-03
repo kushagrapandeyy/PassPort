@@ -1,25 +1,18 @@
 """Retrieve SEC evidence before parsing and join duration facts by accession."""
 
-import gzip
-import json
 import re
-import ssl
-import time
-import zlib
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-import certifi
 import duckdb
 from holidays.countries.united_states import UnitedStates
 
-from passport.store.raw import record_fetch
+from passport.connectors.http import Response as Response
+from passport.connectors.http import json_reader
 
 BASE = "https://data.sec.gov"
 TICKERS = "https://www.sec.gov/files/company_tickers.json"
@@ -35,53 +28,10 @@ ET = ZoneInfo("America/New_York")
 FEDERAL = UnitedStates()  # type: ignore[no-untyped-call]
 
 
-@dataclass
-class Response:
-    status: int
-    fetch_id: str
-    payload: Any
-
-
 def reader(db: duckdb.DuckDBPyConnection, raw: Path, label: str) -> Callable[[str], Response]:
     if not re.search(r"[^\s(),@]+@[^\s(),@]+\.[^\s(),@]+", label):
         raise ValueError("SEC client_label requires a name and contact email.")
-
-    def read(url: str) -> Response:
-        time.sleep(0.25)
-        request = Request(url, headers={"User-Agent": label, "Accept-Encoding": "gzip, deflate"})
-        start = datetime.now(UTC)
-        try:
-            context = ssl.create_default_context()
-            context.load_verify_locations(certifi.where())
-            stream = urlopen(request, timeout=30, context=context)
-        except HTTPError as exc:
-            stream = exc
-        with stream:
-            body = stream.read()
-            event = record_fetch(
-                db,
-                raw,
-                body=body,
-                source_id="sec-edgar",
-                url=url,
-                requested_at=start,
-                response_received_at=datetime.now(UTC),
-                http_status=stream.status,
-                response_headers=dict(stream.headers.items()),
-                client_label=label,
-            )
-            if stream.status == 404:
-                return Response(404, event, None)
-            if stream.status != 200:
-                raise ValueError(f"SEC returned HTTP {stream.status} for {url} (fetch {event})")
-            encoding = stream.headers.get("Content-Encoding", "").lower()
-            if encoding == "gzip":
-                body = gzip.decompress(body)
-            elif encoding == "deflate":
-                body = zlib.decompress(body)
-            return Response(200, event, json.loads(body))
-
-    return read
+    return json_reader(db, raw, label, "sec-edgar", 0.25)
 
 
 @dataclass(frozen=True)

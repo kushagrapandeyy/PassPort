@@ -161,3 +161,92 @@ def vintages(
             f"  observed {observed or 'unavailable'} | usable {usable} ({basis})\n"
             f"  fetch {event}"
         )
+
+
+@fetch_app.command("wikimedia")
+def fetch_wikimedia(
+    article: Annotated[str, typer.Option()],
+    start: Annotated[str, typer.Option(help="First day, YYYY-MM-DD.")],
+    end: Annotated[str, typer.Option(help="Last day, inclusive.")],
+    project: Annotated[Path, typer.Option()] = Path("."),
+) -> None:
+    """Collect daily user pageviews for an English Wikipedia article."""
+    from datetime import date
+
+    import duckdb
+
+    from passport.connectors.http import json_reader
+    from passport.connectors.wikimedia import CLIENT, SOURCE, collect_views
+
+    try:
+        storage = load_config(project).storage_dir(project)
+        with open_store(storage / "passport.duckdb") as db:
+            count = collect_views(
+                db,
+                json_reader(db, storage / "raw", CLIENT, SOURCE, 0.5),
+                article,
+                date.fromisoformat(start),
+                date.fromisoformat(end),
+            )
+        typer.echo(
+            f"Collected {count} daily observations for {article}. Historical timing: assumed."
+        )
+    except (OSError, ValueError, KeyError, TypeError, duckdb.Error, yaml.YAMLError) as exc:
+        typer.echo(f"Wikimedia collection failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+
+
+@app.command("export")
+def export_snapshot(
+    series: Annotated[list[str], typer.Option(help="Repeat for each required series.")],
+    as_of: Annotated[str, typer.Option(help="ISO timestamp including UTC offset.")],
+    out: Annotated[Path, typer.Option(help="New directory for the complete Parquet bundle.")],
+    project: Annotated[Path, typer.Option()] = Path("."),
+    inspection: Annotated[
+        bool, typer.Option(help="Label an inspection copy with gate findings.")
+    ] = False,
+) -> None:
+    """Export one eligible vintage per period with evidence and source declarations."""
+    from datetime import datetime
+
+    import duckdb
+
+    from passport.feed import export_feed
+
+    try:
+        count = export_feed(project, series, datetime.fromisoformat(as_of), out, inspection)
+    except (OSError, ValueError, KeyError, duckdb.Error, yaml.YAMLError) as exc:
+        typer.echo(f"Export failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(
+        f"Exported {count} observations to {out} ({'inspection' if inspection else 'declared'})."
+    )
+
+
+@app.command("import-csv")
+def csv_snapshot(
+    path: Annotated[Path, typer.Argument(help="UTF-8 CSV snapshot.")],
+    source: Annotated[str, typer.Option(help="Source ID matching passports/<source>.yaml.")],
+    project: Annotated[Path, typer.Option()] = Path("."),
+) -> None:
+    """Record a local file and ingest its observations at receipt time."""
+    import csv
+
+    import duckdb
+
+    from passport.connectors.csvfile import import_csv
+
+    try:
+        count = import_csv(project, source, path)
+    except (
+        OSError,
+        ValueError,
+        TypeError,
+        AttributeError,
+        csv.Error,
+        duckdb.Error,
+        yaml.YAMLError,
+    ) as exc:
+        typer.echo(f"Import failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(f"Imported {count} observations. Series prefix: csv:{source}:")

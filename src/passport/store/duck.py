@@ -5,7 +5,7 @@ from pathlib import Path
 
 import duckdb
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def open_store(path: Path) -> duckdb.DuckDBPyConnection:
@@ -21,6 +21,20 @@ def open_store(path: Path) -> duckdb.DuckDBPyConnection:
         current = version[0] if version else None
         if current is None:
             connection.execute(files("passport.store").joinpath("schema.sql").read_text())
+            connection.execute("INSERT INTO schema_version VALUES (?)", [SCHEMA_VERSION])
+        elif current == 1:
+            # DuckDB requires dependent foreign keys to be removed to relax a column.
+            tables = ("fetch_event", "observation", "derivation_input")
+            for table in tables:
+                connection.execute(f"CREATE TEMP TABLE saved_{table} AS SELECT * FROM {table}")
+            for table in reversed(tables):
+                connection.execute(f"DROP TABLE {table}")
+            ddl = files("passport.store").joinpath("schema.sql").read_text().split(";")
+            for table in tables:
+                statement = next(s for s in ddl if s.strip().startswith(f"CREATE TABLE {table} ("))
+                connection.execute(statement)
+                connection.execute(f"INSERT INTO {table} SELECT * FROM saved_{table}")
+                connection.execute(f"DROP TABLE saved_{table}")
             connection.execute("INSERT INTO schema_version VALUES (?)", [SCHEMA_VERSION])
         elif current != SCHEMA_VERSION:
             raise ValueError(f"Unsupported store schema {current}; expected {SCHEMA_VERSION}.")

@@ -1,7 +1,7 @@
 # Limitations
 
-EDGAR collection and fiscal vintage inspection are available. Passport cannot yet
-run integrity checks, test a signal, execute a leakage selfcheck, or generate reports.
+Feed exports check selected clocks, lineage and raw hashes. Signal testing, a leakage
+selfcheck and statistical reports remain planned.
 `passport check` currently validates local passport declarations only; it cannot declare
 a research run `OK`. Draft templates intentionally fail it.
 
@@ -15,8 +15,7 @@ proof. Planned modeled timings must retain `rule_based` or `assumed` labels.
 
 DuckDB storage is local and intended for one writer process. Raw bytes and SQL records
 cannot share an atomic transaction. A failed SQL write may leave an unreferenced blob;
-a terminated process during a file write can leave an incomplete file, which the next
-retrieval rejects via hash verification rather than overwriting it. Raw responses may
+raw bytes are staged before publication under their content hash. Raw responses may
 contain sensitive data; this scaffold does not encrypt them or manage retention.
 
 Statistical outcomes are not implemented. The v0.1 design does not issue a statistical

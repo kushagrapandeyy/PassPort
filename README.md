@@ -5,9 +5,9 @@ provenance, point-in-time data and out-of-sample comparisons.
 
 Read the [product brief](docs/product.md) for the intended user experience and release criteria, and the [fintech research](docs/fintech-research.md) for comparable tools and pilot use cases.
 
-**Current stage.** Initialize a project, fetch SEC financial facts, inspect their filing
-vintages offline, and check provenance declarations. The research engine and Wikimedia
-connector are planned in the [roadmap](docs/roadmap.md).
+**Current stage.** Collect SEC filings and Wikimedia daily pageviews, ingest a CSV snapshot,
+and export point-in-time observations as Parquet with source declarations and audit evidence.
+See the [feed walkthrough](docs/data-feeds.md) for CLI commands, schema and a DuckDB query.
 
 After initializing a project and setting its contact User-Agent, run:
 
@@ -44,12 +44,11 @@ name and contact email before future network use. Complete source declarations i
 `research/passports/`; sources with review triggers also require a separate reviewer.
 SEC's license field is deliberately unset for human review, not invented by the template.
 No API calls occur during initialization or validation. No keys or paid datasets are needed
-for the planned SEC and Wikimedia connectors.
+for SEC and Wikimedia collection.
 
 `init` preserves existing config and templates on repeated runs. Paths in `data_dir`
 are resolved relative to the project. Generated state lives in `.passport/`: a DuckDB
-database, content-addressed raw bytes, and a directory reserved for Parquet exports.
-Parquet writing is not implemented in this milestone. Exclude this directory from
+database, content-addressed raw bytes, and a directory available for Parquet exports. Exclude this directory from
 version control in your research project. Keep completed passport declarations in version control.
 
 ## Implemented foundation
