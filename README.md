@@ -2,6 +2,25 @@
 
 Passport is a Python library and command-line tool for building point-in-time financial data feeds. Give it a ticker and it retrieves SEC revenue facts, selects eligible filing vintages, and writes a Parquet bundle with the evidence behind each row.
 
+## Install and explore
+
+Download the npm archive, then run it directly from the terminal (Node 20+ and Python 3.11+):
+
+```sh
+npx --yes --package=./passport-research-0.1.0-dev.0.tgz -- passport --help
+```
+
+For repeated use, install the archive with `npm install -g ./passport-research-0.1.0-dev.0.tgz`. Then run `passport pull --help`, `passport compare --help`, or `passport-mcp --help`. Python-only installation is documented below. This development build is distributed as local archives; registry release is pending.
+
+| What you want to do | Guide |
+| --- | --- |
+| Install with npm/npx or configure a stdio host | [Terminal installation](docs/npm.md) |
+| Fetch a filing or use Passport in a notebook | [CLI and Python reference](docs/usage.md) |
+| Pull JSON or Markdown from an MCP client | [MCP setup and tool contract](docs/install-and-mcp.md) |
+| Compare filing values and interpret revision markers | [Comparison walkthrough](docs/comparisons.md) |
+| Consume Parquet or contribute a connector | [Feed contract](docs/data-feeds.md) · [API guidelines](docs/api-guidelines.md) |
+| Understand implemented and planned features | [Release status](docs/status.md) |
+
 ## Quick start
 
 Install from this checkout with Python 3.11 or later:

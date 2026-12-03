@@ -13,7 +13,12 @@ from passport import Project, __version__
 from passport.config import load_config
 from passport.passport_.gate import check_file
 
-app = typer.Typer(no_args_is_help=True, help="Passport: provenance and point-in-time research.")
+app = typer.Typer(
+    no_args_is_help=True,
+    help="Retrieve point-in-time financial records and compare their filing evidence.",
+    context_settings={"help_option_names": ["-h", "--help"]},
+    epilog="Start with passport pull ETSY --inspection. Run passport COMMAND --help for options.",
+)
 
 
 def show_version(value: bool) -> None:
@@ -233,14 +238,23 @@ def pull(
     output_format: Annotated[
         OutputFormat, typer.Option("--format", help="Output to stdout.")
     ] = OutputFormat.path,
+    period_end: Annotated[
+        str | None, typer.Option(help="Filter JSON/Markdown to YYYY-MM-DD.")
+    ] = None,
+    limit: Annotated[
+        int | None, typer.Option(min=1, help="Maximum JSON/Markdown rows, newest first.")
+    ] = None,
     inspection: Annotated[bool, typer.Option(help="Write a labeled inspection bundle.")] = False,
 ) -> None:
-    """Fetch eligible financial history and print the completed bundle's absolute path."""
-    from datetime import datetime
+    """Pull SEC financial history. Print a bundle path, JSON records, or a Markdown table."""
+    from datetime import date, datetime
 
     import duckdb
 
     try:
+        if output_format == OutputFormat.path and (period_end is not None or limit is not None):
+            raise ValueError("--period-end and --limit require --format json or md")
+        end = date.fromisoformat(period_end) if period_end is not None else None
         feed = Project(project).pull(
             ticker,
             article=article,
@@ -250,11 +264,28 @@ def pull(
             inspection=inspection,
         )
         if output_format == OutputFormat.json:
-            typer.echo(json.dumps(feed.to_dict(), allow_nan=False))
+            typer.echo(json.dumps(feed.to_dict(period_end=end, limit=limit), allow_nan=False))
         elif output_format == OutputFormat.md:
-            typer.echo(feed.to_markdown(), nl=False)
+            typer.echo(feed.to_markdown(period_end=end, limit=limit), nl=False)
         else:
             typer.echo(feed.directory)
     except (OSError, ValueError, KeyError, TypeError, duckdb.Error, yaml.YAMLError) as exc:
         typer.echo(f"Pull failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+
+
+@app.command()
+def compare(
+    before: Annotated[Path, typer.Argument(help="Baseline export bundle directory.")],
+    after: Annotated[Path, typer.Argument(help="Comparison export bundle directory.")],
+) -> None:
+    """Print a JSON comparison by series and fiscal period, including revision markers."""
+    import duckdb
+
+    from passport.comparison import compare_bundles
+
+    try:
+        typer.echo(json.dumps(compare_bundles(before, after), allow_nan=False))
+    except (OSError, ValueError, KeyError, duckdb.Error) as exc:
+        typer.echo(f"Comparison failed: {exc}", err=True)
         raise typer.Exit(1) from exc

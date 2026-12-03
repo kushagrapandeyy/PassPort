@@ -17,3 +17,13 @@ forecast engine exists; a passing placeholder selfcheck would provide false assu
 
 Keep features within the current milestone. No dashboard, trading simulator or LLM
 features are planned for v0.1. See `docs/roadmap.md` for the implementation sequence.
+
+## Issues and pull requests
+
+For a bug, include the package version, operating system, Python and Node versions if applicable, the smallest command or Python call that reproduces it, expected behavior, and redacted output. A synthetic CSV or trimmed filing excerpt is usually sufficient. Keep private research bundles, contact identities and tokens out of issues. For a feature request, describe the user decision it would enable and the format a downstream consumer needs.
+
+For setup, activate a virtual environment and run `python -m pip install -e '.[dev]'`. Follow the [public API guidelines](docs/api-guidelines.md). In a pull request include the affected interfaces, compatibility implications, evidence from offline checks and a working usage example.
+
+## Release checklist
+
+Keep Python metadata and `_version.py` aligned. Express the corresponding npm version in SemVer (for example Python `0.1.0.dev0` maps to npm `0.1.0-dev.0`). Run `bash scripts/check.sh`, build the npm archive with `npm pack`, and inspect its file list with `npm pack --dry-run`. Install the wheel and the npm archive outside the checkout. Check CLI help, a real record, and stdio tool discovery. Supply the MIT license, source, version, checksums and release notes with distributed artifacts. Registry publication requires a maintainer-controlled package name and account.
