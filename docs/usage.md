@@ -56,3 +56,20 @@ and transport failures can raise `OSError`, and database operations can raise
 `duckdb.Error`. A missing period returns an empty list from `Project.vintages`.
 A historical pull can include modeled source history. Consumers should inspect
 `availability_basis` when assessing whether each observation was knowable at the cutoff.
+
+## Reconcile a warehouse extract
+
+`passport reconcile EXTRACT.csv --bundle BUNDLE` checks each submitted CSV row against a dated snapshot. In Python, call `from passport import reconcile`, then `reconcile("warehouse.csv", "snapshot")`. The check runs locally and reads both inputs without modifying them.
+
+Use the exact header `series_id,period_start,period_end,value,unit`. The first three fields identify a row. Supply fiscal dates, finite unscaled numeric amounts and the same unit convention on both sides. Extracts containing duplicate keys or no rows fail. Use a reference cutoff and accounting scope appropriate to the extract. Unsubmitted periods are outside the check. This version compares the exact decimal representation of the supplied amount with the stored reference number. It has no rounding tolerance, FX conversion, or account mapping.
+
+The JSON includes the extract hash, reference cutoff and declaration status, counts and exceptions. Each exception retains the submitted row and any selected reference row, including its vintage and timing. Reasons are MISSING_REFERENCE, UNIT_MISMATCH, REVIEW_DERIVED or VALUE_MISMATCH. With --fail-on-difference a completed report with exceptions exits 3. Success exits 0, invalid data or I/O errors exit 1, and CLI argument errors exit 2. Gate downstream publication separately on the bundle purpose and declaration status. A match cannot establish source rights.
+
+From the checkout, try the same extract against each cutoff:
+
+```sh
+passport reconcile examples/etsy/warehouse.csv --bundle examples/etsy/before
+passport reconcile examples/etsy/warehouse.csv --bundle examples/etsy/after --fail-on-difference
+```
+
+The first report contains one match. The second returns a value mismatch for the same fiscal quarter and the later filing accession. `passport demo` runs this example from an installed wheel.

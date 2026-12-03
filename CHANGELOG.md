@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Install and verify the CLI with one shell command. Run `passport demo` offline from the installed package.
+- Reconcile a warehouse CSV against a dated bundle using `passport reconcile` or the public Python function. Route exceptions with `--fail-on-difference`.
+
 - Read an existing export offline with `passport read BUNDLE` or `passport.read_bundle(path)`. Both return the selected observations and declaration status and check the observation file against the manifest.
 - Run `passport export` with the current UTC cutoff by omitting `--as-of`. Existing explicitly dated exports keep their selection behavior.
 - Reproduce the filing revision walkthrough from two bundled Etsy snapshots and compare the CLI output with screenshots.

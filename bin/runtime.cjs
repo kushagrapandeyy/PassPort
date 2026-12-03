@@ -32,7 +32,7 @@ function cacheKey(identity, moduleName) {
       hash.update(relative).update("\0").update(fs.readFileSync(absolute));
     }
   }
-  for (const part of ["pyproject.toml", "src/passport", "bin/runtime.cjs"]) add(part);
+  for (const part of ["pyproject.toml", "src/passport", "examples/etsy", "bin/runtime.cjs"]) add(part);
   return hash.digest("hex").slice(0, 24);
 }
 

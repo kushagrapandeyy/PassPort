@@ -1,19 +1,33 @@
 # Passport
 
-Retrieve quarterly SEC financial facts and trace each value to its filing, retrieval receipt and earliest modeled use date. Passport runs locally as a Python library, terminal command or MCP stdio server.
+Check whether the quarterly fundamentals in your warehouse agree with the filing vintage available at a research cutoff. Give Passport an extract and a dated reference bundle. It returns the rows that need investigation, the reported amounts, the filing accessions and the timing evidence. Use the JSON report in a pipeline or hand an exception to an analyst.
 
-## Install
+## Install and verify in one command
 
-Download or clone the [source repository](https://github.com/kushagrapandeyy/PassPort), then run these commands from the checkout with Python 3.11+ on macOS or Linux.
+On macOS or Linux with Python 3.11+, venv and curl:
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install .
-passport --version
+curl -fsSL https://raw.githubusercontent.com/kushagrapandeyy/PassPort/dev/install.sh | sh
 ```
 
-On Windows, create the environment with `py -3 -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`. For an isolated CLI with uv already installed, use `uv tool install .` from the checkout. For MCP, install `python -m pip install '.[mcp]'` in your environment. Development builds are available from source. Registry publication is pending. [npm and npx installation](docs/npm.md)
+The installer creates a private Python environment, installs the development build, and checks a real Etsy filing revision using packaged data. It prints the verified command path. No account, API key, SEC identity or project setup is needed for this check. To repeat it, run `passport demo` (or `~/.local/bin/passport demo` if that directory is outside your PATH). Installation needs internet access. The demo runs offline.
+
+For source, pinned installs, Windows, Python imports, npm or MCP, see the [installation guide](docs/installation.md).
+
+## Put it in a warehouse job
+
+Export the periods you want checked as a CSV. Give each row a series ID, start date, end date, value and unit. For example:
+
+```csv
+series_id,period_start,period_end,value,unit
+edgar:ETSY:revenue,2025-07-01,2025-09-30,678026000,USD
+```
+
+```sh
+passport reconcile warehouse.csv --bundle etsy-latest --fail-on-difference > exceptions.json
+```
+
+Use an existing dated bundle or create one with the collection command below. The JSON identifies value and unit differences, missing reference periods and derived quarters needing review. Exit 3 lets a scheduler route completed reports with exceptions to an owner. An inspection bundle retains its declaration status even when every number matches. [Input contract and pipeline use](docs/usage.md#reconcile-a-warehouse-extract) · [Industry research and pilot design](docs/fintech-product-research.md)
 
 ## Read your first quarter offline
 

@@ -57,3 +57,6 @@ select = ["E", "F", "I", "UP", "B"]
 python_version = "3.11"
 strict = true
 files = ["src/passport"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/etsy" = "passport/demo_data"

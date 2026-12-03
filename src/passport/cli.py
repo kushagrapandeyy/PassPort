@@ -319,3 +319,56 @@ def read(
     except (OSError, ValueError, KeyError, TypeError, duckdb.Error) as exc:
         typer.echo(f"Read failed: {exc}", err=True)
         raise typer.Exit(1) from exc
+
+
+@app.command("reconcile")
+def reconcile_csv(
+    extract: Annotated[
+        Path, typer.Argument(help="Warehouse CSV with one row per fiscal period and series.")
+    ],
+    bundle: Annotated[Path, typer.Option(help="Dated Passport reference bundle.")],
+    fail_on_difference: Annotated[
+        bool, typer.Option(help="Exit 3 when any row needs review.")
+    ] = False,
+) -> None:
+    """Compare a warehouse extract with a saved reference. Emit a JSON exception report."""
+    import csv
+
+    import duckdb
+
+    from passport import reconcile
+
+    try:
+        report = reconcile(extract, bundle)
+        typer.echo(json.dumps(report, allow_nan=False))
+    except (OSError, ValueError, KeyError, TypeError, csv.Error, duckdb.Error) as exc:
+        typer.echo(f"Reconciliation failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    if fail_on_difference and report["exceptions"]:
+        raise typer.Exit(3)
+
+
+@app.command()
+def demo() -> None:
+    """Verify the installation offline by investigating a recorded Etsy filing revision."""
+    from importlib.resources import files
+
+    from passport import reconcile
+
+    examples = Path(str(files("passport").joinpath("demo_data")))
+    if not examples.is_dir():  # Editable checkout uses the tracked example directory.
+        examples = Path(__file__).resolve().parents[2] / "examples" / "etsy"
+    earlier = reconcile(examples / "warehouse.csv", examples / "before")
+    later = reconcile(examples / "warehouse.csv", examples / "after")
+    if earlier["matched"] != 1 or len(later["exceptions"]) != 1:
+        raise ValueError("Unexpected results in the installed Etsy sample")
+    issue = later["exceptions"][0]
+    fact = issue["reference"]
+    if issue["reason"] != "VALUE_MISMATCH" or fact["value"] != 624153000:
+        raise ValueError("Unexpected reference value in the installed Etsy sample")
+    typer.echo(
+        "Etsy · warehouse check · quarter ended 2025-09-30\n"
+        f"At {earlier['as_of']}: extract matches USD 678,026,000.\n"
+        f"At {later['as_of']}: {issue['reason']}, filing reports USD {fact['value']:,.0f}.\n"
+        f"Investigate accession {fact['vintage_id']}. Reference is an inspection bundle."
+    )
