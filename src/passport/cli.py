@@ -91,3 +91,73 @@ def check(
     typer.echo(
         "Provenance gate passed. Observation integrity and research tests are not yet available."
     )
+
+
+fetch_app = typer.Typer(help="Retrieve source evidence.")
+app.add_typer(fetch_app, name="fetch")
+
+
+@fetch_app.command("edgar")
+def fetch_edgar(
+    ticker: Annotated[str, typer.Option()],
+    concept: Annotated[str, typer.Option()] = "revenue",
+    project: Annotated[Path, typer.Option()] = Path("."),
+    cik: Annotated[int | None, typer.Option(help="Use a known CIK and verify its ticker.")] = None,
+) -> None:
+    """Collect SEC facts and report their filing-time coverage."""
+    from passport.connectors.edgar import collect, persist, reader
+
+    try:
+        config = load_config(project)
+        storage = config.storage_dir(project)
+        draft = files("passport.templates").joinpath("edgar.yaml").read_text()
+        ticker = ticker.upper()
+        with open_store(storage / "passport.duckdb") as db:
+            read = reader(db, storage / "raw", config.require_client_label())
+            facts = collect(read, ticker, concept, cik)
+            count = persist(db, f"edgar:{ticker}:{concept}", draft, facts)
+    except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError) as exc:
+        typer.echo(f"EDGAR collection failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    quarters = [f for f in facts if f.kind == "quarterly"]
+    typer.echo(
+        f"{ticker} {concept}: {len(quarters)} reported quarterly vintages, "
+        f"{count} derived Q4 vintages. Filing times joined for "
+        f"{sum(not f.assumed for f in facts)}/{len(facts)} source facts."
+    )
+
+
+@app.command()
+def vintages(
+    series: Annotated[str, typer.Argument(help="Series ID, such as edgar:ETSY:revenue.")],
+    period_end: Annotated[str, typer.Option(help="Fiscal period end, YYYY-MM-DD.")],
+    project: Annotated[Path, typer.Option()] = Path("."),
+) -> None:
+    """Inspect every stored version of a quarter, offline."""
+    from datetime import date
+
+    import duckdb
+
+    try:
+        end = date.fromisoformat(period_end)
+        path = load_config(project).storage_dir(project) / "passport.duckdb"
+        with duckdb.connect(str(path), read_only=True) as db:
+            db.execute("SET TimeZone='UTC'")
+            rows = db.execute(
+                "SELECT period_start, value, unit, vintage_id, observed_at, usable_from, "
+                "availability_basis, fetch_id FROM observation WHERE series_id=? AND period_end=? "
+                "ORDER BY usable_from, observed_at, vintage_id",
+                [series, end],
+            ).fetchall()
+    except (OSError, ValueError, yaml.YAMLError, duckdb.Error) as exc:
+        typer.echo(f"Cannot read vintages: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    if not rows:
+        typer.echo(f"No observations for {series} ending {end}.", err=True)
+        raise typer.Exit(1)
+    for start, value, unit, vintage, observed, usable, basis, event in rows:
+        typer.echo(
+            f"{start} to {end} | {value:,.2f} {unit} | {vintage}\n"
+            f"  observed {observed or 'unavailable'} | usable {usable} ({basis})\n"
+            f"  fetch {event}"
+        )

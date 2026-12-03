@@ -1,6 +1,1 @@
-# Fixtures
-
-The current tests construct synthetic response bytes and passport declarations in code.
-They are not SEC or Wikimedia responses. Recorded fixtures will be added when the
-connectors exist and a real contact User-Agent is configured. Record retrieval time,
-public request URL and client label beside each captured response; never add secrets.
+etsy-q3-2026.json contains trimmed SEC JSON for accession 0001370637-26-000092. Each excerpt includes its source URL, retrieval time and full original response hash. The full raw events and declared client identity stay in the local project. Other tests use synthetic inputs.

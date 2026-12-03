@@ -3,10 +3,24 @@
 A Python library and CLI for evaluating alternative-data signals with declared
 provenance, point-in-time data and out-of-sample comparisons.
 
-**Current stage: initial scaffold, not a research engine.** `init` and the provenance
-portion of `check` work locally. Fetching, clock policies, vintage queries, observation
-integrity, statistical tests, selfcheck and reports are subsequent milestones.
-No fetch, test or report commands are exposed until their implementations exist.
+**Current stage.** Initialize a project, fetch SEC financial facts, inspect their filing
+vintages offline, and check provenance declarations. The research engine and Wikimedia
+connector are planned in the [roadmap](docs/roadmap.md).
+
+After initializing a project and setting its contact User-Agent, run:
+
+```bash
+passport fetch edgar --project ./research --ticker ETSY --concept revenue
+passport vintages edgar:ETSY:revenue --project ./research --period-end 2025-09-30
+```
+
+The December 2026 Etsy retrieval matched acceptance times for all 129 retained source
+facts. The September 2025 quarter has two revenue values in successive filings.
+The CLI prints the accession, clocks and raw fetch ID for each. The Q3 2026 value
+of $692.469 million matches the [filed income statement](https://www.sec.gov/Archives/edgar/data/1370637/000137063726000092/etsy-20260930.htm).
+Timing uses observed US federal holidays and weekends. Derived Q4 values subtract
+nine-month year-to-date revenue from the annual total. Filings can change accounting
+scope, so inspect both inputs before comparing derived values across vintages.
 
 ## Start locally
 

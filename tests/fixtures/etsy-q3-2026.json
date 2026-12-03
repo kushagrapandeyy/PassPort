@@ -1,0 +1,80 @@
+{
+  "https://data.sec.gov/submissions/CIK0001370637.json": {
+    "received_at": "2026-12-01T10:47:10.272847-05:00",
+    "original_blob_sha256": "a91ac234fd0af33e9df5351f1b2f279374748d43f4c52d98ffc109d23ccaf43f",
+    "excerpt": {
+      "tickers": [
+        "ETSY"
+      ],
+      "filings": {
+        "recent": {
+          "accessionNumber": [
+            "0001370637-26-000092"
+          ],
+          "acceptanceDateTime": [
+            "2026-10-28T12:16:27.000Z"
+          ]
+        },
+        "files": []
+      }
+    }
+  },
+  "https://data.sec.gov/api/xbrl/companyconcept/CIK0001370637/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json": {
+    "received_at": "2026-12-01T10:47:11.279446-05:00",
+    "original_blob_sha256": "2f5127649dba56731ce6fe4e780da7ef120d5b2ec163ac9b14fdaaa0326ced0e",
+    "excerpt": {
+      "cik": 1370637,
+      "taxonomy": "us-gaap",
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "label": "Revenue from Contract with Customer, Excluding Assessed Tax",
+      "description": "Amount, excluding tax collected from customer, of revenue from satisfaction of performance obligation by transferring promised good or service to customer. Tax collected from customer is tax assessed by governmental authority that is both imposed on and concurrent with specific revenue-producing transaction, including, but not limited to, sales, use, value added and excise.",
+      "entityName": "ETSY, INC",
+      "units": {
+        "USD": [
+          {
+            "start": "2025-01-01",
+            "end": "2025-09-30",
+            "val": 1865488000,
+            "accn": "0001370637-26-000092",
+            "fy": 2026,
+            "fp": "Q3",
+            "form": "10-Q",
+            "filed": "2026-10-28"
+          },
+          {
+            "start": "2025-07-01",
+            "end": "2025-09-30",
+            "val": 624153000,
+            "accn": "0001370637-26-000092",
+            "fy": 2026,
+            "fp": "Q3",
+            "form": "10-Q",
+            "filed": "2026-10-28",
+            "frame": "CY2025Q3"
+          },
+          {
+            "start": "2026-01-01",
+            "end": "2026-09-30",
+            "val": 1992059000,
+            "accn": "0001370637-26-000092",
+            "fy": 2026,
+            "fp": "Q3",
+            "form": "10-Q",
+            "filed": "2026-10-28"
+          },
+          {
+            "start": "2026-07-01",
+            "end": "2026-09-30",
+            "val": 692469000,
+            "accn": "0001370637-26-000092",
+            "fy": 2026,
+            "fp": "Q3",
+            "form": "10-Q",
+            "filed": "2026-10-28",
+            "frame": "CY2026Q3"
+          }
+        ]
+      }
+    }
+  }
+}

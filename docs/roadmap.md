@@ -6,7 +6,7 @@ implementation boundary, not a claim that the whole spec is built.
 1. **Initial scaffold (implemented):** package and CLI, configuration/templates,
    connector protocol, passport schema/gate, versioned DuckDB schema, immutable
    raw response storage, offline tests and CI. Parquet exports remain future work.
-2. **EDGAR:** declared contact User-Agent; rate-limited retrievals and first recorded
+2. **EDGAR (implemented for USD revenue and operating income on 10-Q/K filings):** declared contact User-Agent; rate-limited retrievals and first recorded
    fixtures; ticker resolution, revenue tag priority, companyconcept/submissions join
    including older submission files, duration filtering, all vintages and Q4 lineage.
 3. **Clocks and queries:** ET business-day/holiday policies, timezone edge cases,
@@ -17,5 +17,5 @@ implementation boundary, not a claim that the whole spec is built.
    selfcheck. Run gate before integrity and statistics; persist explicit Python overrides.
 7. **Reports/example:** HTML/JSON and Etsy, including timing mix and all trials counted.
 
-Before step 2, the project owner supplies the contact identity and reviews declarations.
+Set the SEC contact identity before live collection. Review declarations before signal testing.
 FRED/ALFRED is optional later; no API keys are required for the first two connectors.

@@ -1,6 +1,6 @@
 # Limitations
 
-This is an initial scaffold. It cannot fetch data, construct vintages or timing policies,
+EDGAR collection and fiscal vintage inspection are available. Passport cannot yet
 run integrity checks, test a signal, execute a leakage selfcheck, or generate reports.
 `passport check` currently validates local passport declarations only; it cannot declare
 a research run `OK`. Draft templates intentionally fail it.
