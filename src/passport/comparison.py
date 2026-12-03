@@ -1,23 +1,16 @@
 """Compare selected observations in two previously exported Passport bundles."""
 
-import json
 from pathlib import Path
 from typing import Any
 
-from passport.feed import checksum
-from passport.render import document
+from passport.render import read_bundle
 
 
 def compare_bundles(before: str | Path, after: str | Path) -> dict[str, Any]:
     """Compare periods across bundles, including absences and changes in source vintage."""
 
     def read(path: Path) -> tuple[dict[str, Any], dict[tuple[str, ...], dict[str, Any]]]:
-        manifest = json.loads((path / "manifest.json").read_text())
-        if manifest["schema_version"] != 1:
-            raise ValueError("Unsupported bundle schema")
-        if checksum(path / "observations.parquet") != manifest["sha256"]["observations.parquet"]:
-            raise ValueError("Observation checksum mismatch")
-        data = document(path)
+        data = read_bundle(path)
         rows: dict[tuple[str, ...], dict[str, Any]] = {
             (r["series_id"], r["period_start"], r["period_end"]): r for r in data["observations"]
         }

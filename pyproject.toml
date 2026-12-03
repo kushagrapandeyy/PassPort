@@ -31,6 +31,10 @@ dev = [
   "types-PyYAML>=6,<7",
 ]
 
+[project.urls]
+Repository = "https://github.com/kushagrapandeyy/PassPort"
+Issues = "https://github.com/kushagrapandeyy/PassPort/issues"
+
 [project.scripts]
 passport = "passport.cli:app"
 passport-mcp = "passport.mcp_server:main"

@@ -8,6 +8,7 @@ DuckDB store and ingestion and export logic. Use one writer per project.
 
 | Task | CLI | Python (with `p = Project("research")`) |
 | --- | --- | --- |
+| Read an existing export offline | `passport read bundle --limit 5` | `read_bundle("bundle", limit=5)` (import from `passport`) |
 | Initialize or upgrade storage | `passport init research` | `Project.init("research")` |
 | Refresh and export SEC revenue | `passport pull ETSY --project research` | `p.pull("ETSY")` |
 | Include article views | Add `--article Etsy` to pull | `p.pull("ETSY", article="Etsy")` |

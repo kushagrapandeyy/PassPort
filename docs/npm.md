@@ -1,10 +1,10 @@
 # Run Passport with npm or npx
 
-The npm archive includes the same MIT-licensed Python source used by the CLI and MCP server. It exposes two executables, `passport` and `passport-mcp`. The current release is a **downloadable development archive**. The commands below reference the archive you downloaded.
+The npm archive includes the same MIT-licensed Python source used by the CLI and MCP server. It exposes two executables, `passport` and `passport-mcp`. Build the development archive from a source checkout with `npm pack`. Run the commands below in the directory containing the resulting .tgz file.
 
 ## Install or run once
 
-Install Node.js 20+ with npm and Python 3.11+ with venv and pip. On Linux distributions that package venv separately, install the venv package for your Python version. First launch needs network access to install Python dependencies. Put the downloaded `.tgz` in the working directory, then choose one approach.
+Install Node.js 20+ with npm and Python 3.11+ with venv and pip. On Linux distributions that package venv separately, install the venv package for your Python version. First launch needs network access to install Python dependencies. Choose one approach after packing the archive.
 
 | Use case | Command |
 | --- | --- |

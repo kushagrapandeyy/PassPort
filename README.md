@@ -1,128 +1,75 @@
 # Passport
 
-Passport is a Python library and command-line tool for building point-in-time financial data feeds. Give it a ticker and it retrieves SEC revenue facts, selects eligible filing vintages, and writes a Parquet bundle with the evidence behind each row.
+Retrieve quarterly SEC financial facts and trace each value to its filing, retrieval receipt and earliest modeled use date. Passport runs locally as a Python library, terminal command or MCP stdio server.
 
-## Install and explore
+## Install
 
-Download the npm archive, then run it directly from the terminal (Node 20+ and Python 3.11+):
+Download or clone the [source repository](https://github.com/kushagrapandeyy/PassPort), then run these commands from the checkout with Python 3.11+ on macOS or Linux.
 
 ```sh
-npx --yes --package=./passport-research-0.1.0-dev.0.tgz -- passport --help
-```
-
-For repeated use, install the archive with `npm install -g ./passport-research-0.1.0-dev.0.tgz`. Then run `passport pull --help`, `passport compare --help`, or `passport-mcp --help`. Python-only installation is documented below. This development build is distributed as local archives; registry release is pending.
-
-| What you want to do | Guide |
-| --- | --- |
-| Install with npm/npx or configure a stdio host | [Terminal installation](docs/npm.md) |
-| Fetch a filing or use Passport in a notebook | [CLI and Python reference](docs/usage.md) |
-| Pull JSON or Markdown from an MCP client | [MCP setup and tool contract](docs/install-and-mcp.md) |
-| Compare filing values and interpret revision markers | [Comparison walkthrough](docs/comparisons.md) |
-| Consume Parquet or contribute a connector | [Feed contract](docs/data-feeds.md) · [API guidelines](docs/api-guidelines.md) |
-| Understand implemented and planned features | [Release status](docs/status.md) |
-
-## Quick start
-
-Install from this checkout with Python 3.11 or later:
-
-```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
+passport --version
 ```
 
-Set your SEC contact identity once in the environment (replace the example), or use an existing project's `client_label`. From the directory where you want to keep the research project, run:
+On Windows, create the environment with `py -3 -m venv .venv` and activate it in PowerShell with `.\.venv\Scripts\Activate.ps1`. For an isolated CLI with uv already installed, use `uv tool install .` from the checkout. For MCP, install `python -m pip install '.[mcp]'` in your environment. Development builds are available from source. Registry publication is pending. [npm and npx installation](docs/npm.md)
 
-```bash
-export PASSPORT_USER_AGENT='Passport/0.1 (Your Name, you@example.org)'
-passport pull ETSY --inspection
+## Read your first quarter offline
+
+The checkout includes two small Etsy revenue bundles built from recorded SEC responses. From the repository root:
+
+```sh
+passport read examples/etsy/before --period-end 2025-09-30
+passport read examples/etsy/before --period-end 2025-09-30 --format md
+passport compare examples/etsy/before examples/etsy/after
 ```
 
-The command creates the project, resolves Etsy's SEC identifier, and prints the completed bundle directory. Add `--article Etsy` to collect Wikipedia pageviews for the latest fiscal quarter available at the cutoff. Use `--as-of 2026-01-01T00:00:00Z` to reproduce the historical selection. Inspection bundles include unsigned-source findings. Once the source declarations and required reviews are complete, use `passport pull ETSY` for a declared feed.
+The first command returns JSON for Etsy’s July–September 2025 quarter. The filing reported $678,026,000. Its acceptance time and the research policy’s usable time are separate fields. The unsigned source declaration appears as `BLOCKED` in this inspection copy. The screenshots use jq to select fields from the full JSON output.
 
-## Markdown, JSON and MCP
+![Reading the quarter in the CLI, showing its filing accession, acceptance time and usable time](docs/images/read-quarter.png)
 
-Install the optional server with `python -m pip install '.[mcp]'`. Use
-`passport pull ETSY --inspection --format md > revenue.md` for a readable table,
-or `--format json` for structured records. An MCP host can launch
-`passport-mcp --project /absolute/path/to/research` and call the `observations` tool.
-See the [installation and MCP guide](docs/install-and-mcp.md) for download options,
-host configuration, and an example fiscal-period query.
+At the later cutoff, a different filing reports $624,153,000 for the same quarter. The comparison marks the $53,873,000 decrease as `VALUE_CHANGED`. Use the filing accessions to investigate the accounting explanation. [Example data and commands](examples/etsy/README.md)
 
-## Use from Python
+![Comparing saved Etsy bundles in the CLI, showing VALUE_CHANGED and the dollar difference](docs/images/compare-quarter.png)
+
+## Use the same records in Python
 
 ```python
-from passport import Project
+from datetime import date
+from passport import read_bundle
 
-project = Project("research")
-feed = project.pull("ETSY", article="Etsy", inspection=True)
-print(feed.row_count, feed.observations, feed.manifest)
+records = read_bundle("examples/etsy/before", period_end=date(2025, 9, 30))
+quarter = records["observations"][0]
+print(quarter["value"], quarter["unit"], quarter["vintage_id"])
+# 678026000.0 USD 0001370637-25-000100
 ```
 
-Read `feed.observations` directly with a Parquet reader. Pass the same project directory in both interfaces to share stored evidence. For an existing project, `project.export(["edgar:ETSY:revenue"])` uses local data without fetching.
+## Collect your own data
 
-See the [CLI and Python reference](docs/usage.md) for methods, defaults, errors, and format conventions. The [feed contract](docs/data-feeds.md) details CSV intake, output fields, and the manifest checks for downstream jobs. The [product brief](docs/product.md) and [fintech research](docs/fintech-research.md) describe the intended signal evaluation workflow.
+Set the identity you intend to send to the SEC. A pull initializes the project, resolves the ticker, records responses and writes a bundle. This command needs network access.
 
-## Implemented foundation
-
-- Installable `src/` package, version command, `python -m passport` entry point.
-- Typed local config, unsigned SEC/Wikimedia templates and connector protocol.
-- Pydantic passport contracts and one blocking provenance gate (spec section 6.3).
-- Versioned DuckDB schema for content, retrievals, passports, series, observations,
-  derivation inputs and runs. UTC-aware timestamps preserve actual instants.
-- Raw storage deduplicates bytes by SHA-256 while retaining a UUID and timestamps
-  for each retrieval. Responses are recorded before parsing, including HTTP errors.
-- Offline tests, Ruff, strict mypy, package build, and GitHub Actions.
-
-Raw storage retains selected response headers and discards cookies/authorization.
-Callers must provide public request URLs and a client label without secrets.
-The raw writer verifies existing bytes before reusing a content path. Filesystem
-writes precede the database transaction: interrupted writes may leave orphan blobs;
-a filesystem and DuckDB transaction cannot be committed atomically.
-
-## Develop
-
-Use the [developer handbook](docs/development.md) for local setup, the request path, testing and the dev-to-main release workflow.
-
-```bash
-bash scripts/check.sh
+```sh
+export PASSPORT_USER_AGENT='Passport (Your Name, you@example.org)'
+passport pull ETSY --project research --inspection --out etsy-latest
+passport read etsy-latest --limit 3 --format md
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the supplied [architecture spec](docs/architecture-spec.md),
-and [milestones](docs/roadmap.md). The CI matrix checks Python 3.11, 3.12 and 3.13.
-CI uses explicit Python patch versions; dependency ranges are bounded in `pyproject.toml`,
-not a reproducible lockfile yet.
+In Python, use `Project("research").pull("ETSY", inspection=True)` after importing `Project` from `passport`. The returned `Feed` exposes the Parquet and manifest paths and supports `to_dict()` and `to_markdown()`. Choose a fresh output directory for each explicit export.
 
-## Scope and limits
+Coverage includes recognized USD US-GAAP revenue and operating income in 10-Q/10-K filings and amendments. An SEC registration alone does not establish coverage. Use `--article Etsy` to include English Wikipedia daily views. Historical pageview availability is assumed. Local CSV inputs use receipt-time evidence. Declared feeds require human review. [Scope and limitations](LIMITATIONS.md)
 
-Passport records declared provenance and enforces review fields. It does not certify
-legal use or absence of material non-public information. Human compliance and legal
-sign-off remain necessary. See [LIMITATIONS.md](LIMITATIONS.md).
+## Documentation
 
-Historical API responses retrieved today do not prove past availability. The planned
-SEC policy is `rule_based` and the Wikimedia policy is `assumed`. `verified` timing
-will require actual stored retrieval evidence. v0.1 will report descriptive evidence,
-not a statistical pass or trading recommendation.
+| Task | Guide |
+| --- | --- |
+| Discover command options | `passport --help` or `passport COMMAND --help` |
+| Query from the terminal or a notebook | [CLI and Python reference](docs/usage.md) |
+| Run a local agent connector | [MCP setup and tool contract](docs/install-and-mcp.md) |
+| Ingest CSV or consume Parquet and lineage | [Feed contract](docs/data-feeds.md) |
+| Interpret comparison markers | [Revision walkthrough](docs/comparisons.md) |
+| Evaluate fit for a team | [Usage audit](docs/usage-audit.md) · [Release status](docs/status.md) |
+| Understand the product and design | [Product brief](docs/product.md) · [Architecture](docs/architecture-spec.md) · [Fintech research](docs/fintech-research.md) |
+| Contribute and track changes | [Contributing](CONTRIBUTING.md) · [Developer handbook](docs/development.md) · [API guidelines](docs/api-guidelines.md) · [Changelog](CHANGELOG.md) |
 
-## Related work and source documentation
-
-The initial design reviewed the projects listed in the supplied spec:
-[asfiled](https://github.com/paul-weiss/asfiled),
-[pitedgar](https://github.com/arielNacamulli/pitedgar),
-[valuein](https://github.com/valuein/valuein),
-[nowcastkit](https://github.com/rsinon/nowcastkit),
-[Consumer-Gig-Nowcast](https://github.com/david984-code/Consumer-Gig-Nowcast),
-[backtestlint](https://github.com/TPOALOS/backtestlint),
-[respectscraper](https://github.com/Zakhele-TechWannabe/respectscraper), and the
-[FISD alternative-data council](https://github.com/siia-fisd/altdata-council).
-Passport's intended contribution is a provenance and timing gate before a signal
-comparison. No code from these projects is included in this scaffold.
-
-Connector implementation must follow the
-[SEC API documentation](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
-and [Wikimedia pageview documentation](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/reference/page-views.html),
-including their linked access policies. Recheck rate limits when building connectors.
-
-## License
-
-MIT; see [LICENSE](LICENSE).
+Passport is MIT licensed. [License](LICENSE)

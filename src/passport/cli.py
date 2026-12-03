@@ -9,7 +9,7 @@ import typer
 import yaml
 from pydantic import ValidationError
 
-from passport import Project, __version__
+from passport import Project, __version__, read_bundle
 from passport.config import load_config
 from passport.passport_.gate import check_file
 
@@ -162,8 +162,8 @@ def fetch_wikimedia(
 @app.command("export")
 def export_snapshot(
     series: Annotated[list[str], typer.Option(help="Repeat for each required series.")],
-    as_of: Annotated[str, typer.Option(help="ISO timestamp including UTC offset.")],
     out: Annotated[Path, typer.Option(help="New directory for the complete Parquet bundle.")],
+    as_of: Annotated[str | None, typer.Option(help="Offset-aware cutoff, default now.")] = None,
     project: Annotated[Path, typer.Option()] = Path("."),
     inspection: Annotated[
         bool, typer.Option(help="Label an inspection copy with gate findings.")
@@ -175,10 +175,9 @@ def export_snapshot(
     import duckdb
 
     try:
+        cutoff = datetime.fromisoformat(as_of) if as_of else None
         count = (
-            Project(project)
-            .export(series, as_of=datetime.fromisoformat(as_of), out=out, inspection=inspection)
-            .row_count
+            Project(project).export(series, as_of=cutoff, out=out, inspection=inspection).row_count
         )
     except (OSError, ValueError, KeyError, duckdb.Error, yaml.YAMLError) as exc:
         typer.echo(f"Export failed: {exc}", err=True)
@@ -288,4 +287,35 @@ def compare(
         typer.echo(json.dumps(compare_bundles(before, after), allow_nan=False))
     except (OSError, ValueError, KeyError, duckdb.Error) as exc:
         typer.echo(f"Comparison failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+
+
+class RecordFormat(StrEnum):
+    json = "json"
+    md = "md"
+
+
+@app.command()
+def read(
+    bundle: Annotated[Path, typer.Argument(help="Completed bundle directory.")],
+    output_format: Annotated[RecordFormat, typer.Option("--format")] = RecordFormat.json,
+    period_end: Annotated[str | None, typer.Option(help="Fiscal period end, YYYY-MM-DD.")] = None,
+    limit: Annotated[int | None, typer.Option(min=1, help="Maximum rows, newest first.")] = None,
+) -> None:
+    """Read a saved bundle offline as JSON or Markdown."""
+    from datetime import date
+
+    import duckdb
+
+    from passport.render import markdown
+
+    try:
+        end = date.fromisoformat(period_end) if period_end else None
+        records = read_bundle(bundle, period_end=end, limit=limit)
+        if output_format == RecordFormat.md:
+            typer.echo(markdown(records), nl=False)
+        else:
+            typer.echo(json.dumps(records, allow_nan=False))
+    except (OSError, ValueError, KeyError, TypeError, duckdb.Error) as exc:
+        typer.echo(f"Read failed: {exc}", err=True)
         raise typer.Exit(1) from exc

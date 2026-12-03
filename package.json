@@ -5,5 +5,5 @@
   "license": "MIT",
   "engines": { "node": ">=20" },
   "bin": { "passport": "bin/passport.cjs", "passport-mcp": "bin/passport-mcp.cjs" },
-  "files": ["bin/", "src/passport/", "!**/__pycache__/**", "!**/*.pyc", "pyproject.toml", "README.md", "LICENSE", "CONTRIBUTING.md", "LIMITATIONS.md", "docs/", "examples/csv_snapshot/"]
+  "files": ["bin/", "src/passport/", "!**/__pycache__/**", "!**/*.pyc", "pyproject.toml", "README.md", "LICENSE", "CONTRIBUTING.md", "LIMITATIONS.md", "docs/", "examples/", "CHANGELOG.md"]
 }

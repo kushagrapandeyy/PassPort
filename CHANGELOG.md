@@ -1,0 +1,11 @@
+# Changelog
+
+## Unreleased
+
+- Read an existing export offline with `passport read BUNDLE` or `passport.read_bundle(path)`. Both return the selected observations and declaration status and check the observation file against the manifest.
+- Run `passport export` with the current UTC cutoff by omitting `--as-of`. Existing explicitly dated exports keep their selection behavior.
+- Reproduce the filing revision walkthrough from two bundled Etsy snapshots and compare the CLI output with screenshots.
+
+## Development baseline · 0.1.0.dev0
+
+The source distribution includes local SEC, Wikimedia and CSV intake, point-in-time Parquet exports, filing vintage comparisons and an optional MCP stdio server. See the [status matrix](docs/status.md) for supported data and review boundaries.

@@ -44,3 +44,5 @@ Package publication is a separate maintainer action.
 
 See the [developer handbook](docs/development.md) for the data flow, test strategy,
 and release verification commands.
+
+For user-visible changes, update the Unreleased section of [the changelog](CHANGELOG.md) and exercise the documented public entry point. For documentation screenshots, run the commands against the versioned example bundles and keep their text equivalents alongside the images.

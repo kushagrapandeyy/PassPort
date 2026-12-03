@@ -59,3 +59,21 @@ def test_markers_units_and_checksum(tmp_path):
     (before / "observations.parquet").write_bytes(b"changed")
     with pytest.raises(ValueError, match="checksum"):
         compare_bundles(before, after)
+
+
+def test_offline_example_via_cli_and_library():
+    from datetime import date
+
+    from typer.testing import CliRunner
+
+    from passport import read_bundle
+    from passport.cli import app
+
+    path = Path(__file__).resolve().parents[2] / "examples/etsy/before"
+    records = read_bundle(path, period_end=date(2025, 9, 30))
+    result = CliRunner().invoke(app, ["read", str(path), "--period-end", "2025-09-30"])
+    assert result.exit_code == 0
+    assert json.loads(result.output) == records
+    assert records["declaration_status"] == "BLOCKED"
+    assert records["returned_rows"] == 1
+    assert records["observations"][0]["value"] == 678026000

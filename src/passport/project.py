@@ -17,7 +17,7 @@ from passport.connectors.csvfile import import_csv
 from passport.connectors.http import json_reader
 from passport.feed import export_feed
 from passport.passport_.gate import check_file
-from passport.render import document, markdown
+from passport.render import markdown, read_bundle
 from passport.store.duck import open_store
 
 
@@ -58,7 +58,7 @@ class Feed:
         self, *, period_end: date | None = None, limit: int | None = None
     ) -> dict[str, Any]:
         """Return a JSON-compatible observation document with provenance and gate status."""
-        return document(self.directory, period_end=period_end, limit=limit)
+        return read_bundle(self.directory, period_end=period_end, limit=limit)
 
     def to_markdown(self, *, period_end: date | None = None, limit: int | None = None) -> str:
         """Render the selected observations as a Markdown table."""

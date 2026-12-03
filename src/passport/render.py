@@ -8,14 +8,21 @@ from typing import Any
 
 import duckdb
 
+from passport.feed import checksum
 
-def document(
-    directory: Path, *, period_end: date | None = None, limit: int | None = None
+
+def read_bundle(
+    directory: str | Path, *, period_end: date | None = None, limit: int | None = None
 ) -> dict[str, Any]:
     """Return JSON-compatible rows, newest period first, with a matched-row count."""
     if limit is not None and limit < 1:
         raise ValueError("limit must be positive")
+    directory = Path(directory)
     manifest = json.loads((directory / "manifest.json").read_text())
+    if manifest["schema_version"] != 1:
+        raise ValueError("Unsupported bundle schema")
+    if checksum(directory / "observations.parquet") != manifest["sha256"]["observations.parquet"]:
+        raise ValueError("Observation checksum mismatch")
     query = "SELECT * FROM read_parquet(?)"
     params: list[Any] = [str(directory / "observations.parquet")]
     if period_end is not None:
