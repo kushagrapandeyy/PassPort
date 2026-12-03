@@ -84,3 +84,17 @@ def test_installed_demo_account_and_continuous_mode(tmp_path, monkeypatch):
     result = runner.invoke(app, ["watch", "--account", account, "run", "--every", "5"])
     assert '"new_incidents": []' in result.stdout
     assert sleeps == [300]
+
+
+def test_browser_review_escapes_handoff_and_links_filing(tmp_path):
+    runner = CliRunner()
+    account = str(tmp_path / "desk")
+    runner.invoke(app, ["demo", "--incident-account", account])
+    watch = ["watch", "--account", account]
+    runner.invoke(app, [*watch, "update", "1", "take", "--owner", "<script>owner</script>"])
+    result = runner.invoke(app, [*watch, "review", "--no-open"])
+    assert result.exit_code == 0
+    page = Path(result.stdout.strip()).read_text()
+    assert "678,026,000 USD" in page and "624,153,000 USD" in page
+    assert "&lt;script&gt;owner" in page and "<script>" not in page
+    assert "0001370637-26-000092-index.htm" in page and "BLOCKED" in page

@@ -11,6 +11,7 @@ From any directory, choose a new demo account path. The installed package suppli
 ```sh
 passport demo --incident-account desk-demo
 export PASSPORT_ACCOUNT="$PWD/desk-demo"
+passport watch review
 passport watch show 1
 passport watch update 1 take --owner data-engineer
 passport watch update 1 escalate --owner fundamentals-lead --note "Review Depop reporting scope before backfill"
@@ -42,3 +43,10 @@ To check a specific warehouse extract, add `--extract /absolute/path/etsy.csv` w
 - A one-shot batch exits 0 for a completed cycle without new incidents, 3 when it opened incidents, or 1 if any check failed. Partial failures retain successful companies' incidents and return both arrays. For publication gates, consult unresolved inbox states as well as batch errors. An unchanged outstanding incident does not repeatedly page the desk.
 - Incident IDs are local to the account. Use the same PASSPORT_ACCOUNT or `passport watch --account PATH` for every command. Takes and escalations change the owner; a note is required for escalation or resolution. A later clean scan never closes an investigation. An extract discrepancy can produce a new incident when it disappears in a successful check and recurs.
 - Inspection is explicit on live runs. A saved bundle retains its original declaration status. Account state and the evidence captured when an incident opens are in `.passport/watch.sqlite3`. Owner names are team-supplied labels; file permissions determine access. Account directories provide local organization, not hosted tenant authentication.
+
+
+## Browser review and issuer coverage
+
+Run `passport watch review` to open a read-only HTML snapshot for the selected account. It includes the watchlist, changed amounts, filing links when the CIK and accession are available, ownership and handoff notes. Rerun after a scan or handoff to refresh it. On a headless host, `passport watch review --no-open` prints the generated path. The report contains local account evidence; apply the same access controls as the account directory.
+
+Etsy supplies the offline demo. Live bookmarks accept SEC tickers and support recognized USD US-GAAP revenue or operating income duration facts in 10-Q and 10-K filings and their amendments. A successful bookmark saves a request; the first successful scan establishes actual coverage for that ticker and metric. Foreign issuers reporting only on 20-F or 6-K, custom-only tags, missing ticker mappings and non-USD facts can fall outside this connector. A coverage error appears under the ticker in the batch result. To try Apple, run `passport watch bookmark AAPL` then `passport watch run --inspection` with your SEC contact configured.

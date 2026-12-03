@@ -137,3 +137,22 @@ def update(
     with account_store(ctx.obj) as db:
         watch.handoff(db, incident, action, owner, note)
     typer.echo(f"Recorded {action.value} for #{incident} ({owner})")
+
+
+@app.command()
+def review(
+    ctx: typer.Context,
+    launch: Annotated[
+        bool, typer.Option("--open/--no-open", help="Open the snapshot in your browser.")
+    ] = True,
+) -> None:
+    """Render a local HTML review with filing comparisons, owners and handoff history."""
+    import webbrowser
+
+    from passport.review import write_review
+
+    with account_store(ctx.obj) as db:
+        output = write_review(ctx.obj, db)
+    typer.echo(str(output))
+    if launch:
+        webbrowser.open(output.as_uri())

@@ -397,4 +397,4 @@ def demo(
                     raise ValueError(str(batch["errors"]))
             alert = batch["new_incidents"][0]
         typer.echo(f"NEW #{alert['id']} {alert['ticker']} {alert['period_end']} {alert['reason']}")
-        typer.echo(f"Account: {incident_account.resolve()} · use watch show {alert['id']}")
+        typer.echo(f"Review in your browser: passport watch --account {incident_account} review")

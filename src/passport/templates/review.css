@@ -1,0 +1,23 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #202f30; background: #f7f6f1; font: 16px/1.55 "Inter", system-ui, sans-serif }
+main { max-width: 1180px; margin: auto; padding: 28px 5vw 70px }
+.mast, header { display: flex; justify-content: space-between; align-items: center; gap: 16px }
+.mast { border-bottom: 2px solid #214946; padding-bottom: 15px }
+.mast b { font: bold 28px Georgia, serif; color: #15534e }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.14 }
+h1 { font-size: clamp(42px,6vw,68px); margin: 48px 0 8px }
+h2 { font-size: clamp(27px,3vw,38px); margin: 22px 0 8px }
+h3 { font-size: 16px; margin: 0 0 8px }
+p { margin: 8px 0 16px; color: #435654 }
+.layout { display: grid; grid-template-columns: minmax(140px,1fr) 4fr; gap: 24px; border-top: 1px solid #c0cfcb; padding-top: 24px; margin-top: 28px }
+aside ul { padding: 0; list-style: none }
+article { padding: clamp(18px,3vw,32px); background: #fff; border: 1px solid #c0cfcb; border-radius: 8px; margin-bottom: 18px; overflow-wrap: anywhere }
+header { color: #49635e; font-size: 14px }
+.status { padding: 2px 12px; background: #e4efeb; border-radius: 14px; color: #22534b }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 22px 0 }
+section { padding: 15px; background: #f1f4f1; color: #415a54; font-size: 14px }
+section strong { display: block; color: #163f39; font-size: clamp(19px,2.2vw,29px); font-variant-numeric: tabular-nums }
+a, summary { color: #14534d }
+details { border-top: 1px solid #d6deda; padding-top: 12px }
+summary { cursor: pointer; font-weight: 600 }
+@media (max-width: 700px) { .layout,.pair { grid-template-columns: 1fr } h1 { margin-top: 28px } }
