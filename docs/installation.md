@@ -11,6 +11,16 @@ curl -fsSL "https://raw.githubusercontent.com/kushagrapandeyy/PassPort/$PASSPORT
 
 Dependencies resolve within the Python package's version bounds. A source pin alone does not lock dependency versions. The default install is the core CLI. Set PASSPORT_PYTHON to select an interpreter, PASSPORT_BIN_DIR for a custom absolute bin directory, or XDG_DATA_HOME for the runtime location. Rerunning installs a new verified runtime. Older runtimes remain available for in-flight processes. For removal, unlink the installer-owned passport command and remove the passport-cli directory under XDG_DATA_HOME (default ~/.local/share). Keep research project directories if you need their data.
 
+## First launch and returning users
+
+Run `passport start` (or `~/.local/bin/passport start` if needed). The browser opens a local desk. Pick **Explore offline example** to follow a recorded filing change, or **Set up my own data instead** to go directly to your settings. Closing the browser preserves the account. Stop the server with Ctrl+C.
+
+The default account lives at `~/.local/share/passport/personal`. Use `passport start --account ./research` to open an existing account. Automation can set `PASSPORT_ACCOUNT` for the start command, or use `--no-open` to print the local URL. Each account has its own watchlist, incidents, practice area and saved connection settings.
+
+Use **Workspace setup** to add one service at a time. Browser-saved credentials go into the selected account’s private `.env.local` file. Settings exported in the launching shell take precedence and can apply to multiple accounts. GLEIF and OpenFIGI are available when you open an incident. Phone alerts require a test and receipt confirmation in the desk. Recurring checks require a running watch process or scheduler.
+
+![Workspace setup showing independent connections and the optional notification test](images/workspace-setup.png)
+
 ## Configure only for the jobs you run
 
 | Job | Configuration |

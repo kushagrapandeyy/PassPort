@@ -29,3 +29,11 @@ select,input,textarea { display: block; box-sizing: border-box; width: 100%; max
 .handoff { margin-top: 16px }
 
 pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; margin: 24px 0 }
+.options article { margin: 0 }
+.options h2 { margin: 0; font-size: 25px }
+.options header { align-items: baseline }
+.mast a { font-weight: 600 }
+[role="status"] { padding: 14px; background: #e8f0eb }
+table { border-collapse: collapse; margin: 1rem 0 }
+td, th { padding: .4rem 1rem; border-bottom: 1px solid #ccd6cf; text-align: left }

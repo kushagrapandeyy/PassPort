@@ -5,18 +5,23 @@ import os
 import sqlite3
 import ssl
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import certifi
+from dotenv import dotenv_values
 
 from passport import watch
 
 
-def answer(db: sqlite3.Connection, ident: int, question: str) -> None:
-    key = os.environ.get("OPENAI_API_KEY")
-    model = os.environ.get("PASSPORT_OPENAI_MODEL")
+def answer(
+    db: sqlite3.Connection, ident: int, question: str, *, account: Path | None = None
+) -> None:
+    local = dotenv_values(account / ".env.local", interpolate=False) if account else {}
+    key = os.environ.get("OPENAI_API_KEY") or local.get("OPENAI_API_KEY")
+    model = os.environ.get("PASSPORT_OPENAI_MODEL") or local.get("PASSPORT_OPENAI_MODEL")
     if not key or not model:
         raise ValueError("Set OPENAI_API_KEY and PASSPORT_OPENAI_MODEL to enable model questions.")
     question = question.strip()

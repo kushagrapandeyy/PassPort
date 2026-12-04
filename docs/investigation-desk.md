@@ -1,11 +1,6 @@
 # Investigate a financial data incident
 
-Start with an incident in your account. The browser desk can inspect a filing, retain supporting facts, answer an optional follow-up question, and record the reviewer's decision. For an offline first run, choose a fresh directory:
-
-```sh
-passport demo --incident-account research-demo
-passport watch --account research-demo desk
-```
+Run `passport start` and choose **Explore offline example**. Passport opens a separate practice desk with an Etsy discrepancy ready for review. To investigate your actual watchlist, open its directory with `passport start --account ./research-demo`. You can revisit **Workspace setup** from the live desk at any time.
 
 Click **Investigate filing** on the Etsy discrepancy. The filing reports $624.153m of consolidated revenue. A discontinued-operations revenue fact in the Depop context reports $53.873m for the same three months, exactly the difference from the $678.026m warehouse row. The page labels this a candidate explanation. Open the filing, verify the note and decide which definition the warehouse promises. Open **Assign, escalate or resolve** to record the owner and decision. **Download incident brief** creates a read-only HTML file for that case, including findings, source links and handoff history.
 
@@ -21,7 +16,7 @@ Click **Investigate filing** on the Etsy discrepancy. The filing reports $624.15
 
 ## Ask a question using a model
 
-The SEC investigation and browser handoffs work without a model. To enable OpenAI follow-up questions, supply your own OPENAI_API_KEY and set PASSPORT_OPENAI_MODEL to a model your account can use with structured outputs on the Responses API. Then run:
+The SEC investigation and browser handoffs work without a model. In **Workspace setup → Model questions**, enter your own key and model to enable questions for this account. For a single CLI-launched session, supply your own OPENAI_API_KEY and set PASSPORT_OPENAI_MODEL to a model your account can use with structured outputs on the Responses API. Then run:
 
 ```sh
 passport watch --account research-demo desk --enable-ai
@@ -43,7 +38,7 @@ From the terminal, use `passport watch --account research-demo instruments 1 --e
 
 **GLEIF is immediately available.** In an incident, open **Check legal entity and parents**, enter the legal name and click **Search GLEIF**. Or run `passport watch --account research-demo entities 1 --name Etsy`. Results include up to five candidates, the provider's total count, LEI, registration status, jurisdiction and links to available direct/ultimate parent information or reporting exceptions. A reporting exception means the provider documents an exception to reporting the parent. Review the candidates before relying on a match. No API key or signup is needed. The latest result is retained in the account desk and exported brief. [GLEIF API documentation](https://api.gleif.org/docs)
 
-**ntfy requires a destination you control.** Subscribe your phone or desktop client to the same server and topic you intend to use. For a private desk use an access-controlled topic and a token with publish access. In the account directory's `.env.local` (for example `research-demo/.env.local`), add these settings alongside any existing entries:
+**ntfy requires a destination you control.** Subscribe your phone or desktop client to the same server and topic you intend to use. For a private desk use an access-controlled topic and a token with publish access. In **Workspace setup → Phone alerts**, enter the topic URL, send a test, then confirm receipt on the setup page. For terminal setup, in the account directory's `.env.local` (for example `research-demo/.env.local`), add these settings alongside any existing entries:
 
 ```dotenv
 NTFY_TOPIC_URL=https://ntfy.sh/YOUR_TOPIC

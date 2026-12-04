@@ -29,6 +29,6 @@ set -eu
     if [ ! -L "$target" ]; then ln -s "$root/current/bin/passport" "$target"; fi
     "$python" -c 'import os, sys; os.replace(sys.argv[1], sys.argv[2])' "$runtime/next" "$root/current"
     runtime=''
-    echo "Verified. Run: $target demo"
+    echo "Verified. Open your personal desk: $target start"
     case ":${PATH:-}:" in *":$bin:"*) ;; *) echo "For the short command, add $bin to PATH.";; esac
 )

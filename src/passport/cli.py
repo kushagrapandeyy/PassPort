@@ -381,22 +381,14 @@ def demo(
         f"Investigate accession {fact['vintage_id']}. Reference is an inspection bundle."
     )
     if incident_account is not None:
-        from passport import watch
+        from passport.onboarding import seed_example
 
         try:
             incident_account.mkdir(parents=True, exist_ok=False)
         except FileExistsError as exc:
             raise typer.BadParameter("Choose a new directory for the demo account") from exc
-        with watch.store(incident_account) as db:
-            for vintage in ("before", "after"):
-                watch.bookmark(
-                    db, "ETSY", "revenue", examples / "warehouse.csv", examples / vintage
-                )
-                batch = watch.run(db, incident_account, inspection=True)
-                if batch["errors"]:
-                    raise ValueError(str(batch["errors"]))
-            alert = batch["new_incidents"][0]
-        typer.echo(f"NEW #{alert['id']} {alert['ticker']} {alert['period_end']} {alert['reason']}")
+        ident = seed_example(incident_account)
+        typer.echo(f"NEW #{ident} ETSY 2025-09-30 VALUE_MISMATCH")
         typer.echo(f"Investigate in your browser: passport watch --account {incident_account} desk")
 
 
@@ -436,3 +428,18 @@ def fred(
     except (ValueError, KeyError, OSError, duckdb.Error, yaml.YAMLError) as exc:
         typer.echo(f"FRED lookup failed: {exc}", err=True)
         raise typer.Exit(1) from exc
+
+
+@app.command()
+def start(
+    account: Annotated[
+        Path | None, typer.Option(envvar="PASSPORT_ACCOUNT", help="Account directory to open.")
+    ] = None,
+    port: Annotated[int, typer.Option(min=0, max=65535)] = 0,
+    launch: Annotated[bool, typer.Option("--open/--no-open")] = True,
+) -> None:
+    """Open your persistent personal desk. All external services are optional."""
+    from passport.watch_cli import launch_desk
+
+    directory = account if account else Path.home() / ".local" / "share" / "passport" / "personal"
+    launch_desk(directory.resolve(), port, launch, False)

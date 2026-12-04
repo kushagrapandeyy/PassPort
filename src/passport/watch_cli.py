@@ -189,11 +189,15 @@ def desk(
     launch: Annotated[bool, typer.Option("--open/--no-open")] = True,
 ) -> None:
     """Open the interactive local desk. Ctrl-C stops the server."""
+    launch_desk(ctx.obj, port, launch, enable_ai)
+
+
+def launch_desk(account: Path, port: int, launch: bool, enable_ai: bool) -> None:
     import webbrowser
 
     from passport.desk import make_desk
 
-    with make_desk(ctx.obj, port, ai=enable_ai) as server:
+    with make_desk(account, port, ai=enable_ai) as server:
         url = f"http://127.0.0.1:{server.server_port}"
         typer.echo(url)
         if launch:

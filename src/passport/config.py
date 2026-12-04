@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 import yaml
+from dotenv import dotenv_values
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
 NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -31,4 +32,8 @@ class ProjectConfig(BaseModel):
 
 
 def load_config(project: Path) -> ProjectConfig:
-    return ProjectConfig.model_validate(yaml.safe_load((project / "passport.yaml").read_text()))
+    config = ProjectConfig.model_validate(yaml.safe_load((project / "passport.yaml").read_text()))
+    contact = dotenv_values(project / ".env.local", interpolate=False).get("PASSPORT_USER_AGENT")
+    if contact:
+        config.client_label = contact
+    return config

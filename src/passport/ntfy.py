@@ -18,6 +18,11 @@ def settings(account: Path) -> tuple[str, str]:
     local = dotenv_values(account / ".env.local", interpolate=False)
     url = os.getenv("NTFY_TOPIC_URL") or local.get("NTFY_TOPIC_URL") or ""
     token = os.getenv("NTFY_TOKEN") or local.get("NTFY_TOKEN") or ""
+    validate_url(url)
+    return url, token
+
+
+def validate_url(url: str) -> None:
     parsed = urlsplit(url)
     loopback = parsed.hostname in {"localhost", "127.0.0.1", "::1"}
     if not (parsed.scheme == "https" or (parsed.scheme == "http" and loopback)) or (
@@ -29,7 +34,6 @@ def settings(account: Path) -> tuple[str, str]:
         or not re.fullmatch(r"/[a-zA-Z0-9_-]{1,64}", parsed.path)
     ):
         raise ValueError("Set NTFY_TOPIC_URL to an HTTPS topic URL in the account's .env.local.")
-    return url, token
 
 
 def publish(url: str, token: str, message: str) -> None:

@@ -137,7 +137,7 @@ def entities(incident: dict[str, Any]) -> str:
     )
 
 
-def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
+def card(incident: dict[str, Any], token: str = "", ai: bool = False, base: str = "") -> str:
     evidence = incident["evidence"]
     issue = evidence["exception"]
     old, new = issue["input"], issue["reference"]
@@ -172,32 +172,33 @@ def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
     if token:
         hidden = f'<input type="hidden" name="token" value="{safe(token)}">'
         controls = f"""
-        <form method="post" action="/incident/{ident}/investigate">{hidden}
+        <form method="post" action="{base}/incident/{ident}/investigate">{hidden}
         <button>Investigate filing</button></form>
-        <a href="/brief/{ident}">Download incident brief</a>"""
+        <a href="{base}/brief/{ident}">Download incident brief</a>"""
         if incident["status"] != "resolved":
             controls += f"""
             <details class="handoff"><summary>Assign, escalate or resolve</summary>
-            <form method="post" action="/incident/{ident}/update">{hidden}
+            <form method="post" action="{base}/incident/{ident}/update">{hidden}
             <input type="hidden" name="revision" value="{len(incident["history"])}">
             <label>Action <select name="action"><option value="take">Take ownership</option>
             <option value="escalate">Escalate</option><option value="resolve">Resolve</option>
             </select></label><label>Owner <input name="owner" required maxlength="200"></label>
             <label>Decision or handoff note <textarea name="note" maxlength="4000"></textarea>
             </label><button>Record decision</button></form></details>"""
-        controls += f"""<details><summary>Check instrument identifiers</summary>
-        <form method="post" action="/incident/{ident}/instruments">{hidden}
-        <label>OpenFIGI exchange code
-        <input name="exchange" value="US" maxlength="8" required></label>
-        <p>Send the ticker and exchange code to OpenFIGI to find listed equity candidates.</p>
-        <button>Look up identifiers</button></form></details>"""
-        controls += f"""<details><summary>Check legal entity and parents</summary>
-        <form method="post" action="/incident/{ident}/entities">{hidden}
-        <label>Legal name <input name="name" required minlength="2" maxlength="200"></label>
-        <button>Search GLEIF</button></form></details>"""
+        if not base:
+            controls += f"""<details><summary>Check instrument identifiers</summary>
+            <form method="post" action="{base}/incident/{ident}/instruments">{hidden}
+            <label>OpenFIGI exchange code
+            <input name="exchange" value="US" maxlength="8" required></label>
+            <p>Send the ticker and exchange code to OpenFIGI to find listed equity candidates.</p>
+            <button>Look up identifiers</button></form></details>"""
+            controls += f"""<details><summary>Check legal entity and parents</summary>
+            <form method="post" action="{base}/incident/{ident}/entities">{hidden}
+            <label>Legal name <input name="name" required minlength="2" maxlength="200"></label>
+            <button>Search GLEIF</button></form></details>"""
         if ai:
             controls += f"""<details><summary>Ask about this incident</summary>
-            <form method="post" action="/incident/{ident}/ask">{hidden}
+            <form method="post" action="{base}/incident/{ident}/ask">{hidden}
             <label>Question <textarea name="question" required maxlength="1500"></textarea></label>
             <p>Send this question, the two observation values, filing identifiers, timing and
             investigation findings to OpenAI. Usage is billed to your configured API account.</p>
@@ -235,6 +236,7 @@ def review_page(
     token: str = "",
     ident: int | None = None,
     ai: bool = False,
+    practice: bool = False,
 ) -> str:
     with db:
         db.execute("BEGIN")
@@ -254,18 +256,47 @@ def review_page(
         or "<li>No companies bookmarked.</li>"
     )
     cards = (
-        "".join(card(i, token, ai) for i in incidents)
+        "".join(card(i, token, ai, "/example" if practice else "") for i in incidents)
         or "<p>No incidents recorded in this account.</p>"
     )
     active = sum(i["status"] != "resolved" for i in incidents)
     css = files("passport.templates").joinpath("review.css").read_text()
     title = "Investigation desk" if token else ("Incident brief" if ident else "Incident review")
+    nav = ""
+    welcome = ""
+    if token:
+        if practice:
+            nav = '<a href="/">Return to my workspace</a>'
+            title = "Practice incident"
+            welcome = (
+                "<p>Explore the Etsy filing and try a handoff in this separate practice desk.</p>"
+            )
+        else:
+            nav = '<a href="/setup">Workspace setup</a>'
+            sample = (
+                f'<form method="post" action="/setup/example"><input type="hidden" '
+                f'name="token" value="{safe(token)}">'
+                "<button>Explore offline example</button></form>"
+            )
+            if not entries and not incidents:
+                title = "Your research desk"
+                welcome = (
+                    "<article><h2>Investigate your first discrepancy</h2>"
+                    "<p>Compare two real Etsy filing vintages, inspect the evidence and try a "
+                    "reviewer handoff. No keys or sign-up required.</p>"
+                    + sample
+                    + '<a href="/setup">Set up my own data instead</a></article>'
+                )
+            else:
+                welcome = (
+                    "<details><summary>Explore the practice desk</summary>" + sample + "</details>"
+                )
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{safe(account.name)} · Passport incident review</title><style>{css}</style>
-    <main><div class="mast"><b>Passport</b><span>Account / {safe(account.name)}</span></div>
+    <main><div class="mast"><b>Passport</b><span>Account / {safe(account.name)}</span>{nav}</div>
     <h1>{title}</h1><p>{active} unresolved · {len(incidents)} total ·
-    Snapshot {datetime.now(UTC):%Y-%m-%d %H:%M UTC}</p>
+    Snapshot {datetime.now(UTC):%Y-%m-%d %H:%M UTC}</p>{welcome}
     <div class="layout"><aside><h3>Watchlist</h3><ul>{bookmarks}</ul></aside>
     <div>{cards}</div></div></main></html>"""
 

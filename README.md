@@ -14,24 +14,28 @@ The installer creates a private Python environment, installs the development bui
 
 For source, pinned installs, Windows, Python imports, npm or MCP, see the [installation guide](docs/installation.md).
 
-## Investigate a discrepancy in the browser
+## Open your desk
 
 ```sh
-passport demo --incident-account research-demo
-passport watch --account research-demo desk
+passport start
 ```
 
-Choose a new directory for the demo. Click **Investigate filing** to check the amount against the original filing and look for a disclosure that reconciles the difference. Download a brief or assign, escalate and resolve the incident in the same view. The example works offline. Live investigations use SEC EDGAR. The desk can also look up a ticker’s current instrument and share-class identifiers through OpenFIGI without an API key. Optional model questions use the OpenAI Responses API. [Investigation desk and setup](docs/investigation-desk.md)
+Choose **Explore offline example** to investigate a $53,873,000 change in Etsy’s reported quarterly revenue. Open **Investigate filing** to see the evidence, assign the incident or download its brief. Practice has its own history. Return to your workspace to work with your own companies.
 
-## Monitor a desk and take an incident
+Choose **Workspace setup** whenever you want to add a capability. You can skip every connection.
 
-Run `passport demo --incident-account desk-demo` for an offline replay that leaves an open Etsy discrepancy ready for review. Run `passport watch --account desk-demo review` to open a visual incident review in your browser. Use `passport watch --account desk-demo show 1` for the JSON evidence. For a live account, bookmark tickers once and run the watchlist on an interval. A new discrepancy prompts the operator and gets an incident ID for assignment, escalation and resolution. [Account monitoring walkthrough](docs/account-monitoring.md)
+| To do this | Choose this in the desk |
+| --- | --- |
+| Read a local bundle or reconcile a warehouse CSV | **Saved bundles**. Enter paths to your files. |
+| Track a company's revenue | **SEC watchlist**. Save your SEC contact, bookmark a ticker and run a check. The first check establishes a baseline. |
+| Look up economic conditions at a past date | **Economic data**. Save your FRED key and enter a series and vintage date. |
+| Identify an issuer or share class | Open an incident and search GLEIF or OpenFIGI on demand. Both searches are keyless. |
+| Receive incident and escalation alerts | **Phone alerts**. Subscribe to a topic in ntfy, test its URL and confirm receipt before enabling delivery. |
+| Ask model-assisted questions about an incident | **Model questions**. Enable your own OpenAI key and model. Each submitted question calls the provider. |
+
+Run `passport start` again to reopen the same desk. For a team project or an existing watchlist, use `passport start --account ./research`. The desk runs on your machine. For recurring collection, run the watch command on an interval. [Monitoring and handoffs](docs/account-monitoring.md) · [Installation and settings](docs/installation.md)
 
 ![Browser incident review with reported and warehouse values, owner and filing link](docs/images/incident-review.png)
-
-## Entity verification and push notifications
-
-Search GLEIF from an incident to inspect legal entity candidates and parent records. Configure an ntfy topic to receive new incident and escalation alerts. [Enable both integrations](docs/investigation-desk.md#enable-gleif-and-ntfy)
 
 ## Query economic data
 

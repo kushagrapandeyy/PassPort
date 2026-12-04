@@ -26,6 +26,7 @@ def store(account: Path) -> Iterator[sqlite3.Connection]:
     with closing(sqlite3.connect(folder / "watch.sqlite3")) as db:
         db.row_factory = sqlite3.Row
         db.executescript("""
+            CREATE TABLE IF NOT EXISTS desk_setting(name TEXT PRIMARY KEY, value TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS bookmark(
                 ticker TEXT, concept TEXT, extract TEXT, bundle TEXT,
                 PRIMARY KEY(ticker,concept));
