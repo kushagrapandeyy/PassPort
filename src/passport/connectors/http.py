@@ -27,7 +27,13 @@ class Response:
 
 
 def json_reader(
-    db: duckdb.DuckDBPyConnection, raw: Path, label: str, source_id: str, delay: float
+    db: duckdb.DuckDBPyConnection,
+    raw: Path,
+    label: str,
+    source_id: str,
+    delay: float,
+    *,
+    decode_json: bool = True,
 ) -> Callable[[str], Response]:
 
     def read(url: str) -> Response:
@@ -65,6 +71,6 @@ def json_reader(
                 body = gzip.decompress(body)
             elif encoding == "deflate":
                 body = zlib.decompress(body)
-            return Response(200, event, json.loads(body))
+            return Response(200, event, json.loads(body) if decode_json else body)
 
     return read

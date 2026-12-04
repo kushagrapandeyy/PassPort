@@ -1,5 +1,6 @@
 """Render a portable, read-only account review from a consistent watch-store snapshot."""
 
+import json
 import re
 import sqlite3
 from datetime import UTC, datetime
@@ -54,7 +55,49 @@ def filing(row: dict[str, Any] | None) -> str:
     return safe(accession)
 
 
-def card(incident: dict[str, Any]) -> str:
+def research_notes(incident: dict[str, Any]) -> str:
+    result = incident.get("investigation")
+    if not result:
+        return ""
+    title = "Candidate explanation" if result["status"] == "candidate" else "Cause unresolved"
+    verified = result.get("reference_fact")
+    evidence = (
+        (
+            f"<p><b>Filing amount checked</b> · {amount(verified)} · "
+            f"{safe(result.get('accession'))}</p>"
+        )
+        if verified
+        else ""
+    )
+    fact = result.get("fact")
+    if fact:
+        groups = [
+            m.split(":")[-1].removesuffix("Member")
+            for m in fact["members"]
+            if not m.startswith("us-gaap:")
+        ]
+        group = " · " + safe(", ".join(groups)) if groups else ""
+        evidence += (
+            f"<p><b>Discontinued operations{group}</b> · {amount(fact)}<br>"
+            f"Reporting period {safe(fact['period_start'])} to {safe(fact['period_end'])}</p>"
+            "<p>Confirm whether the dataset promises as-reported history or a later "
+            "continuing-operations comparison before approving a backfill.</p>"
+        )
+    receipt = result.get("receipt")
+    if receipt:
+        evidence += (
+            f'<a href="{safe(receipt["url"])}">Open SEC XBRL source</a>'
+            f"<details><summary>Research receipt</summary><p>{safe(receipt['mode'])} · "
+            f"retrieved {safe(receipt['retrieved_at'])}<br>SHA-256 {safe(receipt['sha256'])}"
+            f"</p><pre>{safe(json.dumps(fact or verified, indent=2))}</pre></details>"
+        )
+    return (
+        f'<section class="finding"><h3>{title}</h3><p>{safe(result["summary"])}</p>'
+        f"{evidence}</section>"
+    )
+
+
+def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
     evidence = incident["evidence"]
     issue = evidence["exception"]
     old, new = issue["input"], issue["reference"]
@@ -83,6 +126,37 @@ def card(incident: dict[str, Any]) -> str:
             delta = amount({"value": abs(change), "unit": new["unit"]})
             movement = f"<p>Reference is <b>{delta} {'lower' if change < 0 else 'higher'}</b>.</p>"
     owner = safe(incident["owner"] or "Unassigned")
+    ident = int(incident["id"])
+    controls = ""
+    if token:
+        hidden = f'<input type="hidden" name="token" value="{safe(token)}">'
+        controls = f"""
+        <form method="post" action="/incident/{ident}/investigate">{hidden}
+        <button>Investigate filing</button></form>
+        <a href="/brief/{ident}">Download incident brief</a>"""
+        if incident["status"] != "resolved":
+            controls += f"""
+            <details class="handoff"><summary>Assign, escalate or resolve</summary>
+            <form method="post" action="/incident/{ident}/update">{hidden}
+            <input type="hidden" name="revision" value="{len(incident["history"])}">
+            <label>Action <select name="action"><option value="take">Take ownership</option>
+            <option value="escalate">Escalate</option><option value="resolve">Resolve</option>
+            </select></label><label>Owner <input name="owner" required maxlength="200"></label>
+            <label>Decision or handoff note <textarea name="note" maxlength="4000"></textarea>
+            </label><button>Record decision</button></form></details>"""
+        if ai:
+            controls += f"""<details><summary>Ask about this incident</summary>
+            <form method="post" action="/incident/{ident}/ask">{hidden}
+            <label>Question <textarea name="question" required maxlength="1500"></textarea></label>
+            <p>Send this question, the two observation values, filing identifiers, timing and
+            investigation findings to OpenAI. Usage is billed to your configured API account.</p>
+            <button>Send question to OpenAI</button></form></details>"""
+    answers = "".join(
+        f"<details><summary>{safe(a['question'])}</summary><p>{safe(a['answer'])}</p>"
+        f"<p>Model commentary · {safe(a['model'])} · {safe(a['at'])}</p>"
+        f"<pre>{safe(json.dumps(a['sources'], indent=2))}</pre></details>"
+        for a in incident.get("answers", [])
+    )
     return f"""
     <article id="case-{incident["id"]}">
     <header><span>Incident {incident["id"]} · {safe(incident["ticker"])}</span>
@@ -93,6 +167,7 @@ def card(incident: dict[str, Any]) -> str:
     <div class="pair"><section>{label}<strong>{amount(old)}</strong>{filing(old)}</section>
     <section>Reference filing<strong>{amount(new)}</strong>{filing(new)}</section></div>{movement}
     <p><b>Owner</b> {owner} &nbsp; · &nbsp; <b>Reference cutoff</b> {safe(evidence["as_of"])}</p>
+    {research_notes(incident)}{answers}{controls}
     <details><summary>Evidence and review history</summary>
     <p>Bundle purpose: {safe(evidence["purpose"])}. Declaration status:
     {safe(evidence["declaration_status"])}. {" ".join(findings)}</p>
@@ -102,11 +177,23 @@ def card(incident: dict[str, Any]) -> str:
     """
 
 
-def write_review(account: Path, db: sqlite3.Connection) -> Path:
+def review_page(
+    account: Path,
+    db: sqlite3.Connection,
+    token: str = "",
+    ident: int | None = None,
+    ai: bool = False,
+) -> str:
     with db:
         db.execute("BEGIN")
         entries = watch.bookmarks(db)
-        incidents = [watch.details(db, i["id"]) for i in watch.inbox(db)]
+        incidents = (
+            [watch.details(db, ident)]
+            if ident is not None
+            else [watch.details(db, i["id"]) for i in watch.inbox(db)]
+        )
+        if ident is not None:
+            entries = [b for b in entries if b["ticker"] == incidents[0]["ticker"]]
     bookmarks = (
         "".join(
             f"<li><b>{safe(b['ticker'])}</b> · {safe(b['concept'].replace('_', ' '))}</li>"
@@ -114,17 +201,25 @@ def write_review(account: Path, db: sqlite3.Connection) -> Path:
         )
         or "<li>No companies bookmarked.</li>"
     )
-    cards = "".join(card(i) for i in incidents) or "<p>No incidents recorded in this account.</p>"
+    cards = (
+        "".join(card(i, token, ai) for i in incidents)
+        or "<p>No incidents recorded in this account.</p>"
+    )
     active = sum(i["status"] != "resolved" for i in incidents)
     css = files("passport.templates").joinpath("review.css").read_text()
-    page = f"""<!doctype html><html lang="en"><meta charset="utf-8">
+    title = "Investigation desk" if token else ("Incident brief" if ident else "Incident review")
+    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{safe(account.name)} · Passport incident review</title><style>{css}</style>
     <main><div class="mast"><b>Passport</b><span>Account / {safe(account.name)}</span></div>
-    <h1>Incident review</h1><p>{active} unresolved · {len(incidents)} total ·
+    <h1>{title}</h1><p>{active} unresolved · {len(incidents)} total ·
     Snapshot {datetime.now(UTC):%Y-%m-%d %H:%M UTC}</p>
     <div class="layout"><aside><h3>Watchlist</h3><ul>{bookmarks}</ul></aside>
     <div>{cards}</div></div></main></html>"""
+
+
+def write_review(account: Path, db: sqlite3.Connection) -> Path:
+    page = review_page(account, db)
     output = account / ".passport" / "review.html"
     with NamedTemporaryFile(dir=output.parent, mode="w", encoding="utf-8", delete=False) as temp:
         temp.write(page)

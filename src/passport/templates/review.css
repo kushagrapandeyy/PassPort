@@ -21,3 +21,11 @@ a, summary { color: #14534d }
 details { border-top: 1px solid #d6deda; padding-top: 12px }
 summary { cursor: pointer; font-weight: 600 }
 @media (max-width: 700px) { .layout,.pair { grid-template-columns: 1fr } h1 { margin-top: 28px } }
+.finding { margin: 1rem 0; border-left: 4px solid #486d63; overflow-wrap: anywhere }
+article form { margin: 12px 0 }
+button { background: #154940; color: white; border: 0; padding: .7rem 1rem; border-radius: 5px; cursor: pointer; font: inherit }
+label { display: block; margin: .75rem 0; font-weight: 600 }
+select,input,textarea { display: block; box-sizing: border-box; width: 100%; max-width: 33rem; font: inherit; padding: .4rem; border: 1px solid #788d87; border-radius: 4px }
+.handoff { margin-top: 16px }
+
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem }

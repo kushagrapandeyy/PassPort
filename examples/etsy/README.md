@@ -15,3 +15,5 @@ passport compare examples/etsy/before examples/etsy/after |
 ```
 
 The comparison matches the fiscal period across bundles. For Q3 the values come directly from two different filing accessions. Derived Q4 rows require an additional accounting-basis check across their annual and nine-month parents. [Usage audit](../../docs/usage-audit.md)
+
+The demo also includes the SEC-extracted XBRL instance for accession 0001370637-26-000092. The compressed file preserves the document bytes. The adjacent filing.json records the source URL, actual retrieval timestamp and SHA-256 of the uncompressed bytes. Investigation replays those bytes and checks the issuer, context, period and USD unit. The later retrieval is distinct from the original filing time and modeled usable time.

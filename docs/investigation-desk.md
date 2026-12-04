@@ -1,0 +1,34 @@
+# Investigate a financial data incident
+
+Start with an incident in your account. The browser desk can inspect a filing, retain supporting facts, answer an optional follow-up question, and record the reviewer's decision. For an offline first run, choose a fresh directory:
+
+```sh
+passport demo --incident-account research-demo
+passport watch --account research-demo desk
+```
+
+Click **Investigate filing** on the Etsy discrepancy. The filing reports $624.153m of consolidated revenue. A discontinued-operations revenue fact in the Depop context reports $53.873m for the same three months, exactly the difference from the $678.026m warehouse row. The page labels this a candidate explanation. Open the filing, verify the note and decide which definition the warehouse promises. Open **Assign, escalate or resolve** to record the owner and decision. **Download incident brief** creates a read-only HTML file for that case, including findings, source links and handoff history.
+
+![An Etsy incident with the checked filing amount and the matching Depop disclosure](images/investigation-desk.png)
+
+## Data access and verification
+
+- The Etsy filing is packaged with the installation. Other qualifying incidents use the issuer CIK and accession from the selected observation to fetch the SEC archive index and its extracted XBRL instance. Set PASSPORT_USER_AGENT to an identifying name and contact email for live requests. SEC access requires no API key. The project retains live response receipts before parsing.
+- The investigator can corroborate a directly reported USD revenue or operating income amount using a consolidated US-GAAP fact in the exact issuer, fiscal period and source tag. For revenue decreases it additionally checks a tagged discontinued-operations amount. A single period-matched group that bridges the difference is a candidate for review. The current rule does not attribute other causes such as acquisitions, currency changes or corrections.
+- Missing coverage, unit changes and derived quarters return investigation guidance. An ambiguous document or insufficient disclosure leaves the cause unresolved. Transport or configuration errors are surfaced as failed requests and can be retried. Investigation and research answers do not change the incident state or source declarations.
+- Each completed investigation is retained in the local watch database. The desk and exported brief show the latest one. Evidence includes the filing accession, XBRL context and fact IDs when available, receipt timestamp and document hash. Live response bytes and retrieval events remain in the project store.
+- Use `passport watch --account research-demo investigate 1` for structured output. The existing `watch review` command exports a read-only snapshot for the account. The interactive desk binds to loopback and is intended for an individual operator. Stop it with Ctrl-C.
+
+## Ask a question using a model
+
+The SEC investigation and browser handoffs work without a model. To enable OpenAI follow-up questions, supply your own OPENAI_API_KEY and set PASSPORT_OPENAI_MODEL to a model your account can use with structured outputs on the Responses API. Then run:
+
+```sh
+passport watch --account research-demo desk --enable-ai
+```
+
+After investigating a case, ask “What would I need to confirm before approving a backfill?” The form sends the question and a bounded packet of incident amounts, filing identifiers, timing, declaration status and available investigation evidence. The backend requests store=false. The reviewer initiates each billable request. Owner notes, project paths and the full filing stay out of the packet. A response must cite supplied sections. The desk labels it model commentary and retains the cited packet sections alongside the answer. A citation identifies the input used; the reviewer still assesses whether the conclusion follows. [OpenAI Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create)
+
+## Pilot evidence
+
+The offline Etsy case demonstrates an exact reconciliation. In a live Apple smoke test, an intentionally altered warehouse amount was $1 above the selected filing value for the quarter ended June 27, 2026. The investigator corroborated the reference amount from accession 0000320193-26-000020 and left the cause unresolved. The $1 discrepancy was synthetic. It does not indicate an issue with Apple's filing.

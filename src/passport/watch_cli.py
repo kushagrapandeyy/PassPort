@@ -156,3 +156,42 @@ def review(
     typer.echo(str(output))
     if launch:
         webbrowser.open(output.as_uri())
+
+
+@app.command()
+def investigate(ctx: typer.Context, incident: int) -> None:
+    """Corroborate a filing amount and look for a period-matched revenue explanation."""
+    from xml.etree.ElementTree import ParseError
+
+    import duckdb
+    import yaml
+
+    from passport.investigate import investigate as check_filing
+
+    with account_store(ctx.obj) as db:
+        try:
+            typer.echo(json.dumps(check_filing(ctx.obj, db, incident), indent=2))
+        except (ParseError, duckdb.Error, yaml.YAMLError) as exc:
+            raise ValueError(str(exc)) from exc
+
+
+@app.command()
+def desk(
+    ctx: typer.Context,
+    port: Annotated[int, typer.Option(min=0, max=65535)] = 0,
+    enable_ai: Annotated[
+        bool, typer.Option(help="Enable optional OpenAI questions for this session.")
+    ] = False,
+    launch: Annotated[bool, typer.Option("--open/--no-open")] = True,
+) -> None:
+    """Open the interactive local desk. Ctrl-C stops the server."""
+    import webbrowser
+
+    from passport.desk import make_desk
+
+    with make_desk(ctx.obj, port, ai=enable_ai) as server:
+        url = f"http://127.0.0.1:{server.server_port}"
+        typer.echo(url)
+        if launch:
+            webbrowser.open(url)
+        server.serve_forever()
