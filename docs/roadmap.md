@@ -18,4 +18,4 @@ implementation boundary, not a claim that the whole spec is built.
 7. **Reports/example:** HTML/JSON and Etsy, including timing mix and all trials counted.
 
 Set the SEC contact identity before live collection. Review declarations before signal testing.
-FRED/ALFRED is optional later; no API keys are required for the first two connectors.
+FRED/ALFRED vintage queries are available separately with a free FRED key; no API keys are required for the first two connectors.

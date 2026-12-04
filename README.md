@@ -29,6 +29,10 @@ Run `passport demo --incident-account desk-demo` for an offline replay that leav
 
 ![Browser incident review with reported and warehouse values, owner and filing link](docs/images/incident-review.png)
 
+## Query economic data
+
+With a FRED key in your project’s `.env.local`, run `passport fred UNRATE --limit 3` for recent observations, or add `--as-of YYYY-MM-DD` to select a historical vintage. [FRED setup and revision examples](docs/installation.md#fred-and-alfred-macroeconomic-data)
+
 ## Put it in a warehouse job
 
 Export the periods you want checked as a CSV. Give each row a series ID, start date, end date, value and unit. For example:

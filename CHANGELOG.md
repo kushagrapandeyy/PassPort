@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Query FRED series by historical vintage using a project-local API key and retain credential-free retrieval evidence.
+
 - Look up current listed equity identifiers from an incident using OpenFIGI. The desk, CLI and brief retain the query and candidates for review.
 
 - Investigate a filing discrepancy in the local browser desk, export a cited brief, record handoffs and optionally ask model-assisted questions about the selected evidence.

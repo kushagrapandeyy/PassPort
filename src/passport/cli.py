@@ -398,3 +398,41 @@ def demo(
             alert = batch["new_incidents"][0]
         typer.echo(f"NEW #{alert['id']} {alert['ticker']} {alert['period_end']} {alert['reason']}")
         typer.echo(f"Investigate in your browser: passport watch --account {incident_account} desk")
+
+
+@app.command()
+def fred(
+    series: Annotated[str, typer.Argument(help="FRED series ID, for example GDP or UNRATE.")],
+    project: Annotated[
+        Path, typer.Option(help="Directory for .env.local and the raw receipt.")
+    ] = Path("."),
+    as_of: Annotated[
+        str | None,
+        typer.Option(help="Vintage date YYYY-MM-DD; defaults to today in US Central time."),
+    ] = None,
+    start: Annotated[str | None, typer.Option(help="Inclusive observation start date.")] = None,
+    end: Annotated[str | None, typer.Option(help="Inclusive observation end date.")] = None,
+    limit: Annotated[
+        int, typer.Option(min=1, max=100000, help="Maximum observations, newest first.")
+    ] = 10,
+) -> None:
+    """Read a dated macroeconomic series from FRED/ALFRED as JSON."""
+    from datetime import date
+
+    import duckdb
+
+    from passport.connectors.fred import fred_observations
+
+    try:
+        result = fred_observations(
+            series,
+            project=project,
+            as_of=date.fromisoformat(as_of) if as_of else None,
+            start=date.fromisoformat(start) if start else None,
+            end=date.fromisoformat(end) if end else None,
+            limit=limit,
+        )
+        typer.echo(json.dumps(result))
+    except (ValueError, KeyError, OSError, duckdb.Error, yaml.YAMLError) as exc:
+        typer.echo(f"FRED lookup failed: {exc}", err=True)
+        raise typer.Exit(1) from exc

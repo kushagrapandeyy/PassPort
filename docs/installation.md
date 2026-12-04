@@ -23,3 +23,21 @@ Dependencies resolve within the Python package's version bounds. A source pin al
 | Run from Node | Build or install the npm development archive. [npm guide](npm.md) |
 
 On Windows, from the checkout run `py -3 -m venv .venv`, then `.\.venv\Scripts\python -m pip install .` and `.\.venv\Scripts\passport demo`. Python 3.11+ is required.
+
+## FRED and ALFRED macroeconomic data
+
+Set `FRED_API_KEY` in a local file named `.env.local` in your research project, or export it from your shell. Passport reads the file for FRED requests. The shell value takes precedence. Use `--project PATH` when running outside that directory. Keep real keys out of source control and command history.
+
+```dotenv
+FRED_API_KEY=
+```
+
+```sh
+passport fred UNRATE --limit 3
+passport fred GDP --start 2020-01-01 --end 2020-01-01 --as-of 2020-06-01
+passport fred GDP --start 2020-01-01 --end 2020-01-01 --as-of 2021-06-01
+```
+
+The GDP commands ask for the same observation using two historical vintages. Compare their values to see whether the reported figure changed. An empty list means the service returned no rows for the selection. The JSON distinguishes observation date, requested vintage date and actual retrieval timestamp. FRED missing values become null; numeric values remain decimal strings. Results are bounded by --limit (default 10, newest observations first); total_available reports the count before that limit. For Python use `from passport import fred_observations` and pass dates as `datetime.date` objects. Raw responses are saved under the project's configured store, with a credential-free source URL. These queries are independent of SEC incident monitoring.
+
+Passport uses FRED API v1 series/observations with realtime_start and realtime_end set to the requested vintage date. Series revisions and coverage vary. These dates establish daily vintage selection; they cannot establish an intraday release time. [FRED observations](https://fred.stlouisfed.org/docs/api/fred/series_observations.html) · [Real-time periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html)
