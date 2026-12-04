@@ -11,7 +11,7 @@ from typing import Annotated
 
 import typer
 
-from passport import watch
+from passport import ntfy, watch
 
 app = typer.Typer(
     no_args_is_help=True, help="Monitor an account and hand off filing discrepancies."
@@ -91,6 +91,8 @@ def run(
     while True:
         with account_store(ctx.obj) as db:
             report = watch.run(db, ctx.obj, inspection)
+            if warning := ntfy.attempt(ctx.obj, db):
+                report["errors"].append({"notification": warning})
         typer.echo(json.dumps(report))
         for alert in report["new_incidents"]:
             typer.echo(
@@ -136,6 +138,8 @@ def update(
     """Take ownership, escalate to a named reviewer, or record a resolution."""
     with account_store(ctx.obj) as db:
         watch.handoff(db, incident, action, owner, note)
+        if action == "escalate" and (warning := ntfy.attempt(ctx.obj, db)):
+            typer.echo(f"Escalation recorded; delivery pending: {warning}", err=True)
     typer.echo(f"Recorded {action.value} for #{incident} ({owner})")
 
 
@@ -210,3 +214,48 @@ def instruments(ctx: typer.Context, incident: int, exchange: str = "US") -> None
         except duckdb.Error as exc:
             raise ValueError(str(exc)) from exc
         typer.echo(json.dumps(result, indent=2))
+
+
+@app.command()
+def entities(ctx: typer.Context, incident: int, name: Annotated[str, typer.Option()]) -> None:
+    """Search GLEIF by legal name, including published parent relationship links."""
+    import duckdb
+
+    from passport.connectors.gleif import lookup
+
+    with account_store(ctx.obj) as db:
+        try:
+            typer.echo(json.dumps(lookup(ctx.obj, db, incident, name), indent=2))
+        except (KeyError, TypeError, duckdb.Error) as exc:
+            raise ValueError("Unable to load GLEIF records.") from exc
+
+
+class AlertAction(StrEnum):
+    enable = "enable"
+    disable = "disable"
+    status = "status"
+    test = "test"
+    flush = "flush"
+
+
+@app.command()
+def alerts(
+    ctx: typer.Context, action: Annotated[AlertAction, typer.Argument()] = AlertAction.status
+) -> None:
+    """Enable, test or manage ntfy delivery for this account. Disable discards pending alerts."""
+    with account_store(ctx.obj) as db:
+        if action == AlertAction.enable:
+            ntfy.enable(ctx.obj, db)
+        elif action == AlertAction.disable:
+            with db:
+                db.execute("DELETE FROM ntfy_config")
+                db.execute("DELETE FROM ntfy_pending")
+        elif action == AlertAction.test:
+            url, token = ntfy.settings(ctx.obj)
+            ntfy.publish(url, token, "Passport test notification")
+            typer.echo("Test notification accepted by ntfy.")
+        elif action == AlertAction.flush:
+            typer.echo(f"Delivered {ntfy.flush(ctx.obj, db)} queued alerts.")
+        enabled = bool(db.execute("SELECT 1 FROM ntfy_config").fetchone())
+        pending = db.execute("SELECT count(*) FROM ntfy_pending").fetchone()[0]
+        typer.echo(f"ntfy {'enabled' if enabled else 'disabled'} · {pending} pending")

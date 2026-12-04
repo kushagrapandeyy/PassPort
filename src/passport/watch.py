@@ -36,6 +36,13 @@ def store(account: Path) -> Iterator[sqlite3.Connection]:
                 present INTEGER, status TEXT, owner TEXT, opened TEXT, evidence TEXT);
             CREATE UNIQUE INDEX IF NOT EXISTS current_issue
                 ON incident(ticker,concept,fingerprint) WHERE present=1;
+            CREATE TABLE IF NOT EXISTS entity_lookup(
+                id INTEGER PRIMARY KEY,incident_id INTEGER NOT NULL,record TEXT NOT NULL);
+            CREATE INDEX IF NOT EXISTS entity_case ON entity_lookup(incident_id,id);
+            CREATE TABLE IF NOT EXISTS ntfy_config(
+                id INTEGER PRIMARY KEY,destination TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS ntfy_pending(
+                id INTEGER PRIMARY KEY,incident_id INTEGER NOT NULL,kind TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS instrument_lookup(
                 id INTEGER PRIMARY KEY, incident_id INTEGER NOT NULL, record TEXT NOT NULL);
             CREATE INDEX IF NOT EXISTS instrument_case ON instrument_lookup(incident_id,id);
@@ -47,6 +54,12 @@ def store(account: Path) -> Iterator[sqlite3.Connection]:
             CREATE TABLE IF NOT EXISTS event(
                 id INTEGER PRIMARY KEY, incident_id INTEGER, at TEXT, action TEXT,
                 owner TEXT, note TEXT);
+            CREATE TRIGGER IF NOT EXISTS queue_new AFTER INSERT ON incident
+                WHEN EXISTS(SELECT 1 FROM ntfy_config) BEGIN
+                INSERT INTO ntfy_pending(incident_id,kind) VALUES(new.id,'opened'); END;
+            CREATE TRIGGER IF NOT EXISTS queue_escalated AFTER INSERT ON event
+                WHEN new.action='escalate' AND EXISTS(SELECT 1 FROM ntfy_config) BEGIN
+                INSERT INTO ntfy_pending(incident_id,kind) VALUES(new.incident_id,'escalated'); END;
         """)
         yield db
 
@@ -213,6 +226,13 @@ def details(db: sqlite3.Connection, ident: int) -> dict[str, Any]:
         (ident,),
     ).fetchone()
     data["instrument_lookup"] = json.loads(identity[0]) if identity else None
+    entity = db.execute(
+        "SELECT record FROM entity_lookup WHERE incident_id=? ORDER BY id DESC LIMIT 1", (ident,)
+    ).fetchone()
+    data["entity_lookup"] = json.loads(entity[0]) if entity else None
+    data["pending_notifications"] = db.execute(
+        "SELECT count(*) FROM ntfy_pending WHERE incident_id=?", (ident,)
+    ).fetchone()[0]
     data["answers"] = [
         json.loads(row[0])
         for row in db.execute(

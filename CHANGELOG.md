@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Look up GLEIF legal entities and parent relationships from an incident. Enable per-account ntfy delivery with durable retry for opened and escalated incidents.
+
 - Query FRED series by historical vintage using a project-local API key and retain credential-free retrieval evidence.
 
 - Look up current listed equity identifiers from an incident using OpenFIGI. The desk, CLI and brief retain the query and candidates for review.

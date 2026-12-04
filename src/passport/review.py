@@ -115,6 +115,28 @@ def instruments(incident: dict[str, Any]) -> str:
     )
 
 
+def entities(incident: dict[str, Any]) -> str:
+    result = incident.get("entity_lookup")
+    if not result:
+        return ""
+    items = []
+    for row in result["candidates"]:
+        links = []
+        for level, relations in row["parents"].items():
+            for kind, url in relations.items():
+                links.append(f'<a href="{safe(url)}">{safe(level)} · {safe(kind)}</a>')
+        items.append(
+            f"<li><strong>{safe(row['name'])}</strong> · {safe(row['jurisdiction'])}"
+            f"<br>LEI {safe(row['lei'])} · registration {safe(row['registration'])}"
+            f"<br>{' · '.join(links)}</li>"
+        )
+    return (
+        f"<section><h3>Legal entity candidates</h3><p>GLEIF · {safe(result['query'])} · "
+        f"{len(items)} of {safe(result['total'])} results · {safe(result['retrieved_at'])}</p>"
+        f"<ul>{''.join(items)}</ul></section>"
+    )
+
+
 def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
     evidence = incident["evidence"]
     issue = evidence["exception"]
@@ -143,6 +165,7 @@ def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
             change = current - previous
             delta = amount({"value": abs(change), "unit": new["unit"]})
             movement = f"<p>Reference is <b>{delta} {'lower' if change < 0 else 'higher'}</b>.</p>"
+    pending = "<p>ntfy delivery pending</p>" if incident.get("pending_notifications") else ""
     owner = safe(incident["owner"] or "Unassigned")
     ident = int(incident["id"])
     controls = ""
@@ -168,6 +191,10 @@ def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
         <input name="exchange" value="US" maxlength="8" required></label>
         <p>Send the ticker and exchange code to OpenFIGI to find listed equity candidates.</p>
         <button>Look up identifiers</button></form></details>"""
+        controls += f"""<details><summary>Check legal entity and parents</summary>
+        <form method="post" action="/incident/{ident}/entities">{hidden}
+        <label>Legal name <input name="name" required minlength="2" maxlength="200"></label>
+        <button>Search GLEIF</button></form></details>"""
         if ai:
             controls += f"""<details><summary>Ask about this incident</summary>
             <form method="post" action="/incident/{ident}/ask">{hidden}
@@ -191,7 +218,8 @@ def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
     <div class="pair"><section>{label}<strong>{amount(old)}</strong>{filing(old)}</section>
     <section>Reference filing<strong>{amount(new)}</strong>{filing(new)}</section></div>{movement}
     <p><b>Owner</b> {owner} &nbsp; · &nbsp; <b>Reference cutoff</b> {safe(evidence["as_of"])}</p>
-    {research_notes(incident)}{instruments(incident)}{answers}{controls}
+    {pending}
+    {research_notes(incident)}{instruments(incident)}{entities(incident)}{answers}{controls}
     <details><summary>Evidence and review history</summary>
     <p>Bundle purpose: {safe(evidence["purpose"])}. Declaration status:
     {safe(evidence["declaration_status"])}. {" ".join(findings)}</p>

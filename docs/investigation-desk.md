@@ -38,3 +38,25 @@ The offline Etsy case demonstrates an exact reconciliation. In a live Apple smok
 Open an incident, expand **Check instrument identifiers**, choose an OpenFIGI exchange code and click **Look up identifiers**. For example, a vendor may identify a security by FIGI while the filing feed is keyed by issuer and ticker. The returned listing and share-class identifiers help a reviewer inspect that join. The lookup sends the ticker, exchange code and equity filter to OpenFIGI when requested. The default US filter queries listed equities. No account or API key is required.
 
 From the terminal, use `passport watch --account research-demo instruments 1 --exchange US`. The JSON includes all returned candidates, the submitted query, retrieval timestamp, fetch ID and response hash. The desk and downloaded brief show the latest completed lookup. Multiple candidates remain available for manual review. No match means no listed equity was returned under those filters. Service failures surface separately. The public service rate-limits anonymous calls. Results reflect current mappings and do not establish historical issuer identity. [OpenFIGI mapping API](https://www.openfigi.com/api/documentation)
+
+## Enable GLEIF and ntfy
+
+**GLEIF is immediately available.** In an incident, open **Check legal entity and parents**, enter the legal name and click **Search GLEIF**. Or run `passport watch --account research-demo entities 1 --name Etsy`. Results include up to five candidates, the provider's total count, LEI, registration status, jurisdiction and links to available direct/ultimate parent information or reporting exceptions. A reporting exception means the provider documents an exception to reporting the parent. Review the candidates before relying on a match. No API key or signup is needed. The latest result is retained in the account desk and exported brief. [GLEIF API documentation](https://api.gleif.org/docs)
+
+**ntfy requires a destination you control.** Subscribe your phone or desktop client to the same server and topic you intend to use. For a private desk use an access-controlled topic and a token with publish access. In the account directory's `.env.local` (for example `research-demo/.env.local`), add these settings alongside any existing entries:
+
+```dotenv
+NTFY_TOPIC_URL=https://ntfy.sh/YOUR_TOPIC
+NTFY_TOKEN=
+```
+
+Set the token if your server requires one. A blank token publishes anonymously when allowed. Process environment values override the file. The topic URL accepts HTTPS or HTTP on loopback for local testing. Check that your subscriber has read access. [Client subscription](https://docs.ntfy.sh/subscribe/phone/) · [Publish API](https://docs.ntfy.sh/publish/)
+
+```sh
+export PASSPORT_ACCOUNT="$PWD/research-demo"
+passport watch alerts test
+passport watch alerts enable
+passport watch alerts status
+```
+
+Test sends one test message to the configured topic. Enable activates delivery for **future** new incidents and escalations in this account. An enabled one-shot or recurring watch run attempts pending deliveries. Escalating from the browser or CLI attempts delivery immediately. Only the incident ID, ticker and event type are sent. Delivery errors leave committed handoffs and queued messages intact. Run `passport watch alerts flush` to retry immediately. Delivery is at least once; after an interrupted acknowledgment a duplicate is possible. To stop delivery, run `passport watch alerts disable` (also discards unsent messages). Changing topics requires disabling and re-enabling, so old notifications cannot accidentally reach a different topic.

@@ -29,6 +29,10 @@ Run `passport demo --incident-account desk-demo` for an offline replay that leav
 
 ![Browser incident review with reported and warehouse values, owner and filing link](docs/images/incident-review.png)
 
+## Entity verification and push notifications
+
+Search GLEIF from an incident to inspect legal entity candidates and parent records. Configure an ntfy topic to receive new incident and escalation alerts. [Enable both integrations](docs/investigation-desk.md#enable-gleif-and-ntfy)
+
 ## Query economic data
 
 With a FRED key in your project’s `.env.local`, run `passport fred UNRATE --limit 3` for recent observations, or add `--as-of YYYY-MM-DD` to select a historical vintage. [FRED setup and revision examples](docs/installation.md#fred-and-alfred-macroeconomic-data)

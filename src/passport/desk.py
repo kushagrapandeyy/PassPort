@@ -12,7 +12,8 @@ from xml.etree.ElementTree import ParseError
 import duckdb
 import yaml
 
-from passport import watch
+from passport import ntfy, watch
+from passport.connectors.gleif import lookup as entity_lookup
 from passport.connectors.openfigi import lookup
 from passport.investigate import investigate
 from passport.questions import answer
@@ -67,7 +68,9 @@ def make_desk(account: Path, port: int = 0, *, ai: bool = False) -> HTTPServer:
             ):
                 self.send_error(403)
                 return
-            route = re.fullmatch(r"/incident/(\d+)/(investigate|update|ask|instruments)", self.path)
+            route = re.fullmatch(
+                r"/incident/(\d+)/(investigate|update|ask|instruments|entities)", self.path
+            )
             if not route:
                 self.send_error(404)
                 return
@@ -86,6 +89,8 @@ def make_desk(account: Path, port: int = 0, *, ai: bool = False) -> HTTPServer:
                 with watch.store(account) as db:
                     if route[2] == "investigate":
                         investigate(account, db, ident)
+                    elif route[2] == "entities":
+                        entity_lookup(account, db, ident, form["name"][0])
                     elif route[2] == "instruments":
                         lookup(account, db, ident, form["exchange"][0])
                     elif route[2] == "ask":
@@ -106,6 +111,8 @@ def make_desk(account: Path, port: int = 0, *, ai: bool = False) -> HTTPServer:
                             )
                             return
                         watch.handoff(db, ident, action, form["owner"][0], form["note"][0])
+                        if action == "escalate":
+                            ntfy.attempt(account, db)
             except (
                 ValueError,
                 KeyError,
