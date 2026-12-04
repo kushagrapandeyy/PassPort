@@ -97,6 +97,24 @@ def research_notes(incident: dict[str, Any]) -> str:
     )
 
 
+def instruments(incident: dict[str, Any]) -> str:
+    result = incident.get("instrument_lookup")
+    if not result:
+        return ""
+    items = "".join(
+        f"<li><strong>{safe(row['name'])}</strong> · {safe(row['securityType'])} · "
+        f"{safe(row['exchCode'])}<br>FIGI {safe(row['figi'])} · "
+        f"Share class {safe(row['shareClassFIGI'])}</li>"
+        for row in result["candidates"]
+    )
+    return (
+        f"<section><h3>Instrument candidates</h3><p>OpenFIGI · "
+        f"{safe(result['query']['exchCode'])} · retrieved {safe(result['retrieved_at'])}</p>"
+        + (f"<ul>{items}</ul>" if items else "<p>No listed equity matched this query.</p>")
+        + "<p>Current mapping; verify historical identity separately.</p></section>"
+    )
+
+
 def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
     evidence = incident["evidence"]
     issue = evidence["exception"]
@@ -144,6 +162,12 @@ def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
             </select></label><label>Owner <input name="owner" required maxlength="200"></label>
             <label>Decision or handoff note <textarea name="note" maxlength="4000"></textarea>
             </label><button>Record decision</button></form></details>"""
+        controls += f"""<details><summary>Check instrument identifiers</summary>
+        <form method="post" action="/incident/{ident}/instruments">{hidden}
+        <label>OpenFIGI exchange code
+        <input name="exchange" value="US" maxlength="8" required></label>
+        <p>Send the ticker and exchange code to OpenFIGI to find listed equity candidates.</p>
+        <button>Look up identifiers</button></form></details>"""
         if ai:
             controls += f"""<details><summary>Ask about this incident</summary>
             <form method="post" action="/incident/{ident}/ask">{hidden}
@@ -167,7 +191,7 @@ def card(incident: dict[str, Any], token: str = "", ai: bool = False) -> str:
     <div class="pair"><section>{label}<strong>{amount(old)}</strong>{filing(old)}</section>
     <section>Reference filing<strong>{amount(new)}</strong>{filing(new)}</section></div>{movement}
     <p><b>Owner</b> {owner} &nbsp; · &nbsp; <b>Reference cutoff</b> {safe(evidence["as_of"])}</p>
-    {research_notes(incident)}{answers}{controls}
+    {research_notes(incident)}{instruments(incident)}{answers}{controls}
     <details><summary>Evidence and review history</summary>
     <p>Bundle purpose: {safe(evidence["purpose"])}. Declaration status:
     {safe(evidence["declaration_status"])}. {" ".join(findings)}</p>

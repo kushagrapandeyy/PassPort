@@ -32,3 +32,9 @@ After investigating a case, ask “What would I need to confirm before approving
 ## Pilot evidence
 
 The offline Etsy case demonstrates an exact reconciliation. In a live Apple smoke test, an intentionally altered warehouse amount was $1 above the selected filing value for the quarter ended June 27, 2026. The investigator corroborated the reference amount from accession 0000320193-26-000020 and left the cause unresolved. The $1 discrepancy was synthetic. It does not indicate an issue with Apple's filing.
+
+## Check which instrument a ticker identifies
+
+Open an incident, expand **Check instrument identifiers**, choose an OpenFIGI exchange code and click **Look up identifiers**. For example, a vendor may identify a security by FIGI while the filing feed is keyed by issuer and ticker. The returned listing and share-class identifiers help a reviewer inspect that join. The lookup sends the ticker, exchange code and equity filter to OpenFIGI when requested. The default US filter queries listed equities. No account or API key is required.
+
+From the terminal, use `passport watch --account research-demo instruments 1 --exchange US`. The JSON includes all returned candidates, the submitted query, retrieval timestamp, fetch ID and response hash. The desk and downloaded brief show the latest completed lookup. Multiple candidates remain available for manual review. No match means no listed equity was returned under those filters. Service failures surface separately. The public service rate-limits anonymous calls. Results reflect current mappings and do not establish historical issuer identity. [OpenFIGI mapping API](https://www.openfigi.com/api/documentation)

@@ -36,6 +36,9 @@ def store(account: Path) -> Iterator[sqlite3.Connection]:
                 present INTEGER, status TEXT, owner TEXT, opened TEXT, evidence TEXT);
             CREATE UNIQUE INDEX IF NOT EXISTS current_issue
                 ON incident(ticker,concept,fingerprint) WHERE present=1;
+            CREATE TABLE IF NOT EXISTS instrument_lookup(
+                id INTEGER PRIMARY KEY, incident_id INTEGER NOT NULL, record TEXT NOT NULL);
+            CREATE INDEX IF NOT EXISTS instrument_case ON instrument_lookup(incident_id,id);
             CREATE TABLE IF NOT EXISTS research_answer(
                 id INTEGER PRIMARY KEY, incident_id INTEGER NOT NULL, record TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS investigation(
@@ -205,6 +208,11 @@ def details(db: sqlite3.Connection, ident: int) -> dict[str, Any]:
         "SELECT report FROM investigation WHERE incident_id=? ORDER BY id DESC LIMIT 1", (ident,)
     ).fetchone()
     data["investigation"] = json.loads(finding[0]) if finding else None
+    identity = db.execute(
+        "SELECT record FROM instrument_lookup WHERE incident_id=? ORDER BY id DESC LIMIT 1",
+        (ident,),
+    ).fetchone()
+    data["instrument_lookup"] = json.loads(identity[0]) if identity else None
     data["answers"] = [
         json.loads(row[0])
         for row in db.execute(

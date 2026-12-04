@@ -21,7 +21,7 @@ passport demo --incident-account research-demo
 passport watch --account research-demo desk
 ```
 
-Choose a new directory for the demo. Click **Investigate filing** to check the amount against the original filing and look for a disclosure that reconciles the difference. Download a brief or assign, escalate and resolve the incident in the same view. The example works offline. Live investigations use SEC EDGAR. Optional model questions use the OpenAI Responses API. [Investigation desk and setup](docs/investigation-desk.md)
+Choose a new directory for the demo. Click **Investigate filing** to check the amount against the original filing and look for a disclosure that reconciles the difference. Download a brief or assign, escalate and resolve the incident in the same view. The example works offline. Live investigations use SEC EDGAR. The desk can also look up a ticker’s current instrument and share-class identifiers through OpenFIGI without an API key. Optional model questions use the OpenAI Responses API. [Investigation desk and setup](docs/investigation-desk.md)
 
 ## Monitor a desk and take an incident
 

@@ -34,11 +34,15 @@ def json_reader(
     delay: float,
     *,
     decode_json: bool = True,
+    request_json: bytes | None = None,
 ) -> Callable[[str], Response]:
 
     def read(url: str) -> Response:
         time.sleep(delay)
-        request = Request(url, headers={"User-Agent": label, "Accept-Encoding": "gzip, deflate"})
+        headers = {"User-Agent": label, "Accept-Encoding": "gzip, deflate"}
+        if request_json is not None:
+            headers["Content-Type"] = "application/json"
+        request = Request(url, headers=headers, data=request_json)
         start = datetime.now(UTC)
         try:
             context = ssl.create_default_context()

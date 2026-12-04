@@ -195,3 +195,18 @@ def desk(
         if launch:
             webbrowser.open(url)
         server.serve_forever()
+
+
+@app.command()
+def instruments(ctx: typer.Context, incident: int, exchange: str = "US") -> None:
+    """Look up current listed equity identifiers through OpenFIGI (no key required)."""
+    import duckdb
+
+    from passport.connectors.openfigi import lookup
+
+    with account_store(ctx.obj) as db:
+        try:
+            result = lookup(ctx.obj, db, incident, exchange)
+        except duckdb.Error as exc:
+            raise ValueError(str(exc)) from exc
+        typer.echo(json.dumps(result, indent=2))

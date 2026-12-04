@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Look up current listed equity identifiers from an incident using OpenFIGI. The desk, CLI and brief retain the query and candidates for review.
+
 - Investigate a filing discrepancy in the local browser desk, export a cited brief, record handoffs and optionally ask model-assisted questions about the selected evidence.
 
 - Bookmark companies per local account, run recurring batch checks, and take, escalate or resolve incidents with a retained evidence trail.

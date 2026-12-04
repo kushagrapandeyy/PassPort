@@ -13,6 +13,7 @@ import duckdb
 import yaml
 
 from passport import watch
+from passport.connectors.openfigi import lookup
 from passport.investigate import investigate
 from passport.questions import answer
 from passport.review import review_page
@@ -66,7 +67,7 @@ def make_desk(account: Path, port: int = 0, *, ai: bool = False) -> HTTPServer:
             ):
                 self.send_error(403)
                 return
-            route = re.fullmatch(r"/incident/(\d+)/(investigate|update|ask)", self.path)
+            route = re.fullmatch(r"/incident/(\d+)/(investigate|update|ask|instruments)", self.path)
             if not route:
                 self.send_error(404)
                 return
@@ -85,6 +86,8 @@ def make_desk(account: Path, port: int = 0, *, ai: bool = False) -> HTTPServer:
                 with watch.store(account) as db:
                     if route[2] == "investigate":
                         investigate(account, db, ident)
+                    elif route[2] == "instruments":
+                        lookup(account, db, ident, form["exchange"][0])
                     elif route[2] == "ask":
                         if not ai:
                             self.send_error(403)
