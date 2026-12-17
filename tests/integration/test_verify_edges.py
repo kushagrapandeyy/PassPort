@@ -100,8 +100,7 @@ def seed(root, values=(LARGE,), *, with_parent=False, annual_accepted=True, late
                 "index.json": json.dumps(
                     {"directory": {"item": [{"name": "R3.htm"}, {"name": "test.xml"}]}}
                 ),
-                acc
-                + "-index.htm": f"""<title>EDGAR Filing Documents for {acc}</title>
+                acc + "-index.htm": f"""<title>EDGAR Filing Documents for {acc}</title>
                 <section id="formName"><strong>Form {form}</strong></section>
                 <a href="?CIK=0000000001"></a>
                 <div class="infoHead">Filing Date</div><div>{day}</div>
