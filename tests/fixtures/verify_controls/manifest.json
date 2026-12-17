@@ -1,0 +1,1507 @@
+{
+  "corpus_version": 1,
+  "classification": "unchanged consecutive comparable statements",
+  "calendar": "holidays==0.109",
+  "timing_policy": "sec_conservative_v1",
+  "review_status": "Two independent source readings reconciled 48 statement values, fiscal intervals and 16 filing clocks without disagreement.",
+  "filings": {
+    "AAPL-0000320193-23-000106": {
+      "accession": "0000320193-23-000106",
+      "cik": "320193",
+      "form": "10-K",
+      "filed": "2023-11-03",
+      "accepted_utc": "2023-11-02T22:08:27Z",
+      "usable_utc": "2023-11-03T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/0000320193-23-000106-index.htm",
+      "index_sha256": "c36251f3647ce6d6cd04405487ddbc3a755ea5f7d2ba47f4a093a642b76b1955",
+      "statement": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm",
+      "statement_sha256": "17b8dd116d1adcc7f9aaed5f525aa2035ffe3918ff3d9f57d5bbc5b5818b644c",
+      "extract": "AAPL-0000320193-23-000106.json",
+      "extract_sha256": "e207cd3b3b8da31d30e6c044834e2261fe4a6346cc4610d800e9debac322d882"
+    },
+    "AAPL-0000320193-24-000123": {
+      "accession": "0000320193-24-000123",
+      "cik": "320193",
+      "form": "10-K",
+      "filed": "2024-11-01",
+      "accepted_utc": "2024-11-01T10:01:36Z",
+      "usable_utc": "2024-11-04T05:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/0000320193-24-000123-index.htm",
+      "index_sha256": "14aff134b17c22b1aa20197daf1161eb4bfb9b9e46a96ca5c302c4b9d6c08d57",
+      "statement": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+      "statement_sha256": "a448d876ad74ea71448034c895aef61b8a562476a1ea2f770b554c42469511d0",
+      "extract": "AAPL-0000320193-24-000123.json",
+      "extract_sha256": "54dacfc8c36fbd710e003b46ca1bc7706c93072e31949d993a83e5bd313a930b"
+    },
+    "AAPL-0000320193-24-000006": {
+      "accession": "0000320193-24-000006",
+      "cik": "320193",
+      "form": "10-Q",
+      "filed": "2024-02-02",
+      "accepted_utc": "2024-02-01T23:03:38Z",
+      "usable_utc": "2024-02-02T05:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000006/0000320193-24-000006-index.htm",
+      "index_sha256": "d620beb12d49995d1795912f88c942b92c31d7cd1f225620170baf121ada619a",
+      "statement": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000006/aapl-20231230.htm",
+      "statement_sha256": "f6052c309968d5a6be769d5eeb45194eb75eaa7ed2b74f0de5dd7885936ded75",
+      "extract": "AAPL-0000320193-24-000006.json",
+      "extract_sha256": "ce79aab9fc5512e9252c8831bf0179d698555cba0287e566af9e107f0d50ff56"
+    },
+    "AAPL-0000320193-25-000008": {
+      "accession": "0000320193-25-000008",
+      "cik": "320193",
+      "form": "10-Q",
+      "filed": "2025-01-31",
+      "accepted_utc": "2025-01-31T11:01:27Z",
+      "usable_utc": "2025-02-03T05:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000008/0000320193-25-000008-index.htm",
+      "index_sha256": "efddd3d827480f744359e0821d86d6e52cba727e1073fabd32ca15b729c34062",
+      "statement": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000008/aapl-20241228.htm",
+      "statement_sha256": "b346b31273594a4b5b83c85119d7a566e5c5dcbfee8391ce93f4c0fce9f72617",
+      "extract": "AAPL-0000320193-25-000008.json",
+      "extract_sha256": "a9a6f6676509575c06f0b3ccac08953f41f111ef5d37952116860a685c64c689"
+    },
+    "MSFT-0000950170-23-035122": {
+      "accession": "0000950170-23-035122",
+      "cik": "789019",
+      "form": "10-K",
+      "filed": "2023-07-27",
+      "accepted_utc": "2023-07-27T20:01:56Z",
+      "usable_utc": "2023-07-28T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/0000950170-23-035122-index.htm",
+      "index_sha256": "9a30626de5c394c7ebdbc55bec88d0167571182b97d3aa85145ad09b72e4bf38",
+      "statement": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm",
+      "statement_sha256": "113721ac0ae05de021ddac8a4b56504bb0e21cd7fd34035423880cb1ed0bfb5a",
+      "extract": "MSFT-0000950170-23-035122.json",
+      "extract_sha256": "fe14f335d0705f3f89e46c1c56e74e6c692e27179efcbc2eb7694b0d8033c1e1"
+    },
+    "MSFT-0000950170-24-087843": {
+      "accession": "0000950170-24-087843",
+      "cik": "789019",
+      "form": "10-K",
+      "filed": "2024-07-30",
+      "accepted_utc": "2024-07-30T20:06:22Z",
+      "usable_utc": "2024-07-31T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/0000950170-24-087843-index.htm",
+      "index_sha256": "ea50685d7fe2afce73545752606fc455e77d9dad815b9146254b70556be49709",
+      "statement": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+      "statement_sha256": "53f7860b87305ae51941f4ca9cf208a3b54f45744575b264e898c8a84fda17e4",
+      "extract": "MSFT-0000950170-24-087843.json",
+      "extract_sha256": "26761780e30be4be1dfd10264911a463766dbca54a6ba98ccc263a459fb205f8"
+    },
+    "MSFT-0000950170-23-054855": {
+      "accession": "0000950170-23-054855",
+      "cik": "789019",
+      "form": "10-Q",
+      "filed": "2023-10-24",
+      "accepted_utc": "2023-10-24T20:07:40Z",
+      "usable_utc": "2023-10-25T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/0000950170-23-054855-index.htm",
+      "index_sha256": "877541f97836a1b88c60849fcbb258cdf65e29e6b8723075ae4d2e143cefaf2a",
+      "statement": "https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/msft-20230930.htm",
+      "statement_sha256": "bebf30fa10bfa50656febd5651180ac8ea2d2acc23d175f3c41b7060de2f142b",
+      "extract": "MSFT-0000950170-23-054855.json",
+      "extract_sha256": "3785d6d44fe3d76663442c1fcef5126343aa2d86c79bc95c2766174f86e834eb"
+    },
+    "MSFT-0000950170-24-118967": {
+      "accession": "0000950170-24-118967",
+      "cik": "789019",
+      "form": "10-Q",
+      "filed": "2024-10-30",
+      "accepted_utc": "2024-10-30T20:07:17Z",
+      "usable_utc": "2024-10-31T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/789019/000095017024118967/0000950170-24-118967-index.htm",
+      "index_sha256": "a56952bcad681b81a4f7ca61b6bc4938899f7a60aaef3ba39a2804907f5237e8",
+      "statement": "https://www.sec.gov/Archives/edgar/data/789019/000095017024118967/msft-20240930.htm",
+      "statement_sha256": "723c08e266331b21332e6cbe7417de3660d4416e7a39affcd70140047f4dba45",
+      "extract": "MSFT-0000950170-24-118967.json",
+      "extract_sha256": "b4c21e986234ad9959d76fa00c95ced423dd840a5e8cf1e36a1846d513402f0c"
+    },
+    "NVDA-0001045810-23-000017": {
+      "accession": "0001045810-23-000017",
+      "cik": "1045810",
+      "form": "10-K",
+      "filed": "2023-02-24",
+      "accepted_utc": "2023-02-24T22:23:43Z",
+      "usable_utc": "2023-02-27T05:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/0001045810-23-000017-index.htm",
+      "index_sha256": "8b98070b44ff8f4564f2c62b0ae29bc3b9bb622e34fac19fcaa8e9e22ce420a0",
+      "statement": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000017/nvda-20230129.htm",
+      "statement_sha256": "db09780c42d124e03bd72363fe6772060719169beeb48cc2da0dee87d1ee4da2",
+      "extract": "NVDA-0001045810-23-000017.json",
+      "extract_sha256": "26025d600494df89e8b3f0e109ea66b68bc8ee8845fee2ac27d8e95b25a19d17"
+    },
+    "NVDA-0001045810-24-000029": {
+      "accession": "0001045810-24-000029",
+      "cik": "1045810",
+      "form": "10-K",
+      "filed": "2024-02-21",
+      "accepted_utc": "2024-02-21T21:36:57Z",
+      "usable_utc": "2024-02-22T05:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/0001045810-24-000029-index.htm",
+      "index_sha256": "400b1bfd7d0e699d1ccf91c47753d2dec4d0db4f45ca318817d09d5ab52d66ac",
+      "statement": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+      "statement_sha256": "818748b35603763ce0ca71736f5960796f0da5c362ec7536d70667e165677ef2",
+      "extract": "NVDA-0001045810-24-000029.json",
+      "extract_sha256": "d4e10edc998dd1b18bdbc7ad80f28b77d9c61fdc16657f907f90b8b19699f610"
+    },
+    "NVDA-0001045810-23-000093": {
+      "accession": "0001045810-23-000093",
+      "cik": "1045810",
+      "form": "10-Q",
+      "filed": "2023-05-26",
+      "accepted_utc": "2023-05-26T20:17:32Z",
+      "usable_utc": "2023-05-30T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000093/0001045810-23-000093-index.htm",
+      "index_sha256": "1f47ad9ce223592eb568bd64a64fdb5cc7f64f11d2f10ba22e53ac5ef253d8a8",
+      "statement": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000093/nvda-20230430.htm",
+      "statement_sha256": "29f183964efd53a54383e4be860f8480469d603b4c048381ebfb6e4b71293e17",
+      "extract": "NVDA-0001045810-23-000093.json",
+      "extract_sha256": "336e19873d127ea277e7314c871d54c3a5232f7248721da2628ac5f99620d874"
+    },
+    "NVDA-0001045810-24-000124": {
+      "accession": "0001045810-24-000124",
+      "cik": "1045810",
+      "form": "10-Q",
+      "filed": "2024-05-29",
+      "accepted_utc": "2024-05-29T20:36:32Z",
+      "usable_utc": "2024-05-30T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/0001045810-24-000124-index.htm",
+      "index_sha256": "daa2d6afb8387169dddbe60189ca784aca6c08312b60a27011a05d3c31b8b74c",
+      "statement": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/nvda-20240428.htm",
+      "statement_sha256": "85c93e4fda34036ecf8d90878f04128e0713e951ab01138ee444262e9eaf7813",
+      "extract": "NVDA-0001045810-24-000124.json",
+      "extract_sha256": "f20bffed9ebbfef934adcbe64c1a4fc385cef325184fa1b158a3ae83d9a39396"
+    },
+    "COST-0000909832-23-000042": {
+      "accession": "0000909832-23-000042",
+      "cik": "909832",
+      "form": "10-K",
+      "filed": "2023-10-11",
+      "accepted_utc": "2023-10-10T23:13:15Z",
+      "usable_utc": "2023-10-11T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/0000909832-23-000042-index.htm",
+      "index_sha256": "0a8cf81fa57862a705e4db70f3c036549673911a572e49d17e3b27f3efe2cf5d",
+      "statement": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm",
+      "statement_sha256": "ac36f5c2a4c45dc07b5a9a37cf99f97d6f1a253a8468b7168d8388df5582d524",
+      "extract": "COST-0000909832-23-000042.json",
+      "extract_sha256": "25dffe9ce8d9c308b8797282d599d20e463424b0a29f27f3d2f2d82932bf0297"
+    },
+    "COST-0000909832-24-000049": {
+      "accession": "0000909832-24-000049",
+      "cik": "909832",
+      "form": "10-K",
+      "filed": "2024-10-09",
+      "accepted_utc": "2024-10-08T22:40:07Z",
+      "usable_utc": "2024-10-09T04:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/0000909832-24-000049-index.htm",
+      "index_sha256": "bbdc0b71d23ab98df8c0100c92908e715cb1311e771ca46d6aeff623fe983897",
+      "statement": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm",
+      "statement_sha256": "134dfc5dbd7e7460bf4d752de23711b0d0073d971da2adc1487da41673500225",
+      "extract": "COST-0000909832-24-000049.json",
+      "extract_sha256": "74d6f08ba7671c77e79862da51959c1dfb21f11c8663e9bc9c9fde364c75b708"
+    },
+    "COST-0000909832-23-000065": {
+      "accession": "0000909832-23-000065",
+      "cik": "909832",
+      "form": "10-Q",
+      "filed": "2023-12-20",
+      "accepted_utc": "2023-12-20T21:49:22Z",
+      "usable_utc": "2023-12-21T05:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000065/0000909832-23-000065-index.htm",
+      "index_sha256": "1097640931945f58c854e74b84e4c02ffac615ff4a96129949a20661ecd9da52",
+      "statement": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000065/cost-20231126.htm",
+      "statement_sha256": "05d8cefe5960e9d9faad84d1d28a6d3b57b0e522561552aab36c4ed5fcc3f1c3",
+      "extract": "COST-0000909832-23-000065.json",
+      "extract_sha256": "f6d4fda822fccdf287f8543ca1b4a52e21fa69bf0d55677582ac299aa7d919d7"
+    },
+    "COST-0000909832-24-000079": {
+      "accession": "0000909832-24-000079",
+      "cik": "909832",
+      "form": "10-Q",
+      "filed": "2024-12-19",
+      "accepted_utc": "2024-12-18T23:09:53Z",
+      "usable_utc": "2024-12-19T05:00:00Z",
+      "filing_index": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/0000909832-24-000079-index.htm",
+      "index_sha256": "dd05da4e59aa774b1f6706250851c92ccbe79dd7d685e528ce088f76d5fec866",
+      "statement": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000079/cost-20241124.htm",
+      "statement_sha256": "51a276d669759b4067562afcad4d29aefaeb0ec1d805b1b04d8dca2031a5204f",
+      "extract": "COST-0000909832-24-000079.json",
+      "extract_sha256": "488aef24f7bfa138ce8bfaa392977e4f5f3c2dae3f040cd56910d86a8bc79360"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "AAPL-2023-09-30-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:AAPL:revenue:annual",
+      "period_start": "2022-09-25",
+      "period_end": "2023-09-30",
+      "input_usd": "383285000000",
+      "original": {
+        "filing": "AAPL-0000320193-23-000106",
+        "statement_cell_id": "f-69",
+        "table": 23,
+        "row": 7,
+        "numeric_column": 1,
+        "label": "Total net sales",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-1",
+        "reported_text": "383,285",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "AAPL-0000320193-24-000123",
+        "statement_cell_id": "f-67",
+        "table": 23,
+        "row": 7,
+        "numeric_column": 2,
+        "label": "Total net sales",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-19",
+        "reported_text": "383,285",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-11-04T04:59:59.999999Z",
+          "reference": "0000320193-23-000106",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-11-04T05:00:00Z",
+          "reference": "0000320193-24-000123",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "AAPL-2022-09-24-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:AAPL:revenue:annual",
+      "period_start": "2021-09-26",
+      "period_end": "2022-09-24",
+      "input_usd": "394328000000",
+      "original": {
+        "filing": "AAPL-0000320193-23-000106",
+        "statement_cell_id": "f-70",
+        "table": 23,
+        "row": 7,
+        "numeric_column": 2,
+        "label": "Total net sales",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-20",
+        "reported_text": "394,328",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "AAPL-0000320193-24-000123",
+        "statement_cell_id": "f-68",
+        "table": 23,
+        "row": 7,
+        "numeric_column": 3,
+        "label": "Total net sales",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-20",
+        "reported_text": "394,328",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-11-04T04:59:59.999999Z",
+          "reference": "0000320193-23-000106",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-11-04T05:00:00Z",
+          "reference": "0000320193-24-000123",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "AAPL-2023-09-30-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:AAPL:operating_income:annual",
+      "period_start": "2022-09-25",
+      "period_end": "2023-09-30",
+      "input_usd": "114301000000",
+      "original": {
+        "filing": "AAPL-0000320193-23-000106",
+        "statement_cell_id": "f-93",
+        "table": 23,
+        "row": 20,
+        "numeric_column": 1,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-1",
+        "reported_text": "114,301",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "AAPL-0000320193-24-000123",
+        "statement_cell_id": "f-91",
+        "table": 23,
+        "row": 20,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-19",
+        "reported_text": "114,301",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-11-04T04:59:59.999999Z",
+          "reference": "0000320193-23-000106",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-11-04T05:00:00Z",
+          "reference": "0000320193-24-000123",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "AAPL-2022-09-24-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:AAPL:operating_income:annual",
+      "period_start": "2021-09-26",
+      "period_end": "2022-09-24",
+      "input_usd": "119437000000",
+      "original": {
+        "filing": "AAPL-0000320193-23-000106",
+        "statement_cell_id": "f-94",
+        "table": 23,
+        "row": 20,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-20",
+        "reported_text": "119,437",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "AAPL-0000320193-24-000123",
+        "statement_cell_id": "f-92",
+        "table": 23,
+        "row": 20,
+        "numeric_column": 3,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-20",
+        "reported_text": "119,437",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-11-04T04:59:59.999999Z",
+          "reference": "0000320193-23-000106",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-11-04T05:00:00Z",
+          "reference": "0000320193-24-000123",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "AAPL-2023-12-30-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:AAPL:revenue",
+      "period_start": "2023-10-01",
+      "period_end": "2023-12-30",
+      "input_usd": "119575000000",
+      "original": {
+        "filing": "AAPL-0000320193-24-000006",
+        "statement_cell_id": "f-58",
+        "table": 13,
+        "row": 7,
+        "numeric_column": 1,
+        "label": "Total net sales",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-1",
+        "reported_text": "119,575",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "AAPL-0000320193-25-000008",
+        "statement_cell_id": "f-59",
+        "table": 13,
+        "row": 7,
+        "numeric_column": 2,
+        "label": "Total net sales",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-16",
+        "reported_text": "119,575",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2025-02-03T04:59:59.999999Z",
+          "reference": "0000320193-24-000006",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2025-02-03T05:00:00Z",
+          "reference": "0000320193-25-000008",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "AAPL-2023-12-30-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:AAPL:operating_income",
+      "period_start": "2023-10-01",
+      "period_end": "2023-12-30",
+      "input_usd": "40373000000",
+      "original": {
+        "filing": "AAPL-0000320193-24-000006",
+        "statement_cell_id": "f-74",
+        "table": 13,
+        "row": 20,
+        "numeric_column": 1,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-1",
+        "reported_text": "40,373",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "AAPL-0000320193-25-000008",
+        "statement_cell_id": "f-75",
+        "table": 13,
+        "row": 20,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-16",
+        "reported_text": "40,373",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2025-02-03T04:59:59.999999Z",
+          "reference": "0000320193-24-000006",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2025-02-03T05:00:00Z",
+          "reference": "0000320193-25-000008",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "MSFT-2023-06-30-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:MSFT:revenue:annual",
+      "period_start": "2022-07-01",
+      "period_end": "2023-06-30",
+      "input_usd": "211915000000",
+      "original": {
+        "filing": "MSFT-0000950170-23-035122",
+        "statement_cell_id": "F_1574d8d7-79cc-48b4-b29c-3394ed5cb819",
+        "table": 25,
+        "row": 12,
+        "numeric_column": 1,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "C_da7a1266-ce2b-41b7-83ff-bb6e03dc1fa5",
+        "reported_text": "211,915",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "MSFT-0000950170-24-087843",
+        "statement_cell_id": "F_f6620662-6db2-4b98-bd6a-3b5658226fae",
+        "table": 25,
+        "row": 12,
+        "numeric_column": 2,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "C_ae7e339c-3219-4fd1-a57c-be06046f6b58",
+        "reported_text": "211,915",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-07-31T03:59:59.999999Z",
+          "reference": "0000950170-23-035122",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-07-31T04:00:00Z",
+          "reference": "0000950170-24-087843",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "MSFT-2022-06-30-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:MSFT:revenue:annual",
+      "period_start": "2021-07-01",
+      "period_end": "2022-06-30",
+      "input_usd": "198270000000",
+      "original": {
+        "filing": "MSFT-0000950170-23-035122",
+        "statement_cell_id": "F_9e4cb859-32cb-499b-861d-cc7439e04b9b",
+        "table": 25,
+        "row": 12,
+        "numeric_column": 2,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "C_efe853fc-8e8a-4899-b65b-e33c17faff7c",
+        "reported_text": "198,270",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "MSFT-0000950170-24-087843",
+        "statement_cell_id": "F_310a5dcc-abc9-46e7-a5fa-fe3170c190c6",
+        "table": 25,
+        "row": 12,
+        "numeric_column": 3,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "C_ed99bc14-2e8b-442d-834c-3815de823d07",
+        "reported_text": "198,270",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-07-31T03:59:59.999999Z",
+          "reference": "0000950170-23-035122",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-07-31T04:00:00Z",
+          "reference": "0000950170-24-087843",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "MSFT-2023-06-30-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:MSFT:operating_income:annual",
+      "period_start": "2022-07-01",
+      "period_end": "2023-06-30",
+      "input_usd": "88523000000",
+      "original": {
+        "filing": "MSFT-0000950170-23-035122",
+        "statement_cell_id": "F_1815dec1-a18d-4a8d-98a0-bb61a45c47ae",
+        "table": 25,
+        "row": 29,
+        "numeric_column": 1,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "C_da7a1266-ce2b-41b7-83ff-bb6e03dc1fa5",
+        "reported_text": "88,523",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "MSFT-0000950170-24-087843",
+        "statement_cell_id": "F_a4e99565-d0ea-49e5-ae7a-fb3bd3124594",
+        "table": 25,
+        "row": 29,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "C_ae7e339c-3219-4fd1-a57c-be06046f6b58",
+        "reported_text": "88,523",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-07-31T03:59:59.999999Z",
+          "reference": "0000950170-23-035122",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-07-31T04:00:00Z",
+          "reference": "0000950170-24-087843",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "MSFT-2022-06-30-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:MSFT:operating_income:annual",
+      "period_start": "2021-07-01",
+      "period_end": "2022-06-30",
+      "input_usd": "83383000000",
+      "original": {
+        "filing": "MSFT-0000950170-23-035122",
+        "statement_cell_id": "F_297fa3e1-c110-46e6-9506-8f025eb7eadf",
+        "table": 25,
+        "row": 29,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "C_efe853fc-8e8a-4899-b65b-e33c17faff7c",
+        "reported_text": "83,383",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "MSFT-0000950170-24-087843",
+        "statement_cell_id": "F_8a0e202f-bdcd-4e1a-933d-79dc560ce65b",
+        "table": 25,
+        "row": 29,
+        "numeric_column": 3,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "C_ed99bc14-2e8b-442d-834c-3815de823d07",
+        "reported_text": "83,383",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-07-31T03:59:59.999999Z",
+          "reference": "0000950170-23-035122",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-07-31T04:00:00Z",
+          "reference": "0000950170-24-087843",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "MSFT-2023-09-30-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:MSFT:revenue",
+      "period_start": "2023-07-01",
+      "period_end": "2023-09-30",
+      "input_usd": "56517000000",
+      "original": {
+        "filing": "MSFT-0000950170-23-054855",
+        "statement_cell_id": "F_f8a8f152-bf52-474a-b6e4-4632e12ecb28",
+        "table": 7,
+        "row": 12,
+        "numeric_column": 1,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "C_705576da-7be5-4d51-9ee4-7b08149476e9",
+        "reported_text": "56,517",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "MSFT-0000950170-24-118967",
+        "statement_cell_id": "F_e5c3650d-5e82-4923-9a8c-79c19153c3f6",
+        "table": 7,
+        "row": 12,
+        "numeric_column": 2,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "C_3ec29bfd-c3d9-426a-8902-d7c72bb3cd9a",
+        "reported_text": "56,517",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-10-31T03:59:59.999999Z",
+          "reference": "0000950170-23-054855",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-10-31T04:00:00Z",
+          "reference": "0000950170-24-118967",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "MSFT-2023-09-30-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:MSFT:operating_income",
+      "period_start": "2023-07-01",
+      "period_end": "2023-09-30",
+      "input_usd": "26895000000",
+      "original": {
+        "filing": "MSFT-0000950170-23-054855",
+        "statement_cell_id": "F_c17ee209-4b27-479a-b53b-4715a905fb5f",
+        "table": 7,
+        "row": 29,
+        "numeric_column": 1,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "C_705576da-7be5-4d51-9ee4-7b08149476e9",
+        "reported_text": "26,895",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "MSFT-0000950170-24-118967",
+        "statement_cell_id": "F_1097cb38-6335-4881-b935-1444f044bf8f",
+        "table": 7,
+        "row": 29,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "C_3ec29bfd-c3d9-426a-8902-d7c72bb3cd9a",
+        "reported_text": "26,895",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-10-31T03:59:59.999999Z",
+          "reference": "0000950170-23-054855",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-10-31T04:00:00Z",
+          "reference": "0000950170-24-118967",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "NVDA-2023-01-29-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:NVDA:revenue:annual",
+      "period_start": "2022-01-31",
+      "period_end": "2023-01-29",
+      "input_usd": "26974000000",
+      "original": {
+        "filing": "NVDA-0001045810-23-000017",
+        "statement_cell_id": "id3VybDovL2RvY3MudjEvZG9jOjhjZTVjMjViOTM4NDQ1YjFiZWM4MzU3NzdkNmNlY2U5L3NlYzo4Y2U1YzI1YjkzODQ0NWIxYmVjODM1Nzc3ZDZjZWNlOV85Ny9mcmFnOjZmYzdlYTc1OTNhMDQ4OGJiNjA5OWUwYmY4MTU2NmE2L3RhYmxlOjRhOTEyMTRmYTdhYTQ5ZGVhNzExYWM1OWI3YjJiY2NmL3RhYmxlcmFuZ2U6NGE5MTIxNGZhN2FhNDlkZWE3MTFhYzU5YjdiMmJjY2ZfMi0xLTEtMS02NjIwMA_2bf1423a-72e7-4a88-8f04-74e849305a32",
+        "table": 19,
+        "row": 4,
+        "numeric_column": 1,
+        "label": "Revenue",
+        "tag": "us-gaap:Revenues",
+        "context_id": "i793edb174e3c4f8499d46ce84a602d1b_D20220131-20230129",
+        "reported_text": "26,974",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "NVDA-0001045810-24-000029",
+        "statement_cell_id": "f-50",
+        "table": 20,
+        "row": 4,
+        "numeric_column": 2,
+        "label": "Revenue",
+        "tag": "us-gaap:Revenues",
+        "context_id": "c-7",
+        "reported_text": "26,974",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-02-22T04:59:59.999999Z",
+          "reference": "0001045810-23-000017",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-02-22T05:00:00Z",
+          "reference": "0001045810-24-000029",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "NVDA-2022-01-30-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:NVDA:revenue:annual",
+      "period_start": "2021-02-01",
+      "period_end": "2022-01-30",
+      "input_usd": "26914000000",
+      "original": {
+        "filing": "NVDA-0001045810-23-000017",
+        "statement_cell_id": "id3VybDovL2RvY3MudjEvZG9jOjhjZTVjMjViOTM4NDQ1YjFiZWM4MzU3NzdkNmNlY2U5L3NlYzo4Y2U1YzI1YjkzODQ0NWIxYmVjODM1Nzc3ZDZjZWNlOV85Ny9mcmFnOjZmYzdlYTc1OTNhMDQ4OGJiNjA5OWUwYmY4MTU2NmE2L3RhYmxlOjRhOTEyMTRmYTdhYTQ5ZGVhNzExYWM1OWI3YjJiY2NmL3RhYmxlcmFuZ2U6NGE5MTIxNGZhN2FhNDlkZWE3MTFhYzU5YjdiMmJjY2ZfMi0zLTEtMS02NjIwMA_5a2be778-de1f-416a-9b24-2fe6789915f0",
+        "table": 19,
+        "row": 4,
+        "numeric_column": 2,
+        "label": "Revenue",
+        "tag": "us-gaap:Revenues",
+        "context_id": "i665a8107071c4fdd93062441abf07776_D20210201-20220130",
+        "reported_text": "26,914",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "NVDA-0001045810-24-000029",
+        "statement_cell_id": "f-51",
+        "table": 20,
+        "row": 4,
+        "numeric_column": 3,
+        "label": "Revenue",
+        "tag": "us-gaap:Revenues",
+        "context_id": "c-8",
+        "reported_text": "26,914",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-02-22T04:59:59.999999Z",
+          "reference": "0001045810-23-000017",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-02-22T05:00:00Z",
+          "reference": "0001045810-24-000029",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "NVDA-2023-01-29-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:NVDA:operating_income:annual",
+      "period_start": "2022-01-31",
+      "period_end": "2023-01-29",
+      "input_usd": "4224000000",
+      "original": {
+        "filing": "NVDA-0001045810-23-000017",
+        "statement_cell_id": "id3VybDovL2RvY3MudjEvZG9jOjhjZTVjMjViOTM4NDQ1YjFiZWM4MzU3NzdkNmNlY2U5L3NlYzo4Y2U1YzI1YjkzODQ0NWIxYmVjODM1Nzc3ZDZjZWNlOV85Ny9mcmFnOjZmYzdlYTc1OTNhMDQ4OGJiNjA5OWUwYmY4MTU2NmE2L3RhYmxlOjRhOTEyMTRmYTdhYTQ5ZGVhNzExYWM1OWI3YjJiY2NmL3RhYmxlcmFuZ2U6NGE5MTIxNGZhN2FhNDlkZWE3MTFhYzU5YjdiMmJjY2ZfOS0xLTEtMS02NjIwMA_4bddb1bf-5ed7-44f3-887e-48bed7169239",
+        "table": 19,
+        "row": 12,
+        "numeric_column": 1,
+        "label": "Income from operations",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "i793edb174e3c4f8499d46ce84a602d1b_D20220131-20230129",
+        "reported_text": "4,224",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "NVDA-0001045810-24-000029",
+        "statement_cell_id": "f-71",
+        "table": 20,
+        "row": 12,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-7",
+        "reported_text": "4,224",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-02-22T04:59:59.999999Z",
+          "reference": "0001045810-23-000017",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-02-22T05:00:00Z",
+          "reference": "0001045810-24-000029",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "NVDA-2022-01-30-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:NVDA:operating_income:annual",
+      "period_start": "2021-02-01",
+      "period_end": "2022-01-30",
+      "input_usd": "10041000000",
+      "original": {
+        "filing": "NVDA-0001045810-23-000017",
+        "statement_cell_id": "id3VybDovL2RvY3MudjEvZG9jOjhjZTVjMjViOTM4NDQ1YjFiZWM4MzU3NzdkNmNlY2U5L3NlYzo4Y2U1YzI1YjkzODQ0NWIxYmVjODM1Nzc3ZDZjZWNlOV85Ny9mcmFnOjZmYzdlYTc1OTNhMDQ4OGJiNjA5OWUwYmY4MTU2NmE2L3RhYmxlOjRhOTEyMTRmYTdhYTQ5ZGVhNzExYWM1OWI3YjJiY2NmL3RhYmxlcmFuZ2U6NGE5MTIxNGZhN2FhNDlkZWE3MTFhYzU5YjdiMmJjY2ZfOS0zLTEtMS02NjIwMA_b54e9511-7ac6-43e5-98dc-901118737786",
+        "table": 19,
+        "row": 12,
+        "numeric_column": 2,
+        "label": "Income from operations",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "i665a8107071c4fdd93062441abf07776_D20210201-20220130",
+        "reported_text": "10,041",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "NVDA-0001045810-24-000029",
+        "statement_cell_id": "f-72",
+        "table": 20,
+        "row": 12,
+        "numeric_column": 3,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-8",
+        "reported_text": "10,041",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-02-22T04:59:59.999999Z",
+          "reference": "0001045810-23-000017",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-02-22T05:00:00Z",
+          "reference": "0001045810-24-000029",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "NVDA-2023-04-30-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:NVDA:revenue",
+      "period_start": "2023-01-30",
+      "period_end": "2023-04-30",
+      "input_usd": "7192000000",
+      "original": {
+        "filing": "NVDA-0001045810-23-000093",
+        "statement_cell_id": "id3VybDovL2RvY3MudjEvZG9jOmFjOTliZGQyNjZjOTRkMmNiMmEwY2E3NjIyMWRmMjk4L3NlYzphYzk5YmRkMjY2Yzk0ZDJjYjJhMGNhNzYyMjFkZjI5OF8xNi9mcmFnOjZlZWRmZTcyZjZmYjQ1ODFiYTg4ZmFjMWEzOTdhYTMxL3RhYmxlOjEyOWI3ZTI0ZTFmNzQ2ZjdhZmJjZDQ0NTM1OThlMzhhL3RhYmxlcmFuZ2U6MTI5YjdlMjRlMWY3NDZmN2FmYmNkNDQ1MzU5OGUzOGFfNC0xLTEtMS05OTg0NA_8ffc396b-37b1-42be-a3ae-aa7e24cf5d75",
+        "table": 8,
+        "row": 6,
+        "numeric_column": 1,
+        "label": "Revenue",
+        "tag": "us-gaap:Revenues",
+        "context_id": "i22d2c06eca1a447bae57634d686ce3f8_D20230130-20230430",
+        "reported_text": "7,192",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "NVDA-0001045810-24-000124",
+        "statement_cell_id": "f-31",
+        "table": 8,
+        "row": 5,
+        "numeric_column": 2,
+        "label": "Revenue",
+        "tag": "us-gaap:Revenues",
+        "context_id": "c-3",
+        "reported_text": "7,192",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-05-30T03:59:59.999999Z",
+          "reference": "0001045810-23-000093",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-05-30T04:00:00Z",
+          "reference": "0001045810-24-000124",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "NVDA-2023-04-30-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:NVDA:operating_income",
+      "period_start": "2023-01-30",
+      "period_end": "2023-04-30",
+      "input_usd": "2140000000",
+      "original": {
+        "filing": "NVDA-0001045810-23-000093",
+        "statement_cell_id": "id3VybDovL2RvY3MudjEvZG9jOmFjOTliZGQyNjZjOTRkMmNiMmEwY2E3NjIyMWRmMjk4L3NlYzphYzk5YmRkMjY2Yzk0ZDJjYjJhMGNhNzYyMjFkZjI5OF8xNi9mcmFnOjZlZWRmZTcyZjZmYjQ1ODFiYTg4ZmFjMWEzOTdhYTMxL3RhYmxlOjEyOWI3ZTI0ZTFmNzQ2ZjdhZmJjZDQ0NTM1OThlMzhhL3RhYmxlcmFuZ2U6MTI5YjdlMjRlMWY3NDZmN2FmYmNkNDQ1MzU5OGUzOGFfMTMtMS0xLTEtOTk4NDQ_044f1d36-a6cf-4e1b-81bd-cf360d4ea486",
+        "table": 8,
+        "row": 15,
+        "numeric_column": 1,
+        "label": "Income from operations",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "i22d2c06eca1a447bae57634d686ce3f8_D20230130-20230430",
+        "reported_text": "2,140",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "NVDA-0001045810-24-000124",
+        "statement_cell_id": "f-43",
+        "table": 8,
+        "row": 14,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-3",
+        "reported_text": "2,140",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-05-30T03:59:59.999999Z",
+          "reference": "0001045810-23-000093",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-05-30T04:00:00Z",
+          "reference": "0001045810-24-000124",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "COST-2023-09-03-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:COST:revenue:annual",
+      "period_start": "2022-08-29",
+      "period_end": "2023-09-03",
+      "input_usd": "242290000000",
+      "original": {
+        "filing": "COST-0000909832-23-000042",
+        "statement_cell_id": "f-42",
+        "table": 27,
+        "row": 7,
+        "numeric_column": 1,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-1",
+        "reported_text": "242,290",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "COST-0000909832-24-000049",
+        "statement_cell_id": "f-43",
+        "table": 27,
+        "row": 7,
+        "numeric_column": 2,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-10",
+        "reported_text": "242,290",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-10-09T03:59:59.999999Z",
+          "reference": "0000909832-23-000042",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-10-09T04:00:00Z",
+          "reference": "0000909832-24-000049",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "COST-2022-08-28-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:COST:revenue:annual",
+      "period_start": "2021-08-30",
+      "period_end": "2022-08-28",
+      "input_usd": "226954000000",
+      "original": {
+        "filing": "COST-0000909832-23-000042",
+        "statement_cell_id": "f-43",
+        "table": 27,
+        "row": 7,
+        "numeric_column": 2,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-10",
+        "reported_text": "226,954",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "COST-0000909832-24-000049",
+        "statement_cell_id": "f-44",
+        "table": 27,
+        "row": 7,
+        "numeric_column": 3,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-11",
+        "reported_text": "226,954",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-10-09T03:59:59.999999Z",
+          "reference": "0000909832-23-000042",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-10-09T04:00:00Z",
+          "reference": "0000909832-24-000049",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "COST-2023-09-03-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:COST:operating_income:annual",
+      "period_start": "2022-08-29",
+      "period_end": "2023-09-03",
+      "input_usd": "8114000000",
+      "original": {
+        "filing": "COST-0000909832-23-000042",
+        "statement_cell_id": "f-51",
+        "table": 27,
+        "row": 11,
+        "numeric_column": 1,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-1",
+        "reported_text": "8,114",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "COST-0000909832-24-000049",
+        "statement_cell_id": "f-52",
+        "table": 27,
+        "row": 11,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-10",
+        "reported_text": "8,114",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-10-09T03:59:59.999999Z",
+          "reference": "0000909832-23-000042",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-10-09T04:00:00Z",
+          "reference": "0000909832-24-000049",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "COST-2022-08-28-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:COST:operating_income:annual",
+      "period_start": "2021-08-30",
+      "period_end": "2022-08-28",
+      "input_usd": "7793000000",
+      "original": {
+        "filing": "COST-0000909832-23-000042",
+        "statement_cell_id": "f-52",
+        "table": 27,
+        "row": 11,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-10",
+        "reported_text": "7,793",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "COST-0000909832-24-000049",
+        "statement_cell_id": "f-53",
+        "table": 27,
+        "row": 11,
+        "numeric_column": 3,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-11",
+        "reported_text": "7,793",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-10-09T03:59:59.999999Z",
+          "reference": "0000909832-23-000042",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-10-09T04:00:00Z",
+          "reference": "0000909832-24-000049",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "COST-2023-11-26-revenue",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:COST:revenue",
+      "period_start": "2023-09-04",
+      "period_end": "2023-11-26",
+      "input_usd": "57799000000",
+      "original": {
+        "filing": "COST-0000909832-23-000065",
+        "statement_cell_id": "f-34",
+        "table": 7,
+        "row": 7,
+        "numeric_column": 1,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-1",
+        "reported_text": "57,799",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "COST-0000909832-24-000079",
+        "statement_cell_id": "f-35",
+        "table": 7,
+        "row": 7,
+        "numeric_column": 2,
+        "label": "Total revenue",
+        "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+        "context_id": "c-7",
+        "reported_text": "57,799",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-12-19T04:59:59.999999Z",
+          "reference": "0000909832-23-000065",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-12-19T05:00:00Z",
+          "reference": "0000909832-24-000079",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    },
+    {
+      "case_id": "COST-2023-11-26-operating_income",
+      "split": "holdout",
+      "event": "ORDINARY_UNCHANGED",
+      "series_id": "edgar:COST:operating_income",
+      "period_start": "2023-09-04",
+      "period_end": "2023-11-26",
+      "input_usd": "1984000000",
+      "original": {
+        "filing": "COST-0000909832-23-000065",
+        "statement_cell_id": "f-40",
+        "table": 7,
+        "row": 11,
+        "numeric_column": 1,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-1",
+        "reported_text": "1,984",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "comparative": {
+        "filing": "COST-0000909832-24-000079",
+        "statement_cell_id": "f-41",
+        "table": 7,
+        "row": 11,
+        "numeric_column": 2,
+        "label": "Operating income",
+        "tag": "us-gaap:OperatingIncomeLoss",
+        "context_id": "c-7",
+        "reported_text": "1,984",
+        "scale": 6,
+        "unit": "USD",
+        "decimals": -6,
+        "scope": "consolidated"
+      },
+      "expected_replays": [
+        {
+          "cutoff": "2024-12-19T04:59:59.999999Z",
+          "reference": "0000909832-23-000065",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        },
+        {
+          "cutoff": "2024-12-19T05:00:00Z",
+          "reference": "0000909832-24-000079",
+          "status": "MATCH_EXACT",
+          "delta_usd": "0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Benchmark manifests and regulator responses are hashed as original bytes.
+tests/fixtures/verify_*/** -text

@@ -1,0 +1,2031 @@
+{
+  "version": 1,
+  "timing": "sec_conservative_v1",
+  "filings": {
+    "0000897723-22-000029": {
+      "ticker": "SANM",
+      "cik": 897723,
+      "form": "10-K",
+      "filed": "2022-11-10",
+      "accepted_utc": "2022-11-10T20:16:45+00:00",
+      "usable_utc": "2022-11-14T05:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000029/0000897723-22-000029-index.htm",
+        "sha256": "e8641443b13f8b27e688c8ae622427d1974b229296738c6f8c7726638bba7738",
+        "gzip_path": "source/0000897723-22-000029/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000029/R5.htm",
+        "sha256": "f10609af7907f448c40615d7981f6b72a1d590e69d8419f432d3b9421bf8ff97",
+        "gzip_path": "source/0000897723-22-000029/R5.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000029/sanm-20221001_htm.xml",
+        "sha256": "6f2c00bddddd46545632603d93711a76da694f49751d296971921cf20663072f",
+        "gzip_path": "source/0000897723-22-000029/sanm-20221001_htm.xml.gz"
+      }
+    },
+    "0001104659-23-062827": {
+      "ticker": "SANM",
+      "cik": 897723,
+      "form": "10-K/A",
+      "filed": "2023-05-22",
+      "accepted_utc": "2023-05-20T01:27:41+00:00",
+      "usable_utc": "2023-05-22T04:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062827/0001104659-23-062827-index.htm",
+        "sha256": "bbeaf647d0e1c09d6b4c9ef4709fa805e334480d3cc67592e4944201495f5221",
+        "gzip_path": "source/0001104659-23-062827/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062827/R5.htm",
+        "sha256": "bd70724d60bbde0455408b06390399dcd49493cc397a4132ba7240710c623c0e",
+        "gzip_path": "source/0001104659-23-062827/R5.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062827/sanm-20221001x10ka_htm.xml",
+        "sha256": "6a0285a89d91d3927c3c538cfbf057bfa661d8af15a5f8ef13a80587d124f51c",
+        "gzip_path": "source/0001104659-23-062827/sanm-20221001x10ka_htm.xml.gz"
+      }
+    },
+    "0000897723-23-000007": {
+      "ticker": "SANM",
+      "cik": 897723,
+      "form": "10-Q",
+      "filed": "2023-02-01",
+      "accepted_utc": "2023-02-01T20:15:15+00:00",
+      "usable_utc": "2023-02-02T05:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772323000007/0000897723-23-000007-index.htm",
+        "sha256": "bc3c6197720844c8bd4f42c440e0d991a0a8c19795599ed1abe8fc6a7b1a4a16",
+        "gzip_path": "source/0000897723-23-000007/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772323000007/R3.htm",
+        "sha256": "5657085797bc951de25200b28b4bd3c6eb918679c66e994773496c1c0269b3fe",
+        "gzip_path": "source/0000897723-23-000007/R3.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772323000007/sanm-20221231_htm.xml",
+        "sha256": "ac0d7c71f6bac4ea36dca39fbba08f0bd95782eee68de0a6b78cb6047965339e",
+        "gzip_path": "source/0000897723-23-000007/sanm-20221231_htm.xml.gz"
+      }
+    },
+    "0001104659-23-062829": {
+      "ticker": "SANM",
+      "cik": 897723,
+      "form": "10-Q/A",
+      "filed": "2023-05-22",
+      "accepted_utc": "2023-05-20T01:31:29+00:00",
+      "usable_utc": "2023-05-22T04:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062829/0001104659-23-062829-index.htm",
+        "sha256": "2263ec5a6dc96e980688e737d38c219453a0aa115f9a2f74dd9667d0d4b7608d",
+        "gzip_path": "source/0001104659-23-062829/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062829/R4.htm",
+        "sha256": "7ddd9cdd45295b32488bb36ac66bbcc0dac1501600e4dc0e969d01ac399187e3",
+        "gzip_path": "source/0001104659-23-062829/R4.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062829/sanm-20221231x10qa_htm.xml",
+        "sha256": "24d2bca70d4eaab33f153d289b2aed952715abed0ba23d90617cb2dde93135f1",
+        "gzip_path": "source/0001104659-23-062829/sanm-20221231x10qa_htm.xml.gz"
+      }
+    },
+    "0000897723-22-000016": {
+      "ticker": "SANM",
+      "cik": 897723,
+      "form": "10-Q",
+      "filed": "2022-05-04",
+      "accepted_utc": "2022-05-04T17:43:14+00:00",
+      "usable_utc": "2022-05-05T04:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000016/0000897723-22-000016-index.htm",
+        "sha256": "59c31c4d035a3492ebdf4908cc7e3fae8d238ff2f54799280da9fca0835a2e11",
+        "gzip_path": "source/0000897723-22-000016/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000016/R3.htm",
+        "sha256": "6583c4b380c4f25042f9f8309d0912b16f23432ec1c4159b1c3bf5b629b9e86e",
+        "gzip_path": "source/0000897723-22-000016/R3.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000016/sanm-20220402_htm.xml",
+        "sha256": "57056ced6e2e9d25183ea58b85832de53a5ecee4b41e015d77632bbed1736a42",
+        "gzip_path": "source/0000897723-22-000016/sanm-20220402_htm.xml.gz"
+      }
+    },
+    "0001104659-23-062830": {
+      "ticker": "SANM",
+      "cik": 897723,
+      "form": "10-Q",
+      "filed": "2023-05-22",
+      "accepted_utc": "2023-05-20T01:33:28+00:00",
+      "usable_utc": "2023-05-22T04:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062830/0001104659-23-062830-index.htm",
+        "sha256": "2dce7d80c2b5ac725345daba8b68679cb294922961c5346eaca2e4427318804d",
+        "gzip_path": "source/0001104659-23-062830/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062830/R4.htm",
+        "sha256": "0a3e48979305fa3b923fd95643c7167ccc4ea38b2059dc44d74424690dfdfadf",
+        "gzip_path": "source/0001104659-23-062830/R4.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923062830/sanm-20230401x10q_htm.xml",
+        "sha256": "56c5829ff5aaeb346edaead904de65fa67389277758d15d72d1154b274e96a46",
+        "gzip_path": "source/0001104659-23-062830/sanm-20230401x10q_htm.xml.gz"
+      }
+    },
+    "0000897723-22-000025": {
+      "ticker": "SANM",
+      "cik": 897723,
+      "form": "10-Q",
+      "filed": "2022-08-03",
+      "accepted_utc": "2022-08-03T19:15:47+00:00",
+      "usable_utc": "2022-08-04T04:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000025/0000897723-22-000025-index.htm",
+        "sha256": "c082dec54669a97bb0a8993834593c33a6621eefcf8438d06946c5d8dfffaf03",
+        "gzip_path": "source/0000897723-22-000025/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000025/R3.htm",
+        "sha256": "c189c70af7c904ac37f111f95f1990c45ac275e0c7f8a7d5da6b5a511f9a6ad2",
+        "gzip_path": "source/0000897723-22-000025/R3.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/897723/000089772322000025/sanm-20220702_htm.xml",
+        "sha256": "6a46f820457e60f766542d9e67233bd64e3b80761cde5ded4ca9bff2a0343f82",
+        "gzip_path": "source/0000897723-22-000025/sanm-20220702_htm.xml.gz"
+      }
+    },
+    "0001387131-21-004535": {
+      "ticker": "CVU",
+      "cik": 889348,
+      "form": "10-K",
+      "filed": "2021-04-15",
+      "accepted_utc": "2021-04-15T21:24:52+00:00",
+      "usable_utc": "2021-04-16T04:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/889348/000138713121004535/0001387131-21-004535-index.htm",
+        "sha256": "e23eee23456ff8418751cf38e25f0f957951e9d27170156e90af1e74ae988f87",
+        "gzip_path": "source/0001387131-21-004535/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/889348/000138713121004535/R4.htm",
+        "sha256": "3534f808813d7c9c6b95a852caaa973f8dae49b591c23ea5ec63e67ddeca2632",
+        "gzip_path": "source/0001387131-21-004535/R4.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/889348/000138713121004535/cvu-10k_123120_htm.xml",
+        "sha256": "8a1066ad5d8bda2e4c04ad904c7fb462b55f05c43527846cc5cba0c4d5ce7303",
+        "gzip_path": "source/0001387131-21-004535/cvu-10k_123120_htm.xml.gz"
+      }
+    },
+    "0001387131-21-011529": {
+      "ticker": "CVU",
+      "cik": 889348,
+      "form": "10-K/A",
+      "filed": "2021-11-24",
+      "accepted_utc": "2021-11-24T22:16:11+00:00",
+      "usable_utc": "2021-11-26T05:00:00+00:00",
+      "index": {
+        "url": "https://www.sec.gov/Archives/edgar/data/889348/000138713121011529/0001387131-21-011529-index.htm",
+        "sha256": "623abe8b1c87b6552ad83e2ce9c99298721c70205830cc1d2d3b9f60905a063f",
+        "gzip_path": "source/0001387131-21-011529/index.htm.gz"
+      },
+      "statement": {
+        "url": "https://www.sec.gov/Archives/edgar/data/889348/000138713121011529/R4.htm",
+        "sha256": "8514f7ef4114507fa54c62d67d5a03b347c8079bb4d6faa622c4ebf0acf04e94",
+        "gzip_path": "source/0001387131-21-011529/R4.htm.gz"
+      },
+      "instance": {
+        "url": "https://www.sec.gov/Archives/edgar/data/889348/000138713121011529/cvu-10ka_123120_htm.xml",
+        "sha256": "6075a163c5b50452b1f3e8c461109742d6d3f0158bacd393b8dd962472f5bde8",
+        "gzip_path": "source/0001387131-21-011529/cvu-10ka_123120_htm.xml.gz"
+      }
+    }
+  },
+  "classification_sources": {
+    "SANM": {
+      "url": "https://www.sec.gov/Archives/edgar/data/897723/000110465923059130/tm2315406d1_8k.htm",
+      "sha256": "2a3dfaf1f4021686b8fc819ed69c19a1b07b899e54f00719d018e54cc66f2112",
+      "gzip_path": "source/0001104659-23-059130/tm2315406d1_8k.htm.gz"
+    },
+    "CVU": {
+      "url": "https://www.sec.gov/Archives/edgar/data/889348/000138713121011240/cvu-8k_111621.htm",
+      "sha256": "cc3f7e4e2eea99a4b514bdd16dc577c7a2b3521b788c3c5e13406bbaf319ad53",
+      "gzip_path": "source/0001387131-21-011240/cvu-8k_111621.htm.gz"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "SANM-2022-10-01-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue:annual",
+      "period_start": "2021-10-03",
+      "period_end": "2022-10-01",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000029",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 1,
+        "period_end": "2022-10-01",
+        "context_id": "i8dacd8d7ea4b4a76983057080489e5ea_D20211003-20221001",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU3MzU4ODYxNzJiODQ0MzRhOTEwYTgwNjYxZTE3MDhiL3NlYzplNzM1ODg2MTcyYjg0NDM0YTkxMGE4MDY2MWUxNzA4Yl83My9mcmFnOmNkODBhMzM2ZDUxYjQxYTZhNjcyY2YwNzVhMDhiYTE1L3RhYmxlOmMzMWIyZDM5YWZmNjQwYzViYWQ0YTVhNmMwNTM4ZmIxL3RhYmxlcmFuZ2U6YzMxYjJkMzlhZmY2NDBjNWJhZDRhNWE2YzA1MzhmYjFfNC0xLTEtMS0yNTQxOA_ae862ae4-ba9b-4f54-b144-dd7d40267bad",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "7890475000",
+        "decimals": "-3",
+        "displayed": "$ 7,890,475",
+        "table_scale": 1000,
+        "usd": "7890475000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 13,
+        "period_end": "2022-10-01",
+        "context_id": "Duration_10_3_2021_To_10_1_2022_EnxRgNnPV0mU_BymCeItIg",
+        "fact_id": "Tc_yFGIyeFZoUWo_T2Mo-MbdA_6_3",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "7919622000",
+        "decimals": "-3",
+        "displayed": "$ 7,919,622",
+        "table_scale": 1000,
+        "usd": "7919622000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "29147000",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-29147000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-10-01-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income:annual",
+      "period_start": "2021-10-03",
+      "period_end": "2022-10-01",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000029",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 1,
+        "period_end": "2022-10-01",
+        "context_id": "i8dacd8d7ea4b4a76983057080489e5ea_D20211003-20221001",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU3MzU4ODYxNzJiODQ0MzRhOTEwYTgwNjYxZTE3MDhiL3NlYzplNzM1ODg2MTcyYjg0NDM0YTkxMGE4MDY2MWUxNzA4Yl83My9mcmFnOmNkODBhMzM2ZDUxYjQxYTZhNjcyY2YwNzVhMDhiYTE1L3RhYmxlOmMzMWIyZDM5YWZmNjQwYzViYWQ0YTVhNmMwNTM4ZmIxL3RhYmxlcmFuZ2U6YzMxYjJkMzlhZmY2NDBjNWJhZDRhNWE2YzA1MzhmYjFfMTUtMS0xLTEtMjU0MTg_03078a85-97ac-4e29-87c2-daf289173c44",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "367787000",
+        "decimals": "-3",
+        "displayed": "367,787",
+        "table_scale": 1000,
+        "usd": "367787000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 13,
+        "period_end": "2022-10-01",
+        "context_id": "Duration_10_3_2021_To_10_1_2022_EnxRgNnPV0mU_BymCeItIg",
+        "fact_id": "Tc_InAtI-42qEWlaH7Xa0RF3A_17_3",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "349479000",
+        "decimals": "-3",
+        "displayed": "349,479",
+        "table_scale": 1000,
+        "usd": "349479000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-18308000",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "18308000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2021-10-02-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue:annual",
+      "period_start": "2020-10-04",
+      "period_end": "2021-10-02",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000029",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 2,
+        "period_end": "2021-10-02",
+        "context_id": "i2af00dfd47704f3ba3a77401cd3a6b30_D20201004-20211002",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU3MzU4ODYxNzJiODQ0MzRhOTEwYTgwNjYxZTE3MDhiL3NlYzplNzM1ODg2MTcyYjg0NDM0YTkxMGE4MDY2MWUxNzA4Yl83My9mcmFnOmNkODBhMzM2ZDUxYjQxYTZhNjcyY2YwNzVhMDhiYTE1L3RhYmxlOmMzMWIyZDM5YWZmNjQwYzViYWQ0YTVhNmMwNTM4ZmIxL3RhYmxlcmFuZ2U6YzMxYjJkMzlhZmY2NDBjNWJhZDRhNWE2YzA1MzhmYjFfNC0zLTEtMS0yNTQxOA_3b93d66c-130f-4ab5-bd2a-7617038350a5",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "6756643000",
+        "decimals": "-3",
+        "displayed": "$ 6,756,643",
+        "table_scale": 1000,
+        "usd": "6756643000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 14,
+        "period_end": "2021-10-02",
+        "context_id": "Duration_10_4_2020_To_10_2_2021_E2ZOOcpELEa9DYm8I1-Mvg",
+        "fact_id": "Tc_MWQtQ7jIa0mb97PGdUsWnQ_6_6",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "6738356000",
+        "decimals": "-3",
+        "displayed": "$ 6,738,356",
+        "table_scale": 1000,
+        "usd": "6738356000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-18287000",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "18287000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2021-10-02-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income:annual",
+      "period_start": "2020-10-04",
+      "period_end": "2021-10-02",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000029",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 2,
+        "period_end": "2021-10-02",
+        "context_id": "i2af00dfd47704f3ba3a77401cd3a6b30_D20201004-20211002",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU3MzU4ODYxNzJiODQ0MzRhOTEwYTgwNjYxZTE3MDhiL3NlYzplNzM1ODg2MTcyYjg0NDM0YTkxMGE4MDY2MWUxNzA4Yl83My9mcmFnOmNkODBhMzM2ZDUxYjQxYTZhNjcyY2YwNzVhMDhiYTE1L3RhYmxlOmMzMWIyZDM5YWZmNjQwYzViYWQ0YTVhNmMwNTM4ZmIxL3RhYmxlcmFuZ2U6YzMxYjJkMzlhZmY2NDBjNWJhZDRhNWE2YzA1MzhmYjFfMTUtMy0xLTEtMjU0MTg_c0b787b1-96d5-400c-8344-a9f1e2e7d1b9",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "281300000",
+        "decimals": "-3",
+        "displayed": "281,300",
+        "table_scale": 1000,
+        "usd": "281300000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 14,
+        "period_end": "2021-10-02",
+        "context_id": "Duration_10_4_2020_To_10_2_2021_E2ZOOcpELEa9DYm8I1-Mvg",
+        "fact_id": "Tc_NbNTTwDYzk2cHYztuzfksw_17_6",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "255936000",
+        "decimals": "-3",
+        "displayed": "255,936",
+        "table_scale": 1000,
+        "usd": "255936000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-25364000",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "25364000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2020-10-03-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue:annual",
+      "period_start": "2019-09-29",
+      "period_end": "2020-10-03",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000029",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 3,
+        "period_end": "2020-10-03",
+        "context_id": "ia73769aec9444f909b1474d2bac7ca3b_D20190929-20201003",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU3MzU4ODYxNzJiODQ0MzRhOTEwYTgwNjYxZTE3MDhiL3NlYzplNzM1ODg2MTcyYjg0NDM0YTkxMGE4MDY2MWUxNzA4Yl83My9mcmFnOmNkODBhMzM2ZDUxYjQxYTZhNjcyY2YwNzVhMDhiYTE1L3RhYmxlOmMzMWIyZDM5YWZmNjQwYzViYWQ0YTVhNmMwNTM4ZmIxL3RhYmxlcmFuZ2U6YzMxYjJkMzlhZmY2NDBjNWJhZDRhNWE2YzA1MzhmYjFfNC01LTEtMS0yNTQxOA_6ee3f446-c033-4fe2-b0f1-a441bc437995",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "6960370000",
+        "decimals": "-3",
+        "displayed": "$ 6,960,370",
+        "table_scale": 1000,
+        "usd": "6960370000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 15,
+        "period_end": "2020-10-03",
+        "context_id": "Duration_9_29_2019_To_10_3_2020_AR4Kh0nuGEajsea_ZPTP1w",
+        "fact_id": "Tc_3zB4jfIvqkO3vKKa8K0ZeA_6_9",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "6950208000",
+        "decimals": "-3",
+        "displayed": "$ 6,950,208",
+        "table_scale": 1000,
+        "usd": "6950208000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-10162000",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "10162000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2020-10-03-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income:annual",
+      "period_start": "2019-09-29",
+      "period_end": "2020-10-03",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000029",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 3,
+        "period_end": "2020-10-03",
+        "context_id": "ia73769aec9444f909b1474d2bac7ca3b_D20190929-20201003",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU3MzU4ODYxNzJiODQ0MzRhOTEwYTgwNjYxZTE3MDhiL3NlYzplNzM1ODg2MTcyYjg0NDM0YTkxMGE4MDY2MWUxNzA4Yl83My9mcmFnOmNkODBhMzM2ZDUxYjQxYTZhNjcyY2YwNzVhMDhiYTE1L3RhYmxlOmMzMWIyZDM5YWZmNjQwYzViYWQ0YTVhNmMwNTM4ZmIxL3RhYmxlcmFuZ2U6YzMxYjJkMzlhZmY2NDBjNWJhZDRhNWE2YzA1MzhmYjFfMTUtNS0xLTEtMjU0MTg_ab126418-5934-4992-80d4-1e2d54a83080",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "227687000",
+        "decimals": "-3",
+        "displayed": "227,687",
+        "table_scale": 1000,
+        "usd": "227687000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 15,
+        "period_end": "2020-10-03",
+        "context_id": "Duration_9_29_2019_To_10_3_2020_AR4Kh0nuGEajsea_ZPTP1w",
+        "fact_id": "Tc_IAyPiJDtC0yU-dT6Bb2Cuw_17_9",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "219144000",
+        "decimals": "-3",
+        "displayed": "219,144",
+        "table_scale": 1000,
+        "usd": "219144000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-8543000",
+          "expected_accession": "0000897723-22-000029"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "8543000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-12-31-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue",
+      "period_start": "2022-10-02",
+      "period_end": "2022-12-31",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-23-000007",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 1,
+        "period_end": "2022-12-31",
+        "context_id": "i4d16340c903844a692fd723da2171f5b_D20221002-20221231",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU2ODUyZjBkOGZkYjRhNDE4YzI0Zjk4MzY5MGQ3MDhjL3NlYzplNjg1MmYwZDhmZGI0YTQxOGMyNGY5ODM2OTBkNzA4Y18xOS9mcmFnOjcwMjMwYTA4YzFjMTRiZWVhYjc0OTUxNWI2MGU0MDQzL3RhYmxlOjRhYWFkMjg2ZTEwNDRiMDRiOGU0NzA1NGE0OTEwMDg1L3RhYmxlcmFuZ2U6NGFhYWQyODZlMTA0NGIwNGI4ZTQ3MDU0YTQ5MTAwODVfNC0xLTEtMS0zNDMzNg_3848a55a-2835-49de-9114-7d0bf8ab0046",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "2361361000",
+        "decimals": "-3",
+        "displayed": "$ 2,361,361",
+        "table_scale": 1000,
+        "usd": "2361361000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062829",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 1,
+        "period_end": "2022-12-31",
+        "context_id": "Duration_10_2_2022_To_12_31_2022_6gePAZxuaEG7qY3uMKcz2Q",
+        "fact_id": "Tc_q2Fb1VeEZECMp6OhjBs_cQ_6_3",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "2355808000",
+        "decimals": "-3",
+        "displayed": "$ 2,355,808",
+        "table_scale": 1000,
+        "usd": "2355808000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-23-000007"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-5553000",
+          "expected_accession": "0000897723-23-000007"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "5553000",
+          "expected_accession": "0001104659-23-062829"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062829"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-12-31-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income",
+      "period_start": "2022-10-02",
+      "period_end": "2022-12-31",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-23-000007",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 1,
+        "period_end": "2022-12-31",
+        "context_id": "i4d16340c903844a692fd723da2171f5b_D20221002-20221231",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU2ODUyZjBkOGZkYjRhNDE4YzI0Zjk4MzY5MGQ3MDhjL3NlYzplNjg1MmYwZDhmZGI0YTQxOGMyNGY5ODM2OTBkNzA4Y18xOS9mcmFnOjcwMjMwYTA4YzFjMTRiZWVhYjc0OTUxNWI2MGU0MDQzL3RhYmxlOjRhYWFkMjg2ZTEwNDRiMDRiOGU0NzA1NGE0OTEwMDg1L3RhYmxlcmFuZ2U6NGFhYWQyODZlMTA0NGIwNGI4ZTQ3MDU0YTQ5MTAwODVfMTUtMS0xLTEtMzQzMzY_f01f4e28-4f52-410d-88d9-f8155185b212",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "123747000",
+        "decimals": "-3",
+        "displayed": "123,747",
+        "table_scale": 1000,
+        "usd": "123747000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062829",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 1,
+        "period_end": "2022-12-31",
+        "context_id": "Duration_10_2_2022_To_12_31_2022_6gePAZxuaEG7qY3uMKcz2Q",
+        "fact_id": "Tc_-22HGf3sRke3QWFsozIBVg_17_3",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "128426000",
+        "decimals": "-3",
+        "displayed": "128,426",
+        "table_scale": 1000,
+        "usd": "128426000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-23-000007"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "4679000",
+          "expected_accession": "0000897723-23-000007"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-4679000",
+          "expected_accession": "0001104659-23-062829"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062829"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-01-01-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue",
+      "period_start": "2021-10-03",
+      "period_end": "2022-01-01",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-23-000007",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 2,
+        "period_end": "2022-01-01",
+        "context_id": "ib54b9b1a67b94470beaa2301864c5f60_D20211003-20220101",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU2ODUyZjBkOGZkYjRhNDE4YzI0Zjk4MzY5MGQ3MDhjL3NlYzplNjg1MmYwZDhmZGI0YTQxOGMyNGY5ODM2OTBkNzA4Y18xOS9mcmFnOjcwMjMwYTA4YzFjMTRiZWVhYjc0OTUxNWI2MGU0MDQzL3RhYmxlOjRhYWFkMjg2ZTEwNDRiMDRiOGU0NzA1NGE0OTEwMDg1L3RhYmxlcmFuZ2U6NGFhYWQyODZlMTA0NGIwNGI4ZTQ3MDU0YTQ5MTAwODVfNC0zLTEtMS0zNDMzNg_983759ca-8a8d-4860-b3ae-ceffd507450e",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "1757325000",
+        "decimals": "-3",
+        "displayed": "$ 1,757,325",
+        "table_scale": 1000,
+        "usd": "1757325000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062829",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 2,
+        "period_end": "2022-01-01",
+        "context_id": "Duration_10_3_2021_To_1_1_2022_CPvkMOhmPUOCgJ1KzYwSew",
+        "fact_id": "Tc_F-6aJPYJSkuJhtOohPXUTg_6_6",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "1756326000",
+        "decimals": "-3",
+        "displayed": "$ 1,756,326",
+        "table_scale": 1000,
+        "usd": "1756326000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-23-000007"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-999000",
+          "expected_accession": "0000897723-23-000007"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "999000",
+          "expected_accession": "0001104659-23-062829"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062829"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-01-01-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income",
+      "period_start": "2021-10-03",
+      "period_end": "2022-01-01",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-23-000007",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 2,
+        "period_end": "2022-01-01",
+        "context_id": "ib54b9b1a67b94470beaa2301864c5f60_D20211003-20220101",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmU2ODUyZjBkOGZkYjRhNDE4YzI0Zjk4MzY5MGQ3MDhjL3NlYzplNjg1MmYwZDhmZGI0YTQxOGMyNGY5ODM2OTBkNzA4Y18xOS9mcmFnOjcwMjMwYTA4YzFjMTRiZWVhYjc0OTUxNWI2MGU0MDQzL3RhYmxlOjRhYWFkMjg2ZTEwNDRiMDRiOGU0NzA1NGE0OTEwMDg1L3RhYmxlcmFuZ2U6NGFhYWQyODZlMTA0NGIwNGI4ZTQ3MDU0YTQ5MTAwODVfMTUtMy0xLTEtMzQzMzY_9972eb8a-baf7-408b-a210-e45639769d2a",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "81433000",
+        "decimals": "-3",
+        "displayed": "81,433",
+        "table_scale": 1000,
+        "usd": "81433000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062829",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 2,
+        "period_end": "2022-01-01",
+        "context_id": "Duration_10_3_2021_To_1_1_2022_CPvkMOhmPUOCgJ1KzYwSew",
+        "fact_id": "Tc_NUenCkyNpUC20mELYVlNYQ_17_6",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "78241000",
+        "decimals": "-3",
+        "displayed": "78,241",
+        "table_scale": 1000,
+        "usd": "78241000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-23-000007"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-3192000",
+          "expected_accession": "0000897723-23-000007"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "3192000",
+          "expected_accession": "0001104659-23-062829"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062829"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-04-02-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue",
+      "period_start": "2022-01-02",
+      "period_end": "2022-04-02",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000016",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 1,
+        "period_end": "2022-04-02",
+        "context_id": "ib56dae314f8746c680b52e281ec58fdf_D20220102-20220402",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmJjMjQ5NDg3NGRkOTQ2ZWM4YWNmMDFhMGQ5ODk2NWE0L3NlYzpiYzI0OTQ4NzRkZDk0NmVjOGFjZjAxYTBkOTg5NjVhNF8xOS9mcmFnOmNkMTZjZDgyNDQ1YTQ2MzBiY2FmM2U2YjRiYjk3ODM0L3RhYmxlOmZkYWJmZGI2NzFkMjQ1ZGZhMmJhOWNiZTRkMGE1MWJhL3RhYmxlcmFuZ2U6ZmRhYmZkYjY3MWQyNDVkZmEyYmE5Y2JlNGQwYTUxYmFfNC0xLTEtMS0xNTk2MQ_1c95611f-b268-4fa4-a299-f39d53cc2192",
+        "namespace": "http://fasb.org/us-gaap/2021-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "1911530000",
+        "decimals": "-3",
+        "displayed": "$ 1,911,530",
+        "table_scale": 1000,
+        "usd": "1911530000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062830",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 2,
+        "period_end": "2022-04-02",
+        "context_id": "Duration_1_2_2022_To_4_2_2022_OeIEHjzAGkmehSNLBncUZw",
+        "fact_id": "Tc_QdOvnusCDU2uVbYh5sKa2Q_7_6",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "1915070000",
+        "decimals": "-3",
+        "displayed": "$ 1,915,070",
+        "table_scale": 1000,
+        "usd": "1915070000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000016"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "3540000",
+          "expected_accession": "0000897723-22-000016"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-3540000",
+          "expected_accession": "0001104659-23-062830"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062830"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-04-02-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income",
+      "period_start": "2022-01-02",
+      "period_end": "2022-04-02",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000016",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 1,
+        "period_end": "2022-04-02",
+        "context_id": "ib56dae314f8746c680b52e281ec58fdf_D20220102-20220402",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmJjMjQ5NDg3NGRkOTQ2ZWM4YWNmMDFhMGQ5ODk2NWE0L3NlYzpiYzI0OTQ4NzRkZDk0NmVjOGFjZjAxYTBkOTg5NjVhNF8xOS9mcmFnOmNkMTZjZDgyNDQ1YTQ2MzBiY2FmM2U2YjRiYjk3ODM0L3RhYmxlOmZkYWJmZGI2NzFkMjQ1ZGZhMmJhOWNiZTRkMGE1MWJhL3RhYmxlcmFuZ2U6ZmRhYmZkYjY3MWQyNDVkZmEyYmE5Y2JlNGQwYTUxYmFfMTUtMS0xLTEtMTU5NjE_ab21a348-e6e4-4a2d-916a-f6af34989aca",
+        "namespace": "http://fasb.org/us-gaap/2021-01-31",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "82226000",
+        "decimals": "-3",
+        "displayed": "82,226",
+        "table_scale": 1000,
+        "usd": "82226000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062830",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 2,
+        "period_end": "2022-04-02",
+        "context_id": "Duration_1_2_2022_To_4_2_2022_OeIEHjzAGkmehSNLBncUZw",
+        "fact_id": "Tc_tkGsuBrqLUaAKhMxo65-VA_18_6",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "76274000",
+        "decimals": "-3",
+        "displayed": "76,274",
+        "table_scale": 1000,
+        "usd": "76274000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000016"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-5952000",
+          "expected_accession": "0000897723-22-000016"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "5952000",
+          "expected_accession": "0001104659-23-062830"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062830"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2021-04-03-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue",
+      "period_start": "2021-01-03",
+      "period_end": "2021-04-03",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000016",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 2,
+        "period_end": "2021-04-03",
+        "context_id": "i5f66071838754f50baef872ed28c2046_D20210103-20210403",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmJjMjQ5NDg3NGRkOTQ2ZWM4YWNmMDFhMGQ5ODk2NWE0L3NlYzpiYzI0OTQ4NzRkZDk0NmVjOGFjZjAxYTBkOTg5NjVhNF8xOS9mcmFnOmNkMTZjZDgyNDQ1YTQ2MzBiY2FmM2U2YjRiYjk3ODM0L3RhYmxlOmZkYWJmZGI2NzFkMjQ1ZGZhMmJhOWNiZTRkMGE1MWJhL3RhYmxlcmFuZ2U6ZmRhYmZkYjY3MWQyNDVkZmEyYmE5Y2JlNGQwYTUxYmFfNC0zLTEtMS0xNTk2MQ_523c0f7e-c276-4f24-b839-c83faae33d6d",
+        "namespace": "http://fasb.org/us-gaap/2021-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "1699677000",
+        "decimals": "-3",
+        "displayed": "$ 1,699,677",
+        "table_scale": 1000,
+        "usd": "1699677000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 7,
+        "period_end": "2021-04-03",
+        "context_id": "Duration_1_3_2021_To_4_3_2021_KN69qFmtj0imvD8pT5T9Cg",
+        "fact_id": "Tc_uXlHh-v4rEu2V0wMTzo2qQ_5_6",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "1678497000",
+        "decimals": "-3",
+        "displayed": "$ 1,678,497",
+        "table_scale": 1000,
+        "usd": "1678497000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000016"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-21180000",
+          "expected_accession": "0000897723-22-000016"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "21180000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2021-04-03-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income",
+      "period_start": "2021-01-03",
+      "period_end": "2021-04-03",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000016",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 2,
+        "period_end": "2021-04-03",
+        "context_id": "i5f66071838754f50baef872ed28c2046_D20210103-20210403",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmJjMjQ5NDg3NGRkOTQ2ZWM4YWNmMDFhMGQ5ODk2NWE0L3NlYzpiYzI0OTQ4NzRkZDk0NmVjOGFjZjAxYTBkOTg5NjVhNF8xOS9mcmFnOmNkMTZjZDgyNDQ1YTQ2MzBiY2FmM2U2YjRiYjk3ODM0L3RhYmxlOmZkYWJmZGI2NzFkMjQ1ZGZhMmJhOWNiZTRkMGE1MWJhL3RhYmxlcmFuZ2U6ZmRhYmZkYjY3MWQyNDVkZmEyYmE5Y2JlNGQwYTUxYmFfMTUtMy0xLTEtMTU5NjE_6b203c5e-7115-4168-ab13-0033abb019a6",
+        "namespace": "http://fasb.org/us-gaap/2021-01-31",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "64723000",
+        "decimals": "-3",
+        "displayed": "64,723",
+        "table_scale": 1000,
+        "usd": "64723000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 7,
+        "period_end": "2021-04-03",
+        "context_id": "Duration_1_3_2021_To_4_3_2021_KN69qFmtj0imvD8pT5T9Cg",
+        "fact_id": "Tc_a3IWg0p1SkyLRTPQRlPIWw_8_6",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "42610000",
+        "decimals": "-3",
+        "displayed": "42,610",
+        "table_scale": 1000,
+        "usd": "42610000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000016"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-22113000",
+          "expected_accession": "0000897723-22-000016"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "22113000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-07-02-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue",
+      "period_start": "2022-04-03",
+      "period_end": "2022-07-02",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000025",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 1,
+        "period_end": "2022-07-02",
+        "context_id": "i4911dbbaa89a45958211df99d4435b2d_D20220403-20220702",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmQyOTMxNjU2NzNkZTQ4OWFhYmQ2NzQ1ZmJkN2U1YTc4L3NlYzpkMjkzMTY1NjczZGU0ODlhYWJkNjc0NWZiZDdlNWE3OF8xOS9mcmFnOmVmN2M1Njc0MjVjNDQ4OTM4NDliN2JhMDdlY2I1OWU1L3RhYmxlOmI2ZTNkYjgyNzM4MTRiNWU4YWE5ZTUzZTQzNDQxMTI4L3RhYmxlcmFuZ2U6YjZlM2RiODI3MzgxNGI1ZThhYTllNTNlNDM0NDExMjhfNC0xLTEtMS0yMTg0OQ_978f05fc-6a31-47e2-b5a0-8fe5a2dd25cd",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "2019059000",
+        "decimals": "-3",
+        "displayed": "$ 2,019,059",
+        "table_scale": 1000,
+        "usd": "2019059000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 2,
+        "period_end": "2022-07-02",
+        "context_id": "Duration_4_3_2022_To_7_2_2022_o-8QvfsSNk-pksZrDHcyWw",
+        "fact_id": "Tc_euzlhp4Aa0ujlt4nrB_5ag_5_9",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "2023361000",
+        "decimals": "-3",
+        "displayed": "$ 2,023,361",
+        "table_scale": 1000,
+        "usd": "2023361000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000025"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "4302000",
+          "expected_accession": "0000897723-22-000025"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-4302000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2022-07-02-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income",
+      "period_start": "2022-04-03",
+      "period_end": "2022-07-02",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000025",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 1,
+        "period_end": "2022-07-02",
+        "context_id": "i4911dbbaa89a45958211df99d4435b2d_D20220403-20220702",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmQyOTMxNjU2NzNkZTQ4OWFhYmQ2NzQ1ZmJkN2U1YTc4L3NlYzpkMjkzMTY1NjczZGU0ODlhYWJkNjc0NWZiZDdlNWE3OF8xOS9mcmFnOmVmN2M1Njc0MjVjNDQ4OTM4NDliN2JhMDdlY2I1OWU1L3RhYmxlOmI2ZTNkYjgyNzM4MTRiNWU4YWE5ZTUzZTQzNDQxMTI4L3RhYmxlcmFuZ2U6YjZlM2RiODI3MzgxNGI1ZThhYTllNTNlNDM0NDExMjhfMTUtMS0xLTEtMjE4NDk_d6471f1e-5e88-461b-885c-3b7bd61791e7",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "94618000",
+        "decimals": "-3",
+        "displayed": "94,618",
+        "table_scale": 1000,
+        "usd": "94618000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 2,
+        "period_end": "2022-07-02",
+        "context_id": "Duration_4_3_2022_To_7_2_2022_o-8QvfsSNk-pksZrDHcyWw",
+        "fact_id": "Tc_hdjSwRHgykajODx77OHnjw_8_9",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "91614000",
+        "decimals": "-3",
+        "displayed": "91,614",
+        "table_scale": 1000,
+        "usd": "91614000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000025"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-3004000",
+          "expected_accession": "0000897723-22-000025"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "3004000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2021-07-03-revenue",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:revenue",
+      "period_start": "2021-04-04",
+      "period_end": "2021-07-03",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000025",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 2,
+        "period_end": "2021-07-03",
+        "context_id": "if68580dde71c47989058508711b16c6c_D20210404-20210703",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmQyOTMxNjU2NzNkZTQ4OWFhYmQ2NzQ1ZmJkN2U1YTc4L3NlYzpkMjkzMTY1NjczZGU0ODlhYWJkNjc0NWZiZDdlNWE3OF8xOS9mcmFnOmVmN2M1Njc0MjVjNDQ4OTM4NDliN2JhMDdlY2I1OWU1L3RhYmxlOmI2ZTNkYjgyNzM4MTRiNWU4YWE5ZTUzZTQzNDQxMTI4L3RhYmxlcmFuZ2U6YjZlM2RiODI3MzgxNGI1ZThhYTllNTNlNDM0NDExMjhfNC0zLTEtMS0yMTg0OQ_881fe00d-f40f-450c-9097-ce919faac27a",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "1657741000",
+        "decimals": "-3",
+        "displayed": "$ 1,657,741",
+        "table_scale": 1000,
+        "usd": "1657741000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Net sales",
+        "data_column": 6,
+        "period_end": "2021-07-03",
+        "context_id": "Duration_4_4_2021_To_7_3_2021_N37mQx_0Ukyy1DkiP4MxhA",
+        "fact_id": "Tc_QegEmR4QaUa48GNnQGyLbQ_5_9",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "Revenues",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "1653266000",
+        "decimals": "-3",
+        "displayed": "$ 1,653,266",
+        "table_scale": 1000,
+        "usd": "1653266000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000025"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-4475000",
+          "expected_accession": "0000897723-22-000025"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "4475000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "SANM-2021-07-03-operating_income",
+      "split": "holdout",
+      "issuer": "SANM",
+      "cik": 897723,
+      "scope": "consolidated",
+      "series_id": "edgar:SANM:operating_income",
+      "period_start": "2021-04-04",
+      "period_end": "2021-07-03",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0000897723-22-000025",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 2,
+        "period_end": "2021-07-03",
+        "context_id": "if68580dde71c47989058508711b16c6c_D20210404-20210703",
+        "fact_id": "id3VybDovL2RvY3MudjEvZG9jOmQyOTMxNjU2NzNkZTQ4OWFhYmQ2NzQ1ZmJkN2U1YTc4L3NlYzpkMjkzMTY1NjczZGU0ODlhYWJkNjc0NWZiZDdlNWE3OF8xOS9mcmFnOmVmN2M1Njc0MjVjNDQ4OTM4NDliN2JhMDdlY2I1OWU1L3RhYmxlOmI2ZTNkYjgyNzM4MTRiNWU4YWE5ZTUzZTQzNDQxMTI4L3RhYmxlcmFuZ2U6YjZlM2RiODI3MzgxNGI1ZThhYTllNTNlNDM0NDExMjhfMTUtMy0xLTEtMjE4NDk_d066b4ff-15bd-4e07-b7b4-52515f5df847",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "74265000",
+        "decimals": "-3",
+        "displayed": "74,265",
+        "table_scale": 1000,
+        "usd": "74265000"
+      },
+      "revised": {
+        "accession": "0001104659-23-062827",
+        "table": 1,
+        "line": "Operating income",
+        "data_column": 6,
+        "period_end": "2021-07-03",
+        "context_id": "Duration_4_4_2021_To_7_3_2021_N37mQx_0Ukyy1DkiP4MxhA",
+        "fact_id": "Tc_41tSbNVwoki16od3Hmavog_8_9",
+        "namespace": "http://fasb.org/us-gaap/2022",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "72741000",
+        "decimals": "-3",
+        "displayed": "72,741",
+        "table_scale": 1000,
+        "usd": "72741000"
+      },
+      "classification_source": "SANM",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0000897723-22-000025"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2023-05-21",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-1524000",
+          "expected_accession": "0000897723-22-000025"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "1524000",
+          "expected_accession": "0001104659-23-062827"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2023-05-22",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001104659-23-062827"
+        }
+      ]
+    },
+    {
+      "case_id": "CVU-2020-12-31-revenue",
+      "split": "holdout",
+      "issuer": "CVU",
+      "cik": 889348,
+      "scope": "consolidated",
+      "series_id": "edgar:CVU:revenue:annual",
+      "period_start": "2020-01-01",
+      "period_end": "2020-12-31",
+      "category": "UNCHANGED_IN_RESTATED_STATEMENT",
+      "original": {
+        "accession": "0001387131-21-004535",
+        "table": 1,
+        "line": "Revenue",
+        "data_column": 1,
+        "period_end": "2020-12-31",
+        "context_id": "From2020-01-01to2020-12-31",
+        "fact_id": null,
+        "namespace": "http://fasb.org/us-gaap/2020-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "87584690",
+        "decimals": "0",
+        "displayed": "$ 87,584,690",
+        "table_scale": 1,
+        "usd": "87584690"
+      },
+      "revised": {
+        "accession": "0001387131-21-011529",
+        "table": 1,
+        "line": "Revenue",
+        "data_column": 1,
+        "period_end": "2020-12-31",
+        "context_id": "From2020-01-01to2020-12-31",
+        "fact_id": null,
+        "namespace": "http://fasb.org/us-gaap/2021-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "87584690",
+        "decimals": "0",
+        "displayed": "$ 87,584,690",
+        "table_scale": 1,
+        "usd": "87584690"
+      },
+      "classification_source": "CVU",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2021-11-25",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-004535"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2021-11-25",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-004535"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2021-11-26",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-011529"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2021-11-26",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-011529"
+        }
+      ]
+    },
+    {
+      "case_id": "CVU-2020-12-31-operating_income",
+      "split": "holdout",
+      "issuer": "CVU",
+      "cik": 889348,
+      "scope": "consolidated",
+      "series_id": "edgar:CVU:operating_income:annual",
+      "period_start": "2020-01-01",
+      "period_end": "2020-12-31",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0001387131-21-004535",
+        "table": 1,
+        "line": "Profit/(Loss) from operations",
+        "data_column": 1,
+        "period_end": "2020-12-31",
+        "context_id": "From2020-01-01to2020-12-31",
+        "fact_id": null,
+        "namespace": "http://fasb.org/us-gaap/2020-01-31",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "48017",
+        "decimals": "0",
+        "displayed": "48,017",
+        "table_scale": 1,
+        "usd": "48017"
+      },
+      "revised": {
+        "accession": "0001387131-21-011529",
+        "table": 1,
+        "line": "Loss from operations",
+        "data_column": 1,
+        "period_end": "2020-12-31",
+        "context_id": "From2020-01-01to2020-12-31",
+        "fact_id": null,
+        "namespace": "http://fasb.org/us-gaap/2021-01-31",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "-2286212",
+        "decimals": "0",
+        "displayed": "(2,286,212)",
+        "table_scale": 1,
+        "usd": "-2286212"
+      },
+      "classification_source": "CVU",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2021-11-25",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-004535"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2021-11-25",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-2334229",
+          "expected_accession": "0001387131-21-004535"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2021-11-26",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "2334229",
+          "expected_accession": "0001387131-21-011529"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2021-11-26",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-011529"
+        }
+      ]
+    },
+    {
+      "case_id": "CVU-2019-12-31-revenue",
+      "split": "holdout",
+      "issuer": "CVU",
+      "cik": 889348,
+      "scope": "consolidated",
+      "series_id": "edgar:CVU:revenue:annual",
+      "period_start": "2019-01-01",
+      "period_end": "2019-12-31",
+      "category": "UNCHANGED_IN_RESTATED_STATEMENT",
+      "original": {
+        "accession": "0001387131-21-004535",
+        "table": 1,
+        "line": "Revenue",
+        "data_column": 2,
+        "period_end": "2019-12-31",
+        "context_id": "From2019-01-012019-12-31",
+        "fact_id": null,
+        "namespace": "http://fasb.org/us-gaap/2020-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "87518688",
+        "decimals": "0",
+        "displayed": "$ 87,518,688",
+        "table_scale": 1,
+        "usd": "87518688"
+      },
+      "revised": {
+        "accession": "0001387131-21-011529",
+        "table": 1,
+        "line": "Revenue",
+        "data_column": 2,
+        "period_end": "2019-12-31",
+        "context_id": "From2019-01-012019-12-31",
+        "fact_id": null,
+        "namespace": "http://fasb.org/us-gaap/2021-01-31",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "87518688",
+        "decimals": "0",
+        "displayed": "$ 87,518,688",
+        "table_scale": 1,
+        "usd": "87518688"
+      },
+      "classification_source": "CVU",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2021-11-25",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-004535"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2021-11-25",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-004535"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2021-11-26",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-011529"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2021-11-26",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-011529"
+        }
+      ]
+    },
+    {
+      "case_id": "CVU-2019-12-31-operating_income",
+      "split": "holdout",
+      "issuer": "CVU",
+      "cik": 889348,
+      "scope": "consolidated",
+      "series_id": "edgar:CVU:operating_income:annual",
+      "period_start": "2019-01-01",
+      "period_end": "2019-12-31",
+      "category": "MATERIAL_RESTATEMENT",
+      "original": {
+        "accession": "0001387131-21-004535",
+        "table": 1,
+        "line": "Profit/(Loss) from operations",
+        "data_column": 2,
+        "period_end": "2019-12-31",
+        "context_id": "From2019-01-012019-12-31",
+        "fact_id": null,
+        "namespace": "http://fasb.org/us-gaap/2020-01-31",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "-2431090",
+        "decimals": "0",
+        "displayed": "(2,431,090)",
+        "table_scale": 1,
+        "usd": "-2431090"
+      },
+      "revised": {
+        "accession": "0001387131-21-011529",
+        "table": 1,
+        "line": "Loss from operations",
+        "data_column": 2,
+        "period_end": "2019-12-31",
+        "context_id": "From2019-01-012019-12-31",
+        "fact_id": null,
+        "namespace": "http://fasb.org/us-gaap/2021-01-31",
+        "tag": "OperatingIncomeLoss",
+        "unit": "USD",
+        "dimensions": [],
+        "lexeme": "-4731173",
+        "decimals": "0",
+        "displayed": "(4,731,173)",
+        "table_scale": 1,
+        "usd": "-4731173"
+      },
+      "classification_source": "CVU",
+      "replays": [
+        {
+          "vintage": "before",
+          "cutoff": "2021-11-25",
+          "input": "old",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-004535"
+        },
+        {
+          "vintage": "before",
+          "cutoff": "2021-11-25",
+          "input": "new",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "-2300083",
+          "expected_accession": "0001387131-21-004535"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2021-11-26",
+          "input": "old",
+          "expected_status": "VALUE_MISMATCH",
+          "delta_usd": "2300083",
+          "expected_accession": "0001387131-21-011529"
+        },
+        {
+          "vintage": "after",
+          "cutoff": "2021-11-26",
+          "input": "new",
+          "expected_status": "MATCH_EXACT",
+          "delta_usd": "0",
+          "expected_accession": "0001387131-21-011529"
+        }
+      ]
+    }
+  ]
+}

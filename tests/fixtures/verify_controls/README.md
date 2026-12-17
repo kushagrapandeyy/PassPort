@@ -1,0 +1,9 @@
+# Ordinary comparative filing controls
+
+These 24 unchanged pairs cover consolidated revenue and operating income at four issuers. The paired filings are consecutive annual reports and the corresponding first-quarter reports one fiscal year apart. Each annual pair has two overlapping fiscal intervals. Each quarterly pair has one. All four issuers have a fiscal year end outside December. The holdout includes 53-week years and Costco's 12-week quarters.
+
+The first review used the issuer's filed inline statement. It selected each statement, line and column directly, transcribed the displayed amounts in millions of USD, then checked each against its dimensionless XBRL duration context, issuer, unit, scale and decimals. It read the local Eastern acceptance timestamp from the accession index and checked it against the UTC timestamp in SEC submissions. The next federal business day starts at midnight Eastern under the modeled timing rule. The review did not run the Passport tag selector or verifier.
+
+`manifest.json` names both accessions for each case and the exact expected value and vintage at each cutoff. `original` denotes the earlier accession in the pair. For the older overlapping year it is already a comparative column. Replay expectations describe the pinned accession population. The source extracts contain the statement rows, fiscal contexts and unit definitions from both documents. Index and document digests refer to the original bytes. Extract digests refer to the JSON files in this directory. Table, row and numeric column positions are one-based. Fact IDs provide direct HTML fragment locators.
+
+The equal old and new inputs give the same expectation at each cutoff. The two entries per case capture the distinct cutoff results. Further independent reproduction and any scoring results are tracked separately from the frozen labels.
