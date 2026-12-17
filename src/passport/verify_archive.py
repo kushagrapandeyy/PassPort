@@ -14,6 +14,7 @@ from passport.filing_proof import (
     PRESENTATION_NOTE,
     accession_base,
     extract_candidates,
+    header_spans,
     is_income_statement,
     rendered_income_title,
     reviewed_cell,
@@ -28,16 +29,15 @@ from passport.verify_selection import Candidate, ProofState
 def primary_columns(body: bytes, end: date, annual: bool) -> bool | None:
     """True if a column could qualify, False if every column is explicitly out of scope."""
     doc: Any = html.fromstring(body)
-    rows = doc.xpath("//table[@class='report']/tr|//table[@class='report']/tbody/tr")
+    tables = doc.xpath("//table[@class='report']")
+    if len(tables) != 1:
+        return None
+    rows = tables[0].xpath("./tr|./tbody/tr")
     if len(rows) < 2 or not len(rows[0]) or not rendered_income_title(rows[0][0].text_content()):
         return None
-    spans = [
-        cell.text_content().strip().lower()
-        for cell in rows[0].xpath("./th[position()>1]")
-        for _ in range(int(cell.get("colspan", "1")))
-    ]
     columns = rows[1].xpath("./th")
-    if not columns or len(columns) != len(spans):
+    spans = header_spans(rows[0], len(columns))
+    if spans is None:
         return None
     unknown = False
     for span, header in zip(spans, columns, strict=True):
@@ -49,7 +49,7 @@ def primary_columns(body: bytes, end: date, annual: bool) -> bool | None:
             continue
         if column_end != end:
             continue
-        length = re.fullmatch(r"(\d+) (months?|weeks?) ended", span)
+        length = re.fullmatch(r"([0-9]{1,3}) (months?|weeks?) ended", span.lower())
         if not length:
             unknown = True
             continue

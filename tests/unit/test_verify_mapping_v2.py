@@ -56,3 +56,17 @@ def test_primary_cell(cik, acc, concept, start, end, amount):
     )
     assert candidates and all(c["corroborated"] and c["value_usd"] == amount for c in candidates)
     assert len({(c["statement_row"], c["numeric_column"]) for c in candidates}) == 1
+
+
+@pytest.mark.parametrize("span", ["0", "-1", "100000000", "two", "2"])
+def test_invalid_column_span_never_qualifies_or_proves_exclusion(span):
+    from passport.verify_archive import primary_columns
+
+    body = f"""
+    <table class="report"><tr><th>Consolidated income in USD</th>
+    <th colspan="{span}">12 Months Ended</th></tr>
+    <tr><th>Dec. 31, 2024</th></tr>
+    <tr><td><a onclick="defref_us-gaap_Revenues">Revenue</a></td><td>10</td></tr></table>
+    """.encode()
+    assert primary_columns(body, date(2023, 12, 31), annual=True) is None
+    assert statement_rows(body, "revenue") == []

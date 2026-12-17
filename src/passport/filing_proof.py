@@ -177,6 +177,22 @@ def rendered_income_title(text: str) -> bool:
     )
 
 
+def header_spans(header: Any, width: int) -> list[str] | None:
+    """Expand fiscal spans only within the actual number of rendered column headings."""
+    if not 1 <= width <= 512:
+        return None
+    spans: list[str] = []
+    for cell in header.xpath("./th[position()>1]"):
+        count = cell.get("colspan", "1")
+        if not re.fullmatch(r"[1-9][0-9]{0,2}", count):
+            return None
+        n = int(count)
+        if n > width - len(spans):
+            return None
+        spans.extend([cell.text_content().strip()] * n)
+    return spans if len(spans) == width else None
+
+
 def statement_rows(body: bytes, concept: str) -> list[dict[str, Any]]:
     """Map named consolidated rows before member breakdowns. Keep all matching candidates."""
     doc: Any = html.fromstring(body)
@@ -184,19 +200,15 @@ def statement_rows(body: bytes, concept: str) -> list[dict[str, Any]]:
     if len(tables) != 1:
         return []
     rows = tables[0].xpath("./tr|./tbody/tr")
-    if len(rows) < 3:
+    if len(rows) < 3 or not len(rows[0]):
         return []
     title = rows[0][0].text_content().lower()
     if not rendered_income_title(title):
         return []
     scale = 6 if "in millions" in title else 3 if "in thousands" in title else 0
     headers = rows[1].xpath("./th")
-    spans = [
-        cell.text_content().strip()
-        for cell in rows[0].xpath("./th[position()>1]")
-        for _ in range(int(cell.get("colspan", "1")))
-    ]
-    if len(spans) != len(headers):
+    spans = header_spans(rows[0], len(headers))
+    if spans is None:
         return []
     result = []
     for row_no, row in enumerate(rows[2:], 3):
