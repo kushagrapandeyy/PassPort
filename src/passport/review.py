@@ -281,11 +281,13 @@ def review_page(
             if not entries and not incidents:
                 title = "Your research desk"
                 welcome = (
-                    "<article><h2>Investigate your first discrepancy</h2>"
-                    "<p>Compare two real Etsy filing vintages, inspect the evidence and try a "
-                    "reviewer handoff. No keys or sign-up required.</p>"
+                    "<article><h2>Check a file</h2>"
+                    '<p><a href="/setup#prepare">Check at a historical date</a> · '
+                    '<a href="/setup#snapshots">Match a saved snapshot</a></p>'
+                    '<a href="/setup">Open workspace setup and offline examples</a></article>'
+                    "<details><summary>Practice an incident handoff</summary>"
                     + sample
-                    + '<a href="/setup">Set up my own data instead</a></article>'
+                    + "</details>"
                 )
             else:
                 welcome = (

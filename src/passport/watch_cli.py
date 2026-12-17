@@ -201,7 +201,15 @@ def launch_desk(account: Path, port: int, launch: bool, enable_ai: bool) -> None
         url = f"http://127.0.0.1:{server.server_port}"
         typer.echo(url)
         if launch:
-            webbrowser.open(url)
+            try:
+                opened = webbrowser.open(url)
+            except (OSError, webbrowser.Error):
+                opened = False
+            if not opened:
+                typer.echo(
+                    "No browser opened. Run again with --no-open and use the printed URL.", err=True
+                )
+                raise typer.Exit(1)
         server.serve_forever()
 
 

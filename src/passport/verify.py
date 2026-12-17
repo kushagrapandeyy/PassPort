@@ -194,17 +194,12 @@ def verify_one(
     )
     candidates = []
     for filing in inventory.filings:
-        if filing.filed < row.end:
+        if not filing.eligible_at(row.end, cutoff, comparator, date_checked):
             continue
         if filing.accepted is None:
-            if filing.filed <= date_checked:
-                candidates.append(
-                    Candidate(
-                        filing.accession, None, None, ProofState.UNRESOLVED, "MISSING_ACCEPTANCE"
-                    )
-                )
-            continue
-        if filing.usable > cutoff or (comparator == "<" and filing.usable == cutoff):
+            candidates.append(
+                Candidate(filing.accession, None, None, ProofState.UNRESOLVED, "MISSING_ACCEPTANCE")
+            )
             continue
         cache_key = (
             inventory.ident,
@@ -357,41 +352,98 @@ def markdown(report: Record) -> str:
             re.sub(r"([^\w\s])", r"\\\1", escape(str(value))).replace("\n", " ").replace("\r", " ")
         )
 
+    cutoff = report["cutoff"]
+    flagged = [r for r in report["rows"] if not r["status"].startswith("MATCH_")]
+    if report["run_status"] == "BLOCKED":
+        decision = "Source declaration blocked. Ask the source owner to review the findings."
+    elif report["run_status"] != "OK":
+        decision = "Verification stopped. Ask the source owner to check the local evidence."
+    elif flagged:
+        decision = (
+            "One row needs attention."
+            if len(flagged) == 1
+            else f"{len(flagged)} rows need attention."
+        ) + " See the reviewer handoff below."
+    else:
+        decision = "All submitted rows match their cited filing cells."
     lines = [
         "# Passport verification",
         "",
+        decision,
         f"Run {report['run_status']} · {report['counts']['checked']} rows checked.",
-        f"Cutoff {safe(report['cutoff']['raw'])} · Declaration {report['declaration_status']}.",
+        f"Cutoff {safe(cutoff['raw'])} · usable time `{cutoff['comparator']}` "
+        f"{cutoff['utc_boundary']} · Declaration {report['declaration_status']}.",
         "",
     ]
     for status, count in report["counts"]["by_outcome"].items():
         lines.append(f"- {status} · {count}")
-    for f in report["findings"]:
-        lines.append(safe(f["message"]))
-    for r in report["rows"]:
-        if r["status"].startswith("MATCH_"):
-            continue
+    for finding in report["findings"]:
+        lines.append(safe(finding["message"]))
+    actions = {
+        "VALUE_MISMATCH": "Accounting reviewer: compare the source cell and the submitted scale.",
+        "UNIT_MISMATCH": "Data owner: check the submitted scale against USD, USDk or USDm.",
+        "UNKNOWN_SERIES": "Source owner: check the issuer and metric in the chosen project.",
+        "MISSING_REFERENCE": "Source owner: inspect filing coverage for this interval and cutoff.",
+        "REVIEW_DERIVED": "Accounting reviewer: locate a directly reported quarterly cell.",
+        "REVIEW_AMBIGUOUS": "Accounting reviewer: inspect the competing statement cells.",
+        "REVIEW_EVIDENCE": "Source owner: inspect inventory coverage and unresolved filings.",
+    }
+    for row in flagged:
+        status = row["status"]
         lines.extend(
             [
                 "",
-                f"## Line {r['line']} · {r['status']}",
-                f"{safe(r['series_id'])} · {r['period_start']} to {r['period_end']}",
-                f"Submitted {safe(r['input_value'])} {safe(r['input_unit'])}. {r['explanation']}",
+                f"## Line {row['line']} · {status}",
+                actions.get(status, "Source owner: inspect the row and its evidence."),
+                f"{safe(row['series_id'])} · {row['period_start']} to {row['period_end']}",
+                f"Submitted {safe(row['input_value'])} {safe(row['input_unit'])}. "
+                f"{row['explanation']}",
             ]
         )
-        ref = r["reference"] or {}
-        if ref.get("filing_url"):
+        ref = row["reference"]
+        if ref:
+            lines.append(f"Reported {safe(ref['value_usd'])} USD.")
+            if row["delta_usd"] is not None:
+                lines.append(
+                    f"Signed difference {row['delta_usd']} USD (submitted minus reported)."
+                )
             lines.append(
                 f"[{ref['accession']}]({ref['statement_url']}) · {safe(ref['line_label'])} · "
                 f"{safe(ref['fiscal_column'])} · row {ref['statement_row']}, "
-                f"column {ref['statement_column']} · "
-                f"{safe(ref['value_usd'])} USD · accepted {ref['accepted_at']}"
+                f"column {ref['statement_column']} · accepted {ref['accepted_at']}"
                 f" · usable {ref['usable_from']}."
             )
-            if ref.get("context_id"):
-                lines.append(f"XBRL context {safe(ref['context_id'])}.")
             if ref.get("scope_note"):
                 lines.append(safe(ref["scope_note"]))
-        if r["delta_usd"] is not None:
-            lines.append(f"Signed difference {r['delta_usd']} USD.")
+        trace = row["candidate_trace"]
+        if not row["inventory_id"] and not ref and not trace:
+            lines.append("No frozen inventory identified for this row.")
+            continue
+        lines.extend(["", "<details><summary>Candidate and receipt details</summary>", ""])
+        lines.append(f"Inventory `{row['inventory_id'] or 'unknown'}` · {row['inventory_state']}")
+        for candidate in trace:
+            lines.append(
+                f"- {candidate['accession']} · {candidate['status']} · {candidate['reason_code']}"
+            )
+        if ref:
+            if ref.get("context_id"):
+                lines.append(f"XBRL context {safe(ref['context_id'])}.")
+            for name, receipt in ref["receipts"].items():
+                lines.append(
+                    f"- {safe(name)} · `{receipt['fetch_id']}` · SHA-256 `{receipt['sha256']}`"
+                )
+        lines.extend(["", "</details>"])
+    matched = [r for r in report["rows"] if r["status"].startswith("MATCH_") and r["reference"]]
+    if matched:
+        lines.extend(["", "<details><summary>Matched filing cells</summary>", ""])
+        for row in matched:
+            ref = row["reference"]
+            lines.append(
+                f"- Line {row['line']} · {safe(row['series_id'])} "
+                f"· {row['period_start']} to {row['period_end']} · "
+                f"[{ref['accession']}]({ref['statement_url']}) "
+                f"· row {ref['statement_row']}, column {ref['statement_column']} "
+                f"· {safe(ref['value_usd'])} USD."
+            )
+        lines.extend(["", "</details>"])
     return "\n".join(lines) + "\n"

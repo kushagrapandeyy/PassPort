@@ -74,22 +74,37 @@ def replay(directory: Path | None = None) -> dict[str, Any]:
 
 def render(report: dict[str, Any]) -> str:
     lines = [report["scope"]]
-    issuer = None
+    previous = None
     for item in report["receipts"]:
-        if issuer != item["issuer"]:
-            issuer = item["issuer"]
-            lines.append(f"\n{issuer} · {item['period_start']} through {item['period_end']}")
+        if previous is None or previous["issuer"] != item["issuer"]:
+            lines.append(
+                f"\n{item['issuer']} · {item['period_start']} through {item['period_end']}"
+            )
         delta = Decimal(item["delta_usd"])
         lines.append(
             f"  {item['usable_from']}  {item['accession']}  {item['display']} USDm"
             f"  {item['status']}  submitted − filed {delta:+,f} USD"
         )
+        if (
+            previous
+            and previous["issuer"] == item["issuer"]
+            and previous["reported_usd"] == item["reported_usd"]
+            and previous["accession"] != item["accession"]
+        ):
+            lines.append("  New filing, same reported amount.")
+        if item["status"] == "VALUE_MISMATCH":
+            lines.append(
+                f"  {item['statement_title']} · {item['line_label']}"
+                f" · row {item['statement_row']}, column {item['statement_column']}."
+            )
+        previous = item
     gate = report["inventory_check"]
     lines.extend(
         [
             "",
             f"Archive verdict: {gate['status']}. {gate['reason']}",
-            "Inspect row, column, source URL and SHA-256 with passport demo --json.",
+            "Inspect these source receipts with passport demo --format json.",
+            "Check your file: passport verify INPUT.csv --project DIR --as-of YYYY-MM-DD --dry-run",
         ]
     )
     return "\n".join(lines)

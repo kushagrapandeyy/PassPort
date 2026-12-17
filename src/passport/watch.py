@@ -5,7 +5,7 @@ import json
 import re
 import sqlite3
 from collections.abc import Iterator
-from contextlib import closing, contextmanager
+from contextlib import ExitStack, closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -18,12 +18,46 @@ from passport.project import Project
 from passport.reconcile import reconcile
 from passport.render import read_bundle
 
+_DESK_TABLES = {
+    "desk_setting",
+    "bookmark",
+    "checkpoint",
+    "incident",
+    "entity_lookup",
+    "ntfy_config",
+    "ntfy_pending",
+    "instrument_lookup",
+    "research_answer",
+    "investigation",
+    "event",
+}
+
 
 @contextmanager
-def store(account: Path) -> Iterator[sqlite3.Connection]:
+def store(account: Path, *, preview: bool = False) -> Iterator[sqlite3.Connection]:
+    """Use a read-only view for desk previews, including new and older accounts."""
     folder = account / ".passport"
-    folder.mkdir(parents=True, exist_ok=True)
-    with closing(sqlite3.connect(folder / "watch.sqlite3")) as db:
+    path = folder / "watch.sqlite3"
+    if not preview:
+        folder.mkdir(parents=True, exist_ok=True)
+    with ExitStack() as handles:
+        if preview and path.is_file():
+            source = handles.enter_context(
+                closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True))
+            )
+            tables = {
+                row[0]
+                for row in source.execute("SELECT name FROM sqlite_master WHERE type='table'")
+            }
+            if _DESK_TABLES <= tables:
+                source.row_factory = sqlite3.Row
+                yield source
+                return
+            # Render older accounts against an in-memory schema upgrade.
+            db = handles.enter_context(closing(sqlite3.connect(":memory:")))
+            source.backup(db)
+        else:
+            db = handles.enter_context(closing(sqlite3.connect(":memory:" if preview else path)))
         db.row_factory = sqlite3.Row
         db.executescript("""
             CREATE TABLE IF NOT EXISTS desk_setting(name TEXT PRIMARY KEY, value TEXT NOT NULL);

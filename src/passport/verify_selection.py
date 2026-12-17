@@ -38,6 +38,7 @@ class SelectionResult:
     state: str
     reason: str
     reference: dict[str, Any] | None = None
+    unresolved_accessions: tuple[str, ...] = ()
 
 
 def select(candidates: list[Candidate], *, complete: bool) -> SelectionResult:
@@ -47,7 +48,11 @@ def select(candidates: list[Candidate], *, complete: bool) -> SelectionResult:
     if not possible:
         return SelectionResult("no_winner", "MISSING_REFERENCE")
     if any(c.usable is None for c in possible):
-        return SelectionResult("unresolved", "REVIEW_EVIDENCE")
+        return SelectionResult(
+            "unresolved",
+            "REVIEW_EVIDENCE",
+            unresolved_accessions=tuple(c.accession for c in possible if c.usable is None),
+        )
     newest = max(c.usable for c in possible if c.usable is not None)
     front = [c for c in possible if c.usable == newest]
     if all(c.reason == "REVIEW_DERIVED" for c in front):
@@ -62,7 +67,13 @@ def select(candidates: list[Candidate], *, complete: bool) -> SelectionResult:
             if all(c.reason == "REVIEW_AMBIGUOUS" for c in front)
             else "REVIEW_EVIDENCE"
         )
-        return SelectionResult("unresolved", reason)
+        return SelectionResult(
+            "unresolved",
+            reason,
+            unresolved_accessions=tuple(
+                c.accession for c in front if c.state == ProofState.UNRESOLVED
+            ),
+        )
     if len(front) != 1:
         return SelectionResult("unresolved", "REVIEW_AMBIGUOUS")
     return SelectionResult("exact", "PROVEN_PRIMARY_CELL", front[0].reference)

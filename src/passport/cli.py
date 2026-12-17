@@ -1,4 +1,4 @@
-"""Local bootstrap and provenance checks. Research execution is not implemented yet."""
+"""Terminal entry points for evidence collection, verification and review."""
 
 import json
 from enum import StrEnum
@@ -12,17 +12,20 @@ from pydantic import ValidationError
 from passport import Project, __version__, read_bundle
 from passport.config import load_config
 from passport.passport_.gate import check_file
+from passport.ux_actions import FRONT_DOORS, JOBS
 from passport.watch_cli import app as watch_app
+
+ADVANCED = "Advanced and automation"
 
 app = typer.Typer(
     no_args_is_help=True,
-    help="Retrieve point-in-time financial records and compare their filing evidence.",
+    help="Learn with passport demo, check a file with passport verify, or open passport start.",
     context_settings={"help_option_names": ["-h", "--help"]},
-    epilog="Start with passport demo. Run passport COMMAND --help for options.",
+    epilog="  ".join(f"{job.title} — {', '.join(job.commands)}." for job in JOBS),
 )
 
 
-app.add_typer(watch_app, name="watch")
+app.add_typer(watch_app, name="watch", rich_help_panel=ADVANCED)
 
 
 def show_version(value: bool) -> None:
@@ -40,7 +43,7 @@ def main(
     """Start a local research project or check its source declarations."""
 
 
-@app.command()
+@app.command(rich_help_panel=ADVANCED)
 def init(
     path: Annotated[Path, typer.Argument(help="Project directory.")] = Path("."),
 ) -> None:
@@ -56,7 +59,7 @@ def init(
     typer.echo("Run passport check. Templates intentionally block until completed.")
 
 
-@app.command()
+@app.command(rich_help_panel=ADVANCED)
 def check(
     path: Annotated[Path, typer.Option("--project", help="Project directory.")] = Path("."),
 ) -> None:
@@ -86,7 +89,7 @@ def check(
 
 
 fetch_app = typer.Typer(help="Retrieve source evidence.")
-app.add_typer(fetch_app, name="fetch")
+app.add_typer(fetch_app, name="fetch", rich_help_panel=ADVANCED)
 
 
 @fetch_app.command("edgar")
@@ -111,7 +114,7 @@ def fetch_edgar(
     )
 
 
-@app.command()
+@app.command(rich_help_panel=ADVANCED)
 def vintages(
     series: Annotated[str, typer.Argument(help="Series ID, such as edgar:ETSY:revenue.")],
     period_end: Annotated[str, typer.Option(help="Fiscal period end, YYYY-MM-DD.")],
@@ -163,7 +166,7 @@ def fetch_wikimedia(
         raise typer.Exit(1) from exc
 
 
-@app.command("export")
+@app.command("export", rich_help_panel=ADVANCED)
 def export_snapshot(
     series: Annotated[list[str], typer.Option(help="Repeat for each required series.")],
     out: Annotated[Path, typer.Option(help="New directory for the complete Parquet bundle.")],
@@ -191,7 +194,7 @@ def export_snapshot(
     )
 
 
-@app.command("import-csv")
+@app.command("import-csv", rich_help_panel=ADVANCED)
 def csv_snapshot(
     path: Annotated[Path, typer.Argument(help="UTF-8 CSV snapshot.")],
     source: Annotated[str, typer.Option(help="Source ID matching passports/<source>.yaml.")],
@@ -224,7 +227,7 @@ class OutputFormat(StrEnum):
     md = "md"
 
 
-@app.command()
+@app.command(rich_help_panel=ADVANCED)
 def pull(
     ticker: Annotated[str, typer.Argument(help="SEC ticker symbol, e.g. ETSY.")],
     article: Annotated[str | None, typer.Option(help="Add English Wikipedia pageviews.")] = None,
@@ -277,7 +280,7 @@ def pull(
         raise typer.Exit(1) from exc
 
 
-@app.command()
+@app.command(rich_help_panel=ADVANCED)
 def compare(
     before: Annotated[Path, typer.Argument(help="Baseline export bundle directory.")],
     after: Annotated[Path, typer.Argument(help="Comparison export bundle directory.")],
@@ -299,7 +302,7 @@ class RecordFormat(StrEnum):
     md = "md"
 
 
-@app.command()
+@app.command(rich_help_panel=ADVANCED)
 def read(
     bundle: Annotated[Path, typer.Argument(help="Completed bundle directory.")],
     output_format: Annotated[RecordFormat, typer.Option("--format")] = RecordFormat.json,
@@ -325,7 +328,7 @@ def read(
         raise typer.Exit(1) from exc
 
 
-@app.command("reconcile")
+@app.command("reconcile", rich_help_panel=ADVANCED)
 def reconcile_csv(
     extract: Annotated[
         Path, typer.Argument(help="Warehouse CSV with one row per fiscal period and series.")
@@ -352,7 +355,7 @@ def reconcile_csv(
         raise typer.Exit(3)
 
 
-@app.command()
+@app.command(short_help=FRONT_DOORS["demo"])
 def demo(
     incident_account: Annotated[
         Path | None, typer.Option(help="Replay the incident in a new local account directory.")
@@ -360,8 +363,17 @@ def demo(
     json_output: Annotated[
         bool, typer.Option("--json", help="Print all six filing receipts.")
     ] = False,
+    output_format: Annotated[
+        str | None, typer.Option("--format", help="Public replay output: text (default) or json.")
+    ] = None,
 ) -> None:
     """Replay Berkshire and Hertz revenue statement cells from packaged SEC filings offline."""
+    if output_format not in (None, "text", "json"):
+        raise typer.BadParameter("Use passport demo --format text or --format json.")
+    if json_output and output_format == "text":
+        raise typer.BadParameter("Choose one output, e.g. passport demo --format json.")
+    if incident_account is not None and (output_format is not None or json_output):
+        raise typer.BadParameter("Use passport demo --incident-account DIR on its own.")
     if incident_account is None:
         from passport.filing_demo_replay import render, replay
 
@@ -370,10 +382,12 @@ def demo(
         except (OSError, ValueError) as exc:
             typer.echo(f"Demo evidence failed: {exc}", err=True)
             raise typer.Exit(1) from exc
-        typer.echo(json.dumps(report, indent=2) if json_output else render(report))
+        typer.echo(
+            json.dumps(report, indent=2)
+            if json_output or output_format == "json"
+            else render(report)
+        )
     else:
-        if json_output:
-            raise typer.BadParameter("--json applies to the public filing replay")
         from passport.onboarding import seed_example
 
         try:
@@ -385,7 +399,7 @@ def demo(
         typer.echo(f"Investigate in your browser: passport watch --account {incident_account} desk")
 
 
-@app.command()
+@app.command(rich_help_panel=ADVANCED)
 def fred(
     series: Annotated[str, typer.Argument(help="FRED series ID, for example GDP or UNRATE.")],
     project: Annotated[
@@ -423,7 +437,7 @@ def fred(
         raise typer.Exit(1) from exc
 
 
-@app.command()
+@app.command(short_help=FRONT_DOORS["start"])
 def start(
     account: Annotated[
         Path | None, typer.Option(envvar="PASSPORT_ACCOUNT", help="Account directory to open.")
@@ -460,7 +474,7 @@ def fetch_filing_proof(
     typer.echo(f"Stored {count} filing candidates.")
 
 
-@app.command("freeze-inventory")
+@app.command("freeze-inventory", rich_help_panel=ADVANCED)
 def freeze_inventory(
     ticker: str,
     cik: Annotated[str, typer.Option(help="Issuer's SEC central index key.")],
@@ -485,26 +499,70 @@ def freeze_inventory(
     typer.echo(ident)
 
 
-@app.command()
+@app.command(short_help=FRONT_DOORS["verify"])
 def verify(
-    csv: Path,
-    as_of: Annotated[str, typer.Option(help="Eastern calendar date or offset-aware timestamp.")],
-    project: Annotated[Path, typer.Option()] = Path("."),
-    format: Annotated[str, typer.Option(help="json or md")] = "json",
+    csv: Annotated[Path, typer.Argument(help="Submitted CSV with exact fiscal dates and units.")],
+    as_of: Annotated[
+        str | None, typer.Option(help="Filing mode only. Eastern date or offset-aware instant.")
+    ] = None,
+    project: Annotated[
+        Path | None, typer.Option(help="Check SEC filing evidence in this project (default: .).")
+    ] = None,
+    bundle: Annotated[
+        Path | None,
+        typer.Option(help="Instead compare with one saved snapshot at its recorded cutoff."),
+    ] = None,
+    format: Annotated[str, typer.Option(help="Output to stdout: json (default) or md.")] = "json",
+    dry_run: Annotated[
+        bool, typer.Option("--dry-run", help="Check readiness without scoring or collecting.")
+    ] = False,
 ) -> None:
-    """Check submitted fundamentals against eligible local SEC filing evidence."""
+    """Check at a historical date (--as-of) or match a saved snapshot (--bundle).
+
+    For filing proof, use passport verify INPUT.csv --project DIR --as-of YYYY-MM-DD.
+    For snapshot agreement, use passport verify INPUT.csv --bundle DIR.
+    Add --dry-run to inspect the selected context and preparation steps.
+    """
     from passport.verify import markdown, verify_rows
     from passport.verify_input import InputError
 
     if format not in {"json", "md"}:
         raise typer.BadParameter("Choose json or md.", param_hint="--format")
+    if bundle is not None and project is not None:
+        raise typer.BadParameter("Choose one source, e.g. passport verify INPUT.csv --bundle DIR.")
+    if bundle is not None and as_of is not None:
+        raise typer.BadParameter("A snapshot carries its cutoff. Remove --as-of or use --project.")
+    if bundle is None and as_of is None:
+        raise typer.BadParameter(
+            "Filing proof requires --as-of YYYY-MM-DD or an offset-aware timestamp."
+        )
     try:
-        report = verify_rows(csv, project=project, as_of=as_of)
+        if dry_run or bundle is not None:
+            from passport.verify_plan import (
+                report_exit,
+                report_markdown,
+                verification_plan,
+                verify_bundle,
+            )
+
+            if dry_run:
+                result = verification_plan(csv, project=project, bundle=bundle, as_of=as_of)
+            else:
+                assert bundle is not None
+                result = verify_bundle(csv, bundle)
+            typer.echo(
+                report_markdown(result).rstrip() if format == "md" else json.dumps(result, indent=2)
+            )
+            raise typer.Exit(report_exit(result))
+        assert as_of is not None
+        report = verify_rows(csv, project=project or Path("."), as_of=as_of)
     except InputError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(2) from exc
     except OSError as exc:
-        typer.echo("Unable to read the input CSV.", err=True)
+        typer.echo(
+            "Cannot read the selected input or source. Check its path and permissions.", err=True
+        )
         raise typer.Exit(1) from exc
     typer.echo(markdown(report).rstrip() if format == "md" else json.dumps(report, indent=2))
     if report["run_status"] != "OK":

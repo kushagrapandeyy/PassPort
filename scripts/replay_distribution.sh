@@ -54,6 +54,26 @@ assert [row["delta_usd"] for row in demo["receipts"] if row["status"] == "VALUE_
     "8490000000", "-3100000"
 ]
 PYCODE
+"${deny[@]}" "$py" -I -m passport demo --format json > "$out/module-demo.json"
+cmp "$out/demo.json" "$out/module-demo.json"
+# The explicit snapshot job and its plan use only the two public input paths.
+"${deny[@]}" "$py" -I -m passport verify "$root/examples/etsy/warehouse.csv" \
+  --bundle "$root/examples/etsy/before" --dry-run > "$out/bundle-plan.json"
+"${deny[@]}" "$tmp/env/bin/passport" verify "$root/examples/etsy/warehouse.csv" \
+  --bundle "$root/examples/etsy/before" > "$out/bundle-check.json"
+"$py" - "$out" <<'PYCODE'
+import json
+import sys
+from pathlib import Path
+
+out = Path(sys.argv[1])
+plan = json.loads((out / "bundle-plan.json").read_bytes())
+assert (plan["kind"], plan["mode"], plan["state"]) == ("verification_plan", "bundle", "ready")
+assert "rows" not in plan
+report = json.loads((out / "bundle-check.json").read_bytes())
+assert report["mode"] == "bundle" and report["counts"]["matched"] == 1
+assert report["purpose"] == "inspection" and report["declaration_status"] == "BLOCKED"
+PYCODE
 git -C "$root" rev-parse HEAD > "$out/checkout.sha"
 shasum -a 256 "$dist" "$lock" > "$out/distribution.sha256"
 "${deny[@]}" "$py" "$root/scripts/benchmark_verify.py" \

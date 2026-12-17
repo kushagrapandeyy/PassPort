@@ -12,11 +12,12 @@ from tempfile import TemporaryDirectory
 
 from dotenv import dotenv_values, set_key, unset_key
 
-from passport import ntfy, watch
+from passport import desk_guidance, ntfy, watch
 from passport.config import load_config
 from passport.connectors.fred import fred_observations
-from passport.reconcile import reconcile
+from passport.desk_guidance import field, form
 from passport.render import read_bundle
+from passport.verify_bundle import verify_bundle
 
 
 def preferences(db: sqlite3.Connection) -> dict[str, str]:
@@ -65,14 +66,6 @@ def seed_example(account: Path) -> int:
         return int(batch["new_incidents"][0]["id"])
 
 
-def form(token: str, action: str, contents: str, button: str) -> str:
-    return (
-        f'<form method="post" action="/setup/{action}">'
-        f'<input type="hidden" name="token" value="{escape(token)}">{contents}'
-        f"<button>{button}</button></form>"
-    )
-
-
 def page(
     account: Path,
     db: sqlite3.Connection,
@@ -91,12 +84,6 @@ def page(
     enabled = bool(db.execute("SELECT 1 FROM ntfy_config").fetchone())
     label = load_config(account).client_label if (account / "passport.yaml").exists() else None
     sec = configured("PASSPORT_USER_AGENT") or bool(label)
-
-    def field(label: str, name: str, kind: str = "text", required: bool = True) -> str:
-        return (
-            f'<label>{label}<input type="{kind}" name="{name}" '
-            f'{"required" if required else ""} autocomplete="off"></label>'
-        )
 
     css = files("passport.templates").joinpath("review.css").read_text()
 
@@ -125,7 +112,8 @@ def page(
             sec_form += form(
                 token,
                 "scan",
-                "<p>Refresh all bookmarks and create an inspection bundle.</p>",
+                "<p>Contacts SEC for live bookmarks and writes an inspection bundle. "
+                "Enabled alerts can send notifications.</p>",
                 "Run one check",
             )
     fred_form = form(token, "fred", field("FRED API key", "key", "password"), "Save key")
@@ -182,24 +170,32 @@ def page(
         + field("Warehouse CSV path (optional)", "csv", required=False),
         "Inspect local data",
     )
-    sections = (
+    prep = desk_guidance.preparation_form(token)
+    sections = desk_guidance.section(
+        0,
+        "prepare",
+        desk_guidance.template_and_plan(token) + disclosure("Prepare an SEC archive", prep),
+    )
+    sections += desk_guidance.section(
+        1,
+        "snapshots",
         panel(
             "Saved bundles",
             "Offline",
-            "Read the latest rows or check a warehouse CSV against a saved bundle.",
+            "Match a saved snapshot. Agreement uses its recorded cutoff and units. "
+            "Filing-cell proof requires a historical check.",
             disclosure("Open local data", offline),
         )
-        + panel(
+        + disclosure("Compare two saved bundles", desk_guidance.compare_form(token)),
+    )
+    sections += desk_guidance.section(
+        2,
+        "monitor",
+        panel(
             "SEC watchlist",
             "Contact set" if sec else "Optional",
             "Watch quarterly revenue. SEC requests include your contact identity.",
             disclosure("Manage live collection", sec_form),
-        )
-        + panel(
-            "Economic data",
-            "Key configured" if configured("FRED_API_KEY") else "Optional",
-            "Read FRED series at a historical vintage using your free key.",
-            disclosure("Manage FRED", fred_form),
         )
         + panel(
             "Phone alerts",
@@ -207,12 +203,23 @@ def page(
             "Subscribe in the ntfy app. Use an access-controlled topic for private alerts.",
             disclosure("Manage notifications", alerts),
         )
+        + '<p><a href="/">Open incident inbox and reviewer handoffs</a></p>',
+    )
+    sections += desk_guidance.section(
+        3,
+        "sources",
+        panel(
+            "Economic data",
+            "Key configured" if configured("FRED_API_KEY") else "Optional",
+            "Read FRED series at a historical vintage using your free key.",
+            disclosure("Manage FRED", fred_form),
+        )
         + panel(
             "Model questions",
             "On" if ai else "Off",
             "Ask questions about incident evidence. OpenAI bills each submitted question.",
             disclosure("Manage AI", ai_form),
-        )
+        ),
     )
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -220,9 +227,11 @@ def page(
     <div class="mast"><b>Passport</b><a href="/">Back to desk</a></div><h1>Workspace setup</h1>
     <p>{escape(account.name)} · Choose only what you need. You can return here anytime.</p>
     {f'<p role="status" class="finding">{escape(notice)}</p>' if notice else ""}{body}
-    <div class="options">{sections}</div><article><h2>Available on demand</h2>
+    {desk_guidance.introduction(token)}{sections}<article><h2>Available on demand</h2>
     <p>Each incident includes OpenFIGI instrument search and GLEIF legal entity search.
-    A lookup contacts the provider when you submit it. Both are keyless.</p>
+    Both lookups are keyless and contact the provider only on submission. OpenFIGI returns current
+    instrument candidates. GLEIF can return multiple entity candidates. Confirm identity and
+    historical applicability.</p>
     <details><summary>Files, research signals and automation</summary>
     <p>Use <code>passport reconcile --help</code> for warehouse CSV checks and
     <code>passport read --help</code> to read saved bundles offline.
@@ -237,28 +246,39 @@ def page(
 
 
 def configure(
-    action: str, account: Path, db: sqlite3.Connection, fields: dict[str, list[str]]
+    action: str,
+    account: Path,
+    db: sqlite3.Connection,
+    fields: dict[str, list[str]],
+    *,
+    token: str = "",
 ) -> tuple[str, str]:
     def val(key: str) -> str:
         return fields.get(key, [""])[0].strip()
 
+    if action == "prepare-collection":
+        return "Preparation preview · local reads", desk_guidance.collection_step(
+            val("project"), val("ticker"), val("cik"), val("concept"), val("start"), val("end")
+        )
+    if action in desk_guidance.READ_ONLY_ACTIONS and action != "bundle":
+        return desk_guidance.guided(action, fields, token)
     if action == "bundle":
         bundle = Path(val("bundle")).expanduser()
         if not bundle.is_absolute():
             bundle = account / bundle
         if val("csv"):
             extract = Path(val("csv")).expanduser()
-            report = reconcile(extract if extract.is_absolute() else account / extract, bundle)
-            rows = "".join(
-                f"<li>{escape(i['input']['series_id'])} · {escape(i['input']['period_end'])}"
-                f" · {escape(i['reason'])}</li>"
-                for i in report["exceptions"][:20]
-            )
+            report = verify_bundle(extract if extract.is_absolute() else account / extract, bundle)
+            if report["run_status"] != "OK":
+                return "Snapshot check stopped · zero rows checked", "".join(
+                    "<p>" + escape(reason["message"]) + "</p>" for reason in report["findings"]
+                )
+            counts = report["counts"]
             return (
-                f"{report['matched']} of {report['checked']} rows matched. "
-                f"{len(report['exceptions'])} exceptions. "
-                f"Declarations: {report['declaration_status']}.",
-                f"<ul>{rows}</ul>" if rows else "",
+                f"Snapshot agreement at {report['as_of']} · {report['purpose']}. "
+                f"{counts['matched']} of {counts['checked']} rows matched. "
+                f"{counts['exceptions']} exceptions. Declaration: {report['declaration_status']}.",
+                desk_guidance.details("Snapshot and exceptions", desk_guidance.receipt(report)),
             )
         data = read_bundle(bundle, limit=5)
         rows = "".join(

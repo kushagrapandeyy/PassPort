@@ -45,6 +45,13 @@ class Filing:
     def usable(self) -> datetime:
         return usable_time(self.filed, self.accepted).astimezone(UTC)
 
+    def eligible_at(self, period_end: date, cutoff: datetime, comparator: str, day: date) -> bool:
+        if self.filed < period_end:
+            return False
+        if self.accepted is None:
+            return self.filed <= day
+        return self.usable < cutoff or (comparator == "<=" and self.usable == cutoff)
+
 
 class Inventory:
     def __init__(self, db: duckdb.DuckDBPyConnection, manifest: dict[str, Any], ident: str) -> None:

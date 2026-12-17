@@ -13,7 +13,7 @@ from xml.etree.ElementTree import ParseError
 import duckdb
 import yaml
 
-from passport import ntfy, onboarding, watch
+from passport import desk_guidance, ntfy, onboarding, watch
 from passport.connectors.gleif import lookup as entity_lookup
 from passport.connectors.openfigi import lookup
 from passport.investigate import investigate
@@ -51,7 +51,7 @@ def make_desk(account: Path, port: int = 0, *, ai: bool = False) -> HTTPServer:
                 self.send_error(404)
                 return
             try:
-                with watch.store(root) as db:
+                with watch.store(root, preview=True) as db:
                     if setup:
                         with setup_lock:
                             notice, body = feedback.get(setup[1], ("", ""))
@@ -110,7 +110,7 @@ def make_desk(account: Path, port: int = 0, *, ai: bool = False) -> HTTPServer:
                     self.send_error(413)
                     return
                 form = parse_qs(
-                    self.rfile.read(size).decode(), keep_blank_values=True, max_num_fields=6
+                    self.rfile.read(size).decode(), keep_blank_values=True, max_num_fields=8
                 )
                 if form.get("token") != [token]:
                     self.send_error(403)
@@ -121,9 +121,15 @@ def make_desk(account: Path, port: int = 0, *, ai: bool = False) -> HTTPServer:
                             onboarding.seed_example(practice_account)
                             location = "/example/"
                         else:
-                            with watch.store(account) as db:
+                            preview = (
+                                setup[1] in desk_guidance.READ_ONLY_ACTIONS
+                                or setup[1] == "prepare-collection"
+                            )
+                            with watch.store(account, preview=preview) as db:
                                 try:
-                                    notice, body = onboarding.configure(setup[1], account, db, form)
+                                    notice, body = onboarding.configure(
+                                        setup[1], account, db, form, token=token
+                                    )
                                 except (
                                     ValueError,
                                     OSError,
