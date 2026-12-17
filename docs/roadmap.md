@@ -19,3 +19,5 @@ implementation boundary, not a claim that the whole spec is built.
 
 Set the SEC contact identity before live collection. Review declarations before signal testing.
 FRED/ALFRED vintage queries are available separately with a free FRED key; no API keys are required for the first two connectors.
+
+The development branch includes a read-only fundamentals verifier and explicit accession-proof collection. Its measured holdout results and unresolved release criteria are tracked in [the verification benchmark](verify-benchmark.md).

@@ -41,6 +41,14 @@ Run `passport start` again to reopen the same desk. For a team project or an exi
 
 With a FRED key in your project’s `.env.local`, run `passport fred UNRATE --limit 3` for recent observations, or add `--as-of YYYY-MM-DD` to select a historical vintage. [FRED setup and revision examples](docs/installation.md#fred-and-alfred-macroeconomic-data)
 
+## Verify a warehouse value at a research cutoff
+
+```sh
+passport verify fundamentals.csv --project research --as-of 2019-02-26 --format md
+```
+
+With a declared local SEC project and accession proof, this command checks each fiscal interval against the filing usable by the end of that day in New York. A numeric mismatch includes the reported line, its filing and the signed dollar difference. Missing or ambiguous evidence goes to review. [Prepare a project and run Verify](docs/verify.md) · [Benchmark coverage and limitations](docs/verify-benchmark.md)
+
 ## Put it in a warehouse job
 
 Export the periods you want checked as a CSV. Give each row a series ID, start date, end date, value and unit. For example:

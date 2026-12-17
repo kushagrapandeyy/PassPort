@@ -1,0 +1,553 @@
+{
+  "confusion": {
+    "false_negative": 0,
+    "false_positive": 0,
+    "true_negative": 90,
+    "true_positive": 36
+  },
+  "diagnostics": {
+    "absent_selected_vintage": 0,
+    "future_references": 0,
+    "mismatches_with_locator": 36,
+    "review_or_missing": 58,
+    "wrong_selected_vintage": 4
+  },
+  "discrepancies": [
+    {
+      "accession": "0001387131-21-004535",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "CVU-2020-12-31-operating_income",
+      "cutoff": "2021-11-25",
+      "expected": "VALUE_MISMATCH",
+      "expected_accession": "0001387131-21-004535",
+      "input": "new"
+    },
+    {
+      "accession": "0001387131-21-004535",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "CVU-2019-12-31-operating_income",
+      "cutoff": "2021-11-25",
+      "expected": "VALUE_MISMATCH",
+      "expected_accession": "0001387131-21-004535",
+      "input": "new"
+    },
+    {
+      "accession": "0001387131-21-004535",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "CVU-2020-12-31-operating_income",
+      "cutoff": "2021-11-25",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0001387131-21-004535",
+      "input": "old"
+    },
+    {
+      "accession": "0001387131-21-004535",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "CVU-2019-12-31-operating_income",
+      "cutoff": "2021-11-25",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0001387131-21-004535",
+      "input": "old"
+    },
+    {
+      "accession": "0001387131-21-011529",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "CVU-2020-12-31-operating_income",
+      "cutoff": "2021-11-26",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0001387131-21-011529",
+      "input": "new"
+    },
+    {
+      "accession": "0001387131-21-011529",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "CVU-2019-12-31-operating_income",
+      "cutoff": "2021-11-26",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0001387131-21-011529",
+      "input": "new"
+    },
+    {
+      "accession": "0001387131-21-011529",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "CVU-2020-12-31-operating_income",
+      "cutoff": "2021-11-26",
+      "expected": "VALUE_MISMATCH",
+      "expected_accession": "0001387131-21-011529",
+      "input": "old"
+    },
+    {
+      "accession": "0001387131-21-011529",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "CVU-2019-12-31-operating_income",
+      "cutoff": "2021-11-26",
+      "expected": "VALUE_MISMATCH",
+      "expected_accession": "0001387131-21-011529",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-23-035122",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-06-30-revenue",
+      "cutoff": "2024-07-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-035122",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-23-035122",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2022-06-30-revenue",
+      "cutoff": "2024-07-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-035122",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-23-035122",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-06-30-operating_income",
+      "cutoff": "2024-07-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-035122",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-23-035122",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2022-06-30-operating_income",
+      "cutoff": "2024-07-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-035122",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-23-035122",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-06-30-revenue",
+      "cutoff": "2024-07-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-035122",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-23-035122",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2022-06-30-revenue",
+      "cutoff": "2024-07-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-035122",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-23-035122",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-06-30-operating_income",
+      "cutoff": "2024-07-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-035122",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-23-035122",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2022-06-30-operating_income",
+      "cutoff": "2024-07-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-035122",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-24-087843",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-06-30-revenue",
+      "cutoff": "2024-07-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-087843",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-24-087843",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2022-06-30-revenue",
+      "cutoff": "2024-07-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-087843",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-24-087843",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-06-30-operating_income",
+      "cutoff": "2024-07-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-087843",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-24-087843",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2022-06-30-operating_income",
+      "cutoff": "2024-07-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-087843",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-24-087843",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-06-30-revenue",
+      "cutoff": "2024-07-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-087843",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-24-087843",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2022-06-30-revenue",
+      "cutoff": "2024-07-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-087843",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-24-087843",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-06-30-operating_income",
+      "cutoff": "2024-07-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-087843",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-24-087843",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2022-06-30-operating_income",
+      "cutoff": "2024-07-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-087843",
+      "input": "old"
+    },
+    {
+      "accession": "0000909832-24-000029",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-09-03-revenue",
+      "cutoff": "2024-10-09T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-23-000042",
+      "input": "new"
+    },
+    {
+      "accession": "0000909832-23-000042",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2022-08-28-revenue",
+      "cutoff": "2024-10-09T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-23-000042",
+      "input": "new"
+    },
+    {
+      "accession": "0000909832-24-000029",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-09-03-operating_income",
+      "cutoff": "2024-10-09T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-23-000042",
+      "input": "new"
+    },
+    {
+      "accession": "0000909832-24-000029",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-09-03-revenue",
+      "cutoff": "2024-10-09T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-23-000042",
+      "input": "old"
+    },
+    {
+      "accession": "0000909832-23-000042",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2022-08-28-revenue",
+      "cutoff": "2024-10-09T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-23-000042",
+      "input": "old"
+    },
+    {
+      "accession": "0000909832-24-000029",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-09-03-operating_income",
+      "cutoff": "2024-10-09T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-23-000042",
+      "input": "old"
+    },
+    {
+      "accession": "0000909832-24-000049",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-09-03-revenue",
+      "cutoff": "2024-10-09T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-24-000049",
+      "input": "new"
+    },
+    {
+      "accession": "0000909832-24-000049",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2022-08-28-revenue",
+      "cutoff": "2024-10-09T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-24-000049",
+      "input": "new"
+    },
+    {
+      "accession": "0000909832-24-000049",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-09-03-revenue",
+      "cutoff": "2024-10-09T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-24-000049",
+      "input": "old"
+    },
+    {
+      "accession": "0000909832-24-000049",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2022-08-28-revenue",
+      "cutoff": "2024-10-09T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-24-000049",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-23-054855",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-09-30-revenue",
+      "cutoff": "2024-10-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-054855",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-23-054855",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-09-30-operating_income",
+      "cutoff": "2024-10-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-054855",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-23-054855",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-09-30-revenue",
+      "cutoff": "2024-10-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-054855",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-23-054855",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-09-30-operating_income",
+      "cutoff": "2024-10-31T03:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-23-054855",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-24-118967",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-09-30-revenue",
+      "cutoff": "2024-10-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-118967",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-24-118967",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-09-30-operating_income",
+      "cutoff": "2024-10-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-118967",
+      "input": "new"
+    },
+    {
+      "accession": "0000950170-24-118967",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-09-30-revenue",
+      "cutoff": "2024-10-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-118967",
+      "input": "old"
+    },
+    {
+      "accession": "0000950170-24-118967",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "MSFT-2023-09-30-operating_income",
+      "cutoff": "2024-10-31T04:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000950170-24-118967",
+      "input": "old"
+    },
+    {
+      "accession": "0000320193-23-000106",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2023-09-30-revenue",
+      "cutoff": "2024-11-04T04:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-23-000106",
+      "input": "new"
+    },
+    {
+      "accession": "0000320193-23-000106",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2022-09-24-revenue",
+      "cutoff": "2024-11-04T04:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-23-000106",
+      "input": "new"
+    },
+    {
+      "accession": "0000320193-23-000106",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2023-09-30-revenue",
+      "cutoff": "2024-11-04T04:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-23-000106",
+      "input": "old"
+    },
+    {
+      "accession": "0000320193-23-000106",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2022-09-24-revenue",
+      "cutoff": "2024-11-04T04:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-23-000106",
+      "input": "old"
+    },
+    {
+      "accession": "0000320193-24-000123",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2023-09-30-revenue",
+      "cutoff": "2024-11-04T05:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-24-000123",
+      "input": "new"
+    },
+    {
+      "accession": "0000320193-24-000123",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2022-09-24-revenue",
+      "cutoff": "2024-11-04T05:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-24-000123",
+      "input": "new"
+    },
+    {
+      "accession": "0000320193-24-000123",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2023-09-30-revenue",
+      "cutoff": "2024-11-04T05:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-24-000123",
+      "input": "old"
+    },
+    {
+      "accession": "0000320193-24-000123",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2022-09-24-revenue",
+      "cutoff": "2024-11-04T05:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-24-000123",
+      "input": "old"
+    },
+    {
+      "accession": "0000909832-23-000065",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-11-26-revenue",
+      "cutoff": "2024-12-19T04:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-23-000065",
+      "input": "new"
+    },
+    {
+      "accession": "0000909832-23-000065",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-11-26-revenue",
+      "cutoff": "2024-12-19T04:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-23-000065",
+      "input": "old"
+    },
+    {
+      "accession": "0000909832-24-000079",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-11-26-revenue",
+      "cutoff": "2024-12-19T05:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-24-000079",
+      "input": "new"
+    },
+    {
+      "accession": "0000909832-24-000079",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "COST-2023-11-26-revenue",
+      "cutoff": "2024-12-19T05:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000909832-24-000079",
+      "input": "old"
+    },
+    {
+      "accession": "0000320193-24-000006",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2023-12-30-revenue",
+      "cutoff": "2025-02-03T04:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-24-000006",
+      "input": "new"
+    },
+    {
+      "accession": "0000320193-24-000006",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2023-12-30-revenue",
+      "cutoff": "2025-02-03T04:59:59.999999Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-24-000006",
+      "input": "old"
+    },
+    {
+      "accession": "0000320193-25-000008",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2023-12-30-revenue",
+      "cutoff": "2025-02-03T05:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-25-000008",
+      "input": "new"
+    },
+    {
+      "accession": "0000320193-25-000008",
+      "actual": "REVIEW_EVIDENCE",
+      "case_id": "AAPL-2023-12-30-revenue",
+      "cutoff": "2025-02-03T05:00:00Z",
+      "expected": "MATCH_EXACT",
+      "expected_accession": "0000320193-25-000008",
+      "input": "old"
+    }
+  ],
+  "mapping": "sec_consolidated_statement_v1",
+  "matrix": {
+    "MATCH_EXACT": {
+      "MATCH_EXACT": 90,
+      "REVIEW_EVIDENCE": 54
+    },
+    "VALUE_MISMATCH": {
+      "REVIEW_EVIDENCE": 4,
+      "VALUE_MISMATCH": 36
+    }
+  },
+  "numeric_decisions": 126,
+  "replay_inputs": 184,
+  "unique_cases": 46
+}
