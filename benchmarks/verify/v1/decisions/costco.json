@@ -1,0 +1,829 @@
+{
+  "decisions": [
+    {
+      "adjudication": {
+        "date": "2026-12-17",
+        "evidence_references": [
+          "sec-0cde4f3b359d15adbc4c",
+          "sec-164a681f48960d4f71f6",
+          "sec-2c13e56b6626925f1cb6",
+          "sec-3321a599d9ff4021c3be",
+          "sec-3fef8a279303eba777aa",
+          "sec-45c495ffe7b8062fe7ff",
+          "sec-492e1b5251a7a49d4076",
+          "sec-4ab0305e377321b511a3",
+          "sec-4fe8a8b351a67f808deb",
+          "sec-5219b363a0012aa382c1",
+          "sec-6b43e09f7e9c5ef58e2e",
+          "sec-6d4ab20cebbec392a32e",
+          "sec-726422868c432383a198",
+          "sec-9428799b45c119fe0e94",
+          "sec-975ec40910eb5c1e5974",
+          "sec-9cb4d673c9a64e5c2ae1",
+          "sec-a267022e4be915d399d8",
+          "sec-aa5861e0eba57c88fc59",
+          "sec-ad1b0b5260ed1bd66efb",
+          "sec-b32d0f8c3e69bd6f7406",
+          "sec-b35447696e3776bb72c9",
+          "sec-c8da3b1ffdeaaaeaa652",
+          "sec-d96ecd3ecaebe36e4b2d",
+          "sec-f4dea684a0066d67dbae",
+          "sec-f6eaeb9d276ecde15cf0",
+          "sec-fdc8802b9a1c57a089c0",
+          "sec-fefee4b02872d1afa9f8"
+        ],
+        "rationale": "Two software reviewers independently inspected the five primary statements. Both excluded every intervening quarterly statement and selected the two annual cells. No disagreement required a third check. This is a development regression, with no human gold-label sign-off."
+      },
+      "candidate_decisions": [
+        {
+          "accepted_at": "2023-10-10T23:13:15Z",
+          "accepted_new_york": "2023-10-10T19:13:15-04:00",
+          "accession": "0000909832-23-000042",
+          "candidate_id": "0000909832-23-000042/revenue",
+          "cik": "0000909832",
+          "classification": "QUALIFIED",
+          "filed_date": "2023-10-11",
+          "form": "10-K",
+          "locator": {
+            "accession": "0000909832-23-000042",
+            "column": 2,
+            "context_id": "c-1",
+            "decimals": "-6",
+            "dimensions": [],
+            "fact_id": "f-42",
+            "fiscal_column_label": "12 Months Ended / Sep. 03, 2023",
+            "inline_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm#f-42",
+            "namespace": "http://fasb.org/us-gaap/2023",
+            "numeric_column": 1,
+            "period_end": "2023-09-03",
+            "period_start": "2022-08-29",
+            "reported_text": "$ 242,290",
+            "row": 4,
+            "row_label": "Total revenue",
+            "scale": 6,
+            "scope": "consolidated",
+            "source_ids": [
+              "sec-3321a599d9ff4021c3be",
+              "sec-f6eaeb9d276ecde15cf0",
+              "sec-4ab0305e377321b511a3"
+            ],
+            "statement_title": "Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+            "statement_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/R3.htm",
+            "table": "table.report",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "value_usd": "242290000000"
+          },
+          "rationale": "Primary consolidated income statement and matching dimension-free USD fact reproduce the exact FY duration and value.",
+          "reason_code": "EXACT_CONSOLIDATED_CELL",
+          "source_ids": [
+            "sec-3fef8a279303eba777aa",
+            "sec-f4dea684a0066d67dbae",
+            "sec-fdc8802b9a1c57a089c0",
+            "sec-3321a599d9ff4021c3be",
+            "sec-f6eaeb9d276ecde15cf0",
+            "sec-4ab0305e377321b511a3"
+          ],
+          "statement_duration_headers": [
+            "12 Months Ended",
+            "12 Months Ended",
+            "12 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "Sep. 03, 2023",
+            "Aug. 28, 2022",
+            "Aug. 29, 2021"
+          ],
+          "statement_title": "Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2023-10-11T04:00:00Z",
+          "usable_new_york": "2023-10-11T00:00:00-04:00"
+        },
+        {
+          "accepted_at": "2023-12-20T21:49:22Z",
+          "accepted_new_york": "2023-12-20T16:49:22-05:00",
+          "accession": "0000909832-23-000065",
+          "candidate_id": "0000909832-23-000065/revenue",
+          "cik": "0000909832",
+          "classification": "EXCLUDED",
+          "filed_date": "2023-12-20",
+          "form": "10-Q",
+          "locator": null,
+          "rationale": "The primary consolidated income statement contains only 3 Months Ended columns ending Nov. 26, 2023, Nov. 20, 2022. Its exact FY instance facts occur outside that statement.",
+          "reason_code": "PRIMARY_STATEMENT_INTERVAL_EXCLUDED",
+          "source_ids": [
+            "sec-fefee4b02872d1afa9f8",
+            "sec-0cde4f3b359d15adbc4c",
+            "sec-5219b363a0012aa382c1",
+            "sec-975ec40910eb5c1e5974",
+            "sec-6d4ab20cebbec392a32e"
+          ],
+          "statement_duration_headers": [
+            "3 Months Ended",
+            "3 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "Nov. 26, 2023",
+            "Nov. 20, 2022"
+          ],
+          "statement_title": "Condensed Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2023-12-21T05:00:00Z",
+          "usable_new_york": "2023-12-21T00:00:00-05:00"
+        },
+        {
+          "accepted_at": "2024-03-13T21:23:57Z",
+          "accepted_new_york": "2024-03-13T17:23:57-04:00",
+          "accession": "0000909832-24-000017",
+          "candidate_id": "0000909832-24-000017/revenue",
+          "cik": "0000909832",
+          "classification": "EXCLUDED",
+          "filed_date": "2024-03-13",
+          "form": "10-Q",
+          "locator": null,
+          "rationale": "The primary consolidated income statement contains only 3 Months Ended, 6 Months Ended columns ending Feb. 18, 2024, Feb. 12, 2023. Its exact FY instance facts occur outside that statement.",
+          "reason_code": "PRIMARY_STATEMENT_INTERVAL_EXCLUDED",
+          "source_ids": [
+            "sec-c8da3b1ffdeaaaeaa652",
+            "sec-ad1b0b5260ed1bd66efb",
+            "sec-492e1b5251a7a49d4076",
+            "sec-b32d0f8c3e69bd6f7406",
+            "sec-d96ecd3ecaebe36e4b2d"
+          ],
+          "statement_duration_headers": [
+            "3 Months Ended",
+            "3 Months Ended",
+            "6 Months Ended",
+            "6 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "Feb. 18, 2024",
+            "Feb. 12, 2023",
+            "Feb. 18, 2024",
+            "Feb. 12, 2023"
+          ],
+          "statement_title": "Condensed Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2024-03-14T04:00:00Z",
+          "usable_new_york": "2024-03-14T00:00:00-04:00"
+        },
+        {
+          "accepted_at": "2024-06-05T22:12:29Z",
+          "accepted_new_york": "2024-06-05T18:12:29-04:00",
+          "accession": "0000909832-24-000029",
+          "candidate_id": "0000909832-24-000029/revenue",
+          "cik": "0000909832",
+          "classification": "EXCLUDED",
+          "filed_date": "2024-06-06",
+          "form": "10-Q",
+          "locator": null,
+          "rationale": "The primary consolidated income statement contains only 3 Months Ended, 8 Months Ended columns ending May 12, 2024, May 07, 2023. Its exact FY instance facts occur outside that statement.",
+          "reason_code": "PRIMARY_STATEMENT_INTERVAL_EXCLUDED",
+          "source_ids": [
+            "sec-6b43e09f7e9c5ef58e2e",
+            "sec-4fe8a8b351a67f808deb",
+            "sec-9cb4d673c9a64e5c2ae1",
+            "sec-a267022e4be915d399d8",
+            "sec-b35447696e3776bb72c9"
+          ],
+          "statement_duration_headers": [
+            "3 Months Ended",
+            "3 Months Ended",
+            "8 Months Ended",
+            "8 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "May 12, 2024",
+            "May 07, 2023",
+            "May 12, 2024",
+            "May 07, 2023"
+          ],
+          "statement_title": "Condensed Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2024-06-06T04:00:00Z",
+          "usable_new_york": "2024-06-06T00:00:00-04:00"
+        },
+        {
+          "accepted_at": "2024-10-08T22:40:07Z",
+          "accepted_new_york": "2024-10-08T18:40:07-04:00",
+          "accession": "0000909832-24-000049",
+          "candidate_id": "0000909832-24-000049/revenue",
+          "cik": "0000909832",
+          "classification": "QUALIFIED",
+          "filed_date": "2024-10-09",
+          "form": "10-K",
+          "locator": {
+            "accession": "0000909832-24-000049",
+            "column": 3,
+            "context_id": "c-10",
+            "decimals": "-6",
+            "dimensions": [],
+            "fact_id": "f-43",
+            "fiscal_column_label": "12 Months Ended / Sep. 03, 2023",
+            "inline_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm#f-43",
+            "namespace": "http://fasb.org/us-gaap/2024",
+            "numeric_column": 2,
+            "period_end": "2023-09-03",
+            "period_start": "2022-08-29",
+            "reported_text": "$ 242,290",
+            "row": 4,
+            "row_label": "Total revenue",
+            "scale": 6,
+            "scope": "consolidated",
+            "source_ids": [
+              "sec-aa5861e0eba57c88fc59",
+              "sec-9428799b45c119fe0e94",
+              "sec-2c13e56b6626925f1cb6"
+            ],
+            "statement_title": "Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+            "statement_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/R3.htm",
+            "table": "table.report",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "value_usd": "242290000000"
+          },
+          "rationale": "Primary consolidated income statement and matching dimension-free USD fact reproduce the exact FY duration and value.",
+          "reason_code": "EXACT_CONSOLIDATED_CELL",
+          "source_ids": [
+            "sec-726422868c432383a198",
+            "sec-45c495ffe7b8062fe7ff",
+            "sec-164a681f48960d4f71f6",
+            "sec-aa5861e0eba57c88fc59",
+            "sec-9428799b45c119fe0e94",
+            "sec-2c13e56b6626925f1cb6"
+          ],
+          "statement_duration_headers": [
+            "12 Months Ended",
+            "12 Months Ended",
+            "12 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "Sep. 01, 2024",
+            "Sep. 03, 2023",
+            "Aug. 28, 2022"
+          ],
+          "statement_title": "Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2024-10-09T04:00:00Z",
+          "usable_new_york": "2024-10-09T00:00:00-04:00"
+        }
+      ],
+      "case_ids": [
+        "COST-2023-09-03-revenue"
+      ],
+      "clock_policy_id": "sec_conservative_v1",
+      "cutoff": "2024-10-09T03:59:59.999999Z",
+      "cutoff_results": [
+        {
+          "comparator": "<=",
+          "cutoff": "2024-10-09T03:59:59.999999Z",
+          "expected_disposition": "exact",
+          "selected_candidate_id": "0000909832-23-000042/revenue",
+          "value_usd": "242290000000"
+        },
+        {
+          "comparator": "<=",
+          "cutoff": "2024-10-09T04:00:00Z",
+          "expected_disposition": "exact",
+          "selected_candidate_id": "0000909832-24-000049/revenue",
+          "value_usd": "242290000000"
+        },
+        {
+          "comparator": "<=",
+          "cutoff": "2024-10-09T04:00:00.000001Z",
+          "expected_disposition": "exact",
+          "selected_candidate_id": "0000909832-24-000049/revenue",
+          "value_usd": "242290000000"
+        }
+      ],
+      "decision_id": "costco-fy2023-revenue",
+      "expected_disposition": "exact",
+      "fiscal_key": {
+        "cik": "0000909832",
+        "interval_kind": "annual",
+        "metric": "revenue",
+        "period_end": "2023-09-03",
+        "period_start": "2022-08-29"
+      },
+      "inventory_ids": {
+        "companyconcept": "cost-captured-concepts",
+        "filing_inventory": "cost-periodic-window",
+        "restricted": "cost-v0-restricted"
+      },
+      "missing_checks": [],
+      "reviewers": [
+        {
+          "id": "agent-A",
+          "reviewed_at": "2026-12-17",
+          "role": "primary_source_transcription",
+          "verdict": "agreed"
+        },
+        {
+          "id": "agent-B",
+          "reviewed_at": "2026-12-17",
+          "role": "independent_source_transcription",
+          "verdict": "agreed"
+        }
+      ],
+      "schema_version": 1,
+      "selected_candidate_id": "0000909832-23-000042/revenue",
+      "supersedes": null,
+      "v0_asserted_accession": "0000909832-23-000065",
+      "v0_complete_keys_asserted_accession": "0000909832-24-000029",
+      "v0_expected_accession": "0000909832-23-000042"
+    },
+    {
+      "adjudication": {
+        "date": "2026-12-17",
+        "evidence_references": [
+          "sec-0cde4f3b359d15adbc4c",
+          "sec-164a681f48960d4f71f6",
+          "sec-2c13e56b6626925f1cb6",
+          "sec-3321a599d9ff4021c3be",
+          "sec-3fef8a279303eba777aa",
+          "sec-45c495ffe7b8062fe7ff",
+          "sec-492e1b5251a7a49d4076",
+          "sec-4ab0305e377321b511a3",
+          "sec-4fe8a8b351a67f808deb",
+          "sec-5219b363a0012aa382c1",
+          "sec-6b43e09f7e9c5ef58e2e",
+          "sec-6d4ab20cebbec392a32e",
+          "sec-726422868c432383a198",
+          "sec-9428799b45c119fe0e94",
+          "sec-975ec40910eb5c1e5974",
+          "sec-9cb4d673c9a64e5c2ae1",
+          "sec-a267022e4be915d399d8",
+          "sec-aa5861e0eba57c88fc59",
+          "sec-ad1b0b5260ed1bd66efb",
+          "sec-b32d0f8c3e69bd6f7406",
+          "sec-b35447696e3776bb72c9",
+          "sec-c8da3b1ffdeaaaeaa652",
+          "sec-d96ecd3ecaebe36e4b2d",
+          "sec-f4dea684a0066d67dbae",
+          "sec-f6eaeb9d276ecde15cf0",
+          "sec-fdc8802b9a1c57a089c0",
+          "sec-fefee4b02872d1afa9f8"
+        ],
+        "rationale": "Two software reviewers independently inspected the five primary statements. Both excluded every intervening quarterly statement and selected the two annual cells. No disagreement required a third check. This is a development regression, with no human gold-label sign-off."
+      },
+      "candidate_decisions": [
+        {
+          "accepted_at": "2023-10-10T23:13:15Z",
+          "accepted_new_york": "2023-10-10T19:13:15-04:00",
+          "accession": "0000909832-23-000042",
+          "candidate_id": "0000909832-23-000042/operating_income",
+          "cik": "0000909832",
+          "classification": "QUALIFIED",
+          "filed_date": "2023-10-11",
+          "form": "10-K",
+          "locator": {
+            "accession": "0000909832-23-000042",
+            "column": 2,
+            "context_id": "c-1",
+            "decimals": "-6",
+            "dimensions": [],
+            "fact_id": "f-51",
+            "fiscal_column_label": "12 Months Ended / Sep. 03, 2023",
+            "inline_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm#f-51",
+            "namespace": "http://fasb.org/us-gaap/2023",
+            "numeric_column": 1,
+            "period_end": "2023-09-03",
+            "period_start": "2022-08-29",
+            "reported_text": "8,114",
+            "row": 8,
+            "row_label": "Operating Income",
+            "scale": 6,
+            "scope": "consolidated",
+            "source_ids": [
+              "sec-3321a599d9ff4021c3be",
+              "sec-f6eaeb9d276ecde15cf0",
+              "sec-4ab0305e377321b511a3"
+            ],
+            "statement_title": "Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+            "statement_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/R3.htm",
+            "table": "table.report",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD",
+            "value_usd": "8114000000"
+          },
+          "rationale": "Primary consolidated income statement and matching dimension-free USD fact reproduce the exact FY duration and value.",
+          "reason_code": "EXACT_CONSOLIDATED_CELL",
+          "source_ids": [
+            "sec-3fef8a279303eba777aa",
+            "sec-f4dea684a0066d67dbae",
+            "sec-fdc8802b9a1c57a089c0",
+            "sec-3321a599d9ff4021c3be",
+            "sec-f6eaeb9d276ecde15cf0",
+            "sec-4ab0305e377321b511a3"
+          ],
+          "statement_duration_headers": [
+            "12 Months Ended",
+            "12 Months Ended",
+            "12 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "Sep. 03, 2023",
+            "Aug. 28, 2022",
+            "Aug. 29, 2021"
+          ],
+          "statement_title": "Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2023-10-11T04:00:00Z",
+          "usable_new_york": "2023-10-11T00:00:00-04:00"
+        },
+        {
+          "accepted_at": "2023-12-20T21:49:22Z",
+          "accepted_new_york": "2023-12-20T16:49:22-05:00",
+          "accession": "0000909832-23-000065",
+          "candidate_id": "0000909832-23-000065/operating_income",
+          "cik": "0000909832",
+          "classification": "EXCLUDED",
+          "filed_date": "2023-12-20",
+          "form": "10-Q",
+          "locator": null,
+          "rationale": "The primary consolidated income statement contains only 3 Months Ended columns ending Nov. 26, 2023, Nov. 20, 2022. Its exact FY instance facts occur outside that statement.",
+          "reason_code": "PRIMARY_STATEMENT_INTERVAL_EXCLUDED",
+          "source_ids": [
+            "sec-fefee4b02872d1afa9f8",
+            "sec-0cde4f3b359d15adbc4c",
+            "sec-5219b363a0012aa382c1",
+            "sec-975ec40910eb5c1e5974",
+            "sec-6d4ab20cebbec392a32e"
+          ],
+          "statement_duration_headers": [
+            "3 Months Ended",
+            "3 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "Nov. 26, 2023",
+            "Nov. 20, 2022"
+          ],
+          "statement_title": "Condensed Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2023-12-21T05:00:00Z",
+          "usable_new_york": "2023-12-21T00:00:00-05:00"
+        },
+        {
+          "accepted_at": "2024-03-13T21:23:57Z",
+          "accepted_new_york": "2024-03-13T17:23:57-04:00",
+          "accession": "0000909832-24-000017",
+          "candidate_id": "0000909832-24-000017/operating_income",
+          "cik": "0000909832",
+          "classification": "EXCLUDED",
+          "filed_date": "2024-03-13",
+          "form": "10-Q",
+          "locator": null,
+          "rationale": "The primary consolidated income statement contains only 3 Months Ended, 6 Months Ended columns ending Feb. 18, 2024, Feb. 12, 2023. Its exact FY instance facts occur outside that statement.",
+          "reason_code": "PRIMARY_STATEMENT_INTERVAL_EXCLUDED",
+          "source_ids": [
+            "sec-c8da3b1ffdeaaaeaa652",
+            "sec-ad1b0b5260ed1bd66efb",
+            "sec-492e1b5251a7a49d4076",
+            "sec-b32d0f8c3e69bd6f7406",
+            "sec-d96ecd3ecaebe36e4b2d"
+          ],
+          "statement_duration_headers": [
+            "3 Months Ended",
+            "3 Months Ended",
+            "6 Months Ended",
+            "6 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "Feb. 18, 2024",
+            "Feb. 12, 2023",
+            "Feb. 18, 2024",
+            "Feb. 12, 2023"
+          ],
+          "statement_title": "Condensed Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2024-03-14T04:00:00Z",
+          "usable_new_york": "2024-03-14T00:00:00-04:00"
+        },
+        {
+          "accepted_at": "2024-06-05T22:12:29Z",
+          "accepted_new_york": "2024-06-05T18:12:29-04:00",
+          "accession": "0000909832-24-000029",
+          "candidate_id": "0000909832-24-000029/operating_income",
+          "cik": "0000909832",
+          "classification": "EXCLUDED",
+          "filed_date": "2024-06-06",
+          "form": "10-Q",
+          "locator": null,
+          "rationale": "The primary consolidated income statement contains only 3 Months Ended, 8 Months Ended columns ending May 12, 2024, May 07, 2023. Its exact FY instance facts occur outside that statement.",
+          "reason_code": "PRIMARY_STATEMENT_INTERVAL_EXCLUDED",
+          "source_ids": [
+            "sec-6b43e09f7e9c5ef58e2e",
+            "sec-4fe8a8b351a67f808deb",
+            "sec-9cb4d673c9a64e5c2ae1",
+            "sec-a267022e4be915d399d8",
+            "sec-b35447696e3776bb72c9"
+          ],
+          "statement_duration_headers": [
+            "3 Months Ended",
+            "3 Months Ended",
+            "8 Months Ended",
+            "8 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "May 12, 2024",
+            "May 07, 2023",
+            "May 12, 2024",
+            "May 07, 2023"
+          ],
+          "statement_title": "Condensed Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2024-06-06T04:00:00Z",
+          "usable_new_york": "2024-06-06T00:00:00-04:00"
+        },
+        {
+          "accepted_at": "2024-10-08T22:40:07Z",
+          "accepted_new_york": "2024-10-08T18:40:07-04:00",
+          "accession": "0000909832-24-000049",
+          "candidate_id": "0000909832-24-000049/operating_income",
+          "cik": "0000909832",
+          "classification": "QUALIFIED",
+          "filed_date": "2024-10-09",
+          "form": "10-K",
+          "locator": {
+            "accession": "0000909832-24-000049",
+            "column": 3,
+            "context_id": "c-10",
+            "decimals": "-6",
+            "dimensions": [],
+            "fact_id": "f-52",
+            "fiscal_column_label": "12 Months Ended / Sep. 03, 2023",
+            "inline_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm#f-52",
+            "namespace": "http://fasb.org/us-gaap/2024",
+            "numeric_column": 2,
+            "period_end": "2023-09-03",
+            "period_start": "2022-08-29",
+            "reported_text": "8,114",
+            "row": 8,
+            "row_label": "Operating income",
+            "scale": 6,
+            "scope": "consolidated",
+            "source_ids": [
+              "sec-aa5861e0eba57c88fc59",
+              "sec-9428799b45c119fe0e94",
+              "sec-2c13e56b6626925f1cb6"
+            ],
+            "statement_title": "Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+            "statement_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/R3.htm",
+            "table": "table.report",
+            "tag": "OperatingIncomeLoss",
+            "unit": "USD",
+            "value_usd": "8114000000"
+          },
+          "rationale": "Primary consolidated income statement and matching dimension-free USD fact reproduce the exact FY duration and value.",
+          "reason_code": "EXACT_CONSOLIDATED_CELL",
+          "source_ids": [
+            "sec-726422868c432383a198",
+            "sec-45c495ffe7b8062fe7ff",
+            "sec-164a681f48960d4f71f6",
+            "sec-aa5861e0eba57c88fc59",
+            "sec-9428799b45c119fe0e94",
+            "sec-2c13e56b6626925f1cb6"
+          ],
+          "statement_duration_headers": [
+            "12 Months Ended",
+            "12 Months Ended",
+            "12 Months Ended"
+          ],
+          "statement_fiscal_headers": [
+            "Sep. 01, 2024",
+            "Sep. 03, 2023",
+            "Aug. 28, 2022"
+          ],
+          "statement_title": "Consolidated Statements Of Income - USD ($) shares in Thousands, $ in Millions",
+          "usable_from": "2024-10-09T04:00:00Z",
+          "usable_new_york": "2024-10-09T00:00:00-04:00"
+        }
+      ],
+      "case_ids": [
+        "COST-2023-09-03-operating_income"
+      ],
+      "clock_policy_id": "sec_conservative_v1",
+      "cutoff": "2024-10-09T03:59:59.999999Z",
+      "cutoff_results": [
+        {
+          "comparator": "<=",
+          "cutoff": "2024-10-09T03:59:59.999999Z",
+          "expected_disposition": "exact",
+          "selected_candidate_id": "0000909832-23-000042/operating_income",
+          "value_usd": "8114000000"
+        },
+        {
+          "comparator": "<=",
+          "cutoff": "2024-10-09T04:00:00Z",
+          "expected_disposition": "exact",
+          "selected_candidate_id": "0000909832-24-000049/operating_income",
+          "value_usd": "8114000000"
+        },
+        {
+          "comparator": "<=",
+          "cutoff": "2024-10-09T04:00:00.000001Z",
+          "expected_disposition": "exact",
+          "selected_candidate_id": "0000909832-24-000049/operating_income",
+          "value_usd": "8114000000"
+        }
+      ],
+      "decision_id": "costco-fy2023-operating_income",
+      "expected_disposition": "exact",
+      "fiscal_key": {
+        "cik": "0000909832",
+        "interval_kind": "annual",
+        "metric": "operating_income",
+        "period_end": "2023-09-03",
+        "period_start": "2022-08-29"
+      },
+      "inventory_ids": {
+        "companyconcept": "cost-captured-concepts",
+        "filing_inventory": "cost-periodic-window",
+        "restricted": "cost-v0-restricted"
+      },
+      "missing_checks": [],
+      "reviewers": [
+        {
+          "id": "agent-A",
+          "reviewed_at": "2026-12-17",
+          "role": "primary_source_transcription",
+          "verdict": "agreed"
+        },
+        {
+          "id": "agent-B",
+          "reviewed_at": "2026-12-17",
+          "role": "independent_source_transcription",
+          "verdict": "agreed"
+        }
+      ],
+      "schema_version": 1,
+      "selected_candidate_id": "0000909832-23-000042/operating_income",
+      "supersedes": null,
+      "v0_asserted_accession": "0000909832-23-000065",
+      "v0_complete_keys_asserted_accession": "0000909832-24-000029",
+      "v0_expected_accession": "0000909832-23-000042"
+    }
+  ],
+  "inventories": [
+    {
+      "accessions_global": [
+        "0000320193-23-000106",
+        "0000320193-24-000006",
+        "0000320193-24-000123",
+        "0000320193-25-000008",
+        "0000897723-22-000016",
+        "0000897723-22-000025",
+        "0000897723-22-000029",
+        "0000897723-23-000007",
+        "0000909832-23-000042",
+        "0000909832-23-000065",
+        "0000909832-24-000049",
+        "0000909832-24-000079",
+        "0000950170-23-035122",
+        "0000950170-23-054855",
+        "0000950170-24-087843",
+        "0000950170-24-118967",
+        "0001045810-23-000017",
+        "0001045810-23-000093",
+        "0001045810-24-000029",
+        "0001045810-24-000124",
+        "0001104659-23-062827",
+        "0001104659-23-062829",
+        "0001104659-23-062830",
+        "0001387131-21-004535",
+        "0001387131-21-011529"
+      ],
+      "evidence_paths": [
+        "tests/fixtures/verify_controls/manifest.json",
+        "tests/fixtures/verify_amendments/labels.json"
+      ],
+      "inventory_id": "cost-v0-restricted",
+      "issuer_accessions_in_window": [
+        "0000909832-23-000042",
+        "0000909832-23-000065",
+        "0000909832-24-000049"
+      ]
+    },
+    {
+      "facts": {
+        "operating_income": [
+          {
+            "accession": "0000909832-23-000042",
+            "source_id": "sec-e10c97d5ebadd9ce7776",
+            "tag": "OperatingIncomeLoss",
+            "value_usd": "8114000000"
+          },
+          {
+            "accession": "0000909832-23-000065",
+            "source_id": "sec-e10c97d5ebadd9ce7776",
+            "tag": "OperatingIncomeLoss",
+            "value_usd": "8114000000"
+          },
+          {
+            "accession": "0000909832-24-000017",
+            "source_id": "sec-e10c97d5ebadd9ce7776",
+            "tag": "OperatingIncomeLoss",
+            "value_usd": "8114000000"
+          },
+          {
+            "accession": "0000909832-24-000029",
+            "source_id": "sec-e10c97d5ebadd9ce7776",
+            "tag": "OperatingIncomeLoss",
+            "value_usd": "8114000000"
+          },
+          {
+            "accession": "0000909832-24-000049",
+            "source_id": "sec-e10c97d5ebadd9ce7776",
+            "tag": "OperatingIncomeLoss",
+            "value_usd": "8114000000"
+          }
+        ],
+        "revenue": [
+          {
+            "accession": "0000909832-23-000042",
+            "source_id": "sec-3f901c849725d3c7d475",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "value_usd": "242290000000"
+          },
+          {
+            "accession": "0000909832-24-000049",
+            "source_id": "sec-3f901c849725d3c7d475",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "value_usd": "242290000000"
+          },
+          {
+            "accession": "0000909832-23-000042",
+            "source_id": "sec-3fdc4c81a27e9f274bcb",
+            "tag": "Revenues",
+            "value_usd": "242290000000"
+          },
+          {
+            "accession": "0000909832-23-000065",
+            "source_id": "sec-3fdc4c81a27e9f274bcb",
+            "tag": "Revenues",
+            "value_usd": "242290000000"
+          },
+          {
+            "accession": "0000909832-24-000017",
+            "source_id": "sec-3fdc4c81a27e9f274bcb",
+            "tag": "Revenues",
+            "value_usd": "242290000000"
+          },
+          {
+            "accession": "0000909832-24-000029",
+            "source_id": "sec-3fdc4c81a27e9f274bcb",
+            "tag": "Revenues",
+            "value_usd": "242290000000"
+          },
+          {
+            "accession": "0000909832-24-000049",
+            "source_id": "sec-3fdc4c81a27e9f274bcb",
+            "tag": "Revenues",
+            "value_usd": "242290000000"
+          }
+        ]
+      },
+      "inventory_id": "cost-captured-concepts",
+      "issuer_accessions_in_window": [
+        "0000909832-23-000042",
+        "0000909832-23-000065",
+        "0000909832-24-000017",
+        "0000909832-24-000029",
+        "0000909832-24-000049"
+      ],
+      "source_ids": [
+        "sec-3f901c849725d3c7d475",
+        "sec-3fdc4c81a27e9f274bcb",
+        "sec-d6c42821e651ce51456f",
+        "sec-e10c97d5ebadd9ce7776"
+      ]
+    },
+    {
+      "cik": "0000909832",
+      "forms": [
+        "10-K",
+        "10-K/A",
+        "10-Q",
+        "10-Q/A"
+      ],
+      "inventory_id": "cost-periodic-window",
+      "inventory_status": "complete_for_window",
+      "issuer_accessions_in_window": [
+        "0000909832-23-000042",
+        "0000909832-23-000065",
+        "0000909832-24-000017",
+        "0000909832-24-000029",
+        "0000909832-24-000049"
+      ],
+      "linked_history_files": [
+        {
+          "filingCount": 1786,
+          "filingFrom": "1994-01-05",
+          "filingTo": "2017-02-03",
+          "name": "CIK0000909832-submissions-001.json"
+        }
+      ],
+      "missing_sources": [],
+      "scope": "Periodic filings accepted between fiscal period end and the final cutoff in the captured SEC submissions and every linked historical page.",
+      "source_ids": [
+        "sec-cd73bb9c4183c7a4c440",
+        "sec-aa4939727bc073fe51b2"
+      ],
+      "window_end": "2024-10-09T04:00:00.000001Z",
+      "window_start": "2023-09-03T04:00:00Z"
+    }
+  ],
+  "schema_version": 1,
+  "source_manifest": "costco-sources.json"
+}

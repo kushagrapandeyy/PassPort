@@ -1,0 +1,72 @@
+{
+  "0000909832-24-000017-index.htm": {
+    "bytes": 11184,
+    "captured_utc": "2026-12-17T21:39:54.507506+00:00",
+    "compression": "gzip",
+    "content_type": "text/html",
+    "file": "0000909832-24-000017-index.htm.gz",
+    "sha256": "20120001b1b726f4796bdd30f29793f34f99e6cba2f71fd72427c533175bdb72",
+    "status": 200,
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000017/0000909832-24-000017-index.htm"
+  },
+  "FilingSummary.xml": {
+    "bytes": 24313,
+    "captured_utc": "2026-12-17T21:39:53.645693+00:00",
+    "compression": "gzip",
+    "content_type": "text/xml",
+    "file": "FilingSummary.xml.gz",
+    "sha256": "f6213319b683c59c97ff1570bcab641eb671b4f6158f7d4ad3fade74b26718a2",
+    "status": 200,
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000017/FilingSummary.xml"
+  },
+  "R2.htm": {
+    "bytes": 70757,
+    "captured_utc": "2026-12-17T21:39:55.224100+00:00",
+    "compression": "gzip",
+    "content_type": "text/html",
+    "file": "R2.htm.gz",
+    "sha256": "380b76f9bb364129afd25cc9d0218026a26196499e54d9b255d1955e26fc94d4",
+    "status": 200,
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000017/R2.htm"
+  },
+  "cost-20230903.htm": {
+    "bytes": 1502722,
+    "captured_utc": "2026-12-17T21:40:40.107070+00:00",
+    "compression": "gzip",
+    "content_type": "text/html",
+    "file": "cost-20230903.htm.gz",
+    "sha256": "ac36f5c2a4c45dc07b5a9a37cf99f97d6f1a253a8468b7168d8388df5582d524",
+    "status": 200,
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983223000042/cost-20230903.htm"
+  },
+  "cost-20240218_htm.xml": {
+    "bytes": 546143,
+    "captured_utc": "2026-12-17T21:39:56.100607+00:00",
+    "compression": "gzip",
+    "content_type": "text/xml",
+    "file": "cost-20240218_htm.xml.gz",
+    "sha256": "2fc18155d1a49299859b94d0a50d56bb366b6d61e12ac0e98ae6e191f6bf1a19",
+    "status": 200,
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000017/cost-20240218_htm.xml"
+  },
+  "cost-20240901.htm": {
+    "bytes": 1498000,
+    "captured_utc": "2026-12-17T21:40:41.177896+00:00",
+    "compression": "gzip",
+    "content_type": "text/html",
+    "file": "cost-20240901.htm.gz",
+    "sha256": "134dfc5dbd7e7460bf4d752de23711b0d0073d971da2adc1487da41673500225",
+    "status": 200,
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000049/cost-20240901.htm"
+  },
+  "index.json": {
+    "bytes": 5771,
+    "captured_utc": "2026-12-17T21:39:52.822322+00:00",
+    "compression": "gzip",
+    "content_type": "application/json",
+    "file": "index.json.gz",
+    "sha256": "b88ae1e8683c51f90139d14c794d2dce35382c97ccc59f6b71a303c497b31335",
+    "status": 200,
+    "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983224000017/index.json"
+  }
+}

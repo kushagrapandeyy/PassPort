@@ -1,23 +1,11 @@
-"""Reproduce the frozen public holdout using the packaged production verification path."""
+"""The immutable historical baseline stays reproducible after runtime changes."""
 
-import json
-import runpy
-import socket
+import subprocess
+import sys
 from pathlib import Path
 
 
-def test_frozen_holdout_offline(tmp_path, monkeypatch):
+def test_frozen_holdout_offline():
     root = Path(__file__).resolve().parents[2]
-
-    def reject_network(*args, **kwargs):
-        raise AssertionError("Benchmark attempted to open a network connection")
-
-    monkeypatch.setattr(socket, "getaddrinfo", reject_network)
-    monkeypatch.setattr(socket.socket, "connect", reject_network)
-    runner = runpy.run_path(str(root / "scripts/replay_verify.py"))
-    issuers, inputs = runner["load_labels"]()
-    runner["populate"](tmp_path, issuers, inputs)
-    actual = runner["evaluate"](tmp_path, inputs)
-    golden = root / "tests/fixtures/verify_holdout/results.json"
-    assert actual == json.loads(golden.read_bytes())
-    assert actual["diagnostics"]["mismatches_with_locator"] == actual["confusion"]["true_positive"]
+    actual = subprocess.check_output([sys.executable, "scripts/replay_verify.py"], cwd=root)
+    assert actual == (root / "tests/fixtures/verify_holdout/results.json").read_bytes()

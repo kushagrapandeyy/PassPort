@@ -1,0 +1,84 @@
+{
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20261217,
+    "unit": "issuer"
+  },
+  "calendar": "holidays==0.109",
+  "clock_policy": "sec_conservative_v1",
+  "control_draw": "Sort eligible events by sha256(UTF8(seed + '/' + event_id)); retain sampled exclusions with reasons.",
+  "denominators": {
+    "all": "All deduplicated non-disputed inputs including mandatory review.",
+    "gradeable": "Deduplicated supported numeric inputs adjudicated by reviewers.",
+    "mismatch": "All gold mismatches including those on which verifier abstains.",
+    "selection": "Distinct adjudicated selection keys with a gold winner."
+  },
+  "development_ciks": [
+    "0000320193",
+    "0000789019",
+    "0000889348",
+    "0000897723",
+    "0000909832",
+    "0001045810",
+    "0001067983",
+    "0001364479"
+  ],
+  "empty_slice": "undefined; gate cannot pass",
+  "event_quotas": {
+    "presentation": 15,
+    "restatement": 20,
+    "unchanged": 25
+  },
+  "gradeable_coverage": "0.85",
+  "hard_required": [
+    "stable_offline_replay",
+    "source_tree_unchanged",
+    "negative_suite_passed"
+  ],
+  "marginal_min_coverage": "0.75",
+  "marginal_min_rows": 10,
+  "marginals": [
+    "annual",
+    "quarterly",
+    "revenue",
+    "operating_income"
+  ],
+  "min_final_events": 30,
+  "min_final_issuers": 10,
+  "min_issuers": 20,
+  "min_real_mandatory_reviews": 12,
+  "mismatch_recall": "0.85",
+  "policy_id": "verify-benchmark-v1",
+  "rounding": "half_even_v1",
+  "sampling_seed": "passport-verify-20261217-v1",
+  "schema_version": 1,
+  "selection": "qualified_primary_cell_v1",
+  "selection_key": [
+    "cik",
+    "metric",
+    "interval_kind",
+    "period_start",
+    "period_end",
+    "effective_cutoff",
+    "comparator",
+    "clock_policy_id",
+    "archive_id"
+  ],
+  "split_unit": [
+    "cik",
+    "episode_id"
+  ],
+  "zero_required": [
+    "future_reference",
+    "undeclared_reference",
+    "wrong_winner",
+    "wrong_locator",
+    "wrong_numeric",
+    "wrong_delta",
+    "numeric_on_review",
+    "winner_on_no_winner",
+    "missing_required_proof",
+    "disallowed_review",
+    "infrastructure_error"
+  ]
+}
