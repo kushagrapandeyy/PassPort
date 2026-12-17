@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "input_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fiscal_key": {
+      "type": "object",
+      "properties": {
+        "cik": {
+          "type": "string",
+          "pattern": "^[0-9]{10}$"
+        },
+        "metric": {
+          "enum": [
+            "revenue",
+            "operating_income"
+          ]
+        },
+        "interval_kind": {
+          "enum": [
+            "annual",
+            "quarterly"
+          ]
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "required": [
+        "cik",
+        "interval_kind",
+        "metric",
+        "period_end",
+        "period_start"
+      ],
+      "additionalProperties": false
+    },
+    "series_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cutoff": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "comparator": {
+      "enum": [
+        "<",
+        "<="
+      ]
+    },
+    "clock_policy_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inventory_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "submitted_value": {
+      "type": "string",
+      "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)$"
+    },
+    "submitted_unit": {
+      "enum": [
+        "USD",
+        "USDk",
+        "USDm"
+      ]
+    },
+    "rounded_to": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "variant": {
+      "enum": [
+        "old",
+        "new",
+        "control"
+      ]
+    }
+  },
+  "required": [
+    "case_id",
+    "clock_policy_id",
+    "comparator",
+    "cutoff",
+    "effective_cutoff",
+    "event_id",
+    "fiscal_key",
+    "input_id",
+    "inventory_id",
+    "rounded_to",
+    "schema_version",
+    "series_id",
+    "submitted_unit",
+    "submitted_value",
+    "variant"
+  ],
+  "additionalProperties": false
+}

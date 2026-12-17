@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cik": {
+      "type": "string",
+      "pattern": "^[0-9]{10}$"
+    },
+    "issuer_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "final"
+      ]
+    },
+    "event_type": {
+      "enum": [
+        "restatement",
+        "presentation",
+        "unchanged"
+      ]
+    },
+    "original_accession": {
+      "type": "string",
+      "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+    },
+    "change_accession": {
+      "type": "string",
+      "pattern": "^[0-9]{10}-[0-9]{2}-[0-9]{6}$"
+    },
+    "discovery_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_note_locator": {
+      "type": [
+        "string",
+        "object",
+        "null"
+      ]
+    },
+    "case_rationale": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "case_rationale",
+    "change_accession",
+    "cik",
+    "discovery_source_ids",
+    "episode_id",
+    "event_id",
+    "event_type",
+    "issuer_name",
+    "original_accession",
+    "schema_version",
+    "source_note_locator",
+    "split"
+  ],
+  "additionalProperties": true
+}

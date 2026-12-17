@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "input_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selection_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_outcome": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gradeability": {
+      "enum": [
+        "numeric",
+        "mandatory_review",
+        "disputed"
+      ]
+    },
+    "allowed_review_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "selected_candidate_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reported_value_usd": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reported_precision": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_delta_usd": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[+-]?(?:[0-9]+(?:\\.[0-9]*)?|\\.[0-9]+)$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "accounting_caveat": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "decision_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewer_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "accounting_caveat",
+    "allowed_review_reasons",
+    "decision_id",
+    "expected_delta_usd",
+    "expected_outcome",
+    "gradeability",
+    "input_id",
+    "rationale",
+    "reported_precision",
+    "reported_value_usd",
+    "reviewed_at",
+    "reviewer_ids",
+    "schema_version",
+    "selected_candidate_id",
+    "selection_id"
+  ],
+  "additionalProperties": true
+}
