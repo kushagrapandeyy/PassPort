@@ -56,6 +56,7 @@ Use `passport start` to open your local desk. Set up only the capabilities your 
 | Task | Guide |
 | --- | --- |
 | Find commands and formats | `passport --help`, `passport COMMAND --help`, [CLI and Python reference](docs/usage.md) |
+| Run the read-only verification assistant | [Tool contract and deterministic evaluation](docs/verify-agent-eval.md) |
 | Set up MCP | [Installation and tool contract](docs/install-and-mcp.md) |
 | Ingest CSV or consume Parquet | [Feed contract](docs/data-feeds.md) |
 | Compare saved bundles | [Comparison markers](docs/comparisons.md) |
