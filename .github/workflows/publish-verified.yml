@@ -1,0 +1,80 @@
+name: Publish approved verification release
+on:
+  workflow_dispatch:
+    inputs:
+      corpus_manifest_sha256:
+        description: SHA-256 of the reviewed public sidecar manifest in benchmarks/verify/v1/release
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Match approved tag, version and frozen sidecar
+        env:
+          MANIFEST_SHA: ${{ inputs.corpus_manifest_sha256 }}
+        run: |
+          python - <<'PY'
+          import hashlib, os, pathlib, tomllib
+          version = tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version']
+          assert os.environ['GITHUB_REF_NAME'] == 'v' + version
+          data = pathlib.Path('benchmarks/verify/v1/release/manifest.json').read_bytes()
+          assert hashlib.sha256(data).hexdigest() == os.environ['MANIFEST_SHA']
+          PY
+      - name: Build once and validate both release archives offline
+        env:
+          PASSPORT_SPLIT: final
+        run: |
+          export PASSPORT_CORPUS="$PWD/benchmarks/verify/v1/release"
+          python -m pip download --only-binary=:all: --require-hashes -r benchmarks/verify/v1/requirements.lock -d "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --find-links "$RUNNER_TEMP/wheels" --require-hashes -r benchmarks/verify/v1/requirements.lock
+          python -m build --no-isolation
+          pipx run twine check --strict dist/*
+          mkdir evidence
+          for artifact in dist/*; do
+            bash scripts/replay_distribution.sh "$artifact" "$RUNNER_TEMP/wheels" "evidence/$(basename "$artifact")"
+          done
+          cmp evidence/*whl/benchmark/manifest.json evidence/*gz/benchmark/manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-evidence
+          path: evidence/
+  testpypi:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          attestations: true
+  pypi:
+    needs: testpypi
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true

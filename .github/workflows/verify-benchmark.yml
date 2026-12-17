@@ -1,0 +1,45 @@
+name: Offline verification benchmark
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Stage locked arm64 wheels
+        run: |
+          python -m pip download --only-binary=:all: --require-hashes -r benchmarks/verify/v1/requirements.lock -d "$RUNNER_TEMP/wheels"
+          python -m pip install --no-index --find-links "$RUNNER_TEMP/wheels" --require-hashes -r benchmarks/verify/v1/requirements.lock
+          python -m build --no-isolation
+      - name: Verify installed distributions with network access denied
+        shell: bash
+        run: |
+          for artifact in dist/*; do
+            output="$RUNNER_TEMP/results/$(basename "$artifact")"
+            mkdir -p "$RUNNER_TEMP/results"
+            status=0
+            bash scripts/replay_distribution.sh "$artifact" "$RUNNER_TEMP/wheels" "$output" || status=$?
+            test "$status" = 1
+            python - "$output" <<'PY'
+          import json, pathlib, sys
+          out = pathlib.Path(sys.argv[1]) / "benchmark"
+          read = lambda name: json.loads((out / name).read_bytes())
+          gates = read('gates.json')['checks']
+          policy = json.loads(pathlib.Path('benchmarks/verify/v1/policy.json').read_bytes())
+          assert all(gates[name]['passed'] for name in policy['zero_required'] + policy['hard_required'])
+          assert not gates['final_split']['passed']
+          assert len((out / 'rows.jsonl').read_text().splitlines()) == 6
+          PY
+          done
+          cmp "$RUNNER_TEMP"/results/*whl/benchmark/manifest.json "$RUNNER_TEMP"/results/*gz/benchmark/manifest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-dev-${{ github.sha }}
+          path: ${{ runner.temp }}/results
