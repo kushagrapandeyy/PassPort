@@ -1,0 +1,44 @@
+[
+  {
+    "captured_at": "2026-12-17T21:43:34.701168+00:00",
+    "category": "restatement",
+    "hits": 17,
+    "http_status": 200,
+    "path": "restatement.json.gz",
+    "sha256": "81483e6b376e80862980c8961f0dbe50ccb1d14f3e27a0e1edd1c8fc5c34f64e",
+    "total": {
+      "relation": "eq",
+      "value": 17
+    },
+    "uncompressed_bytes": 11805,
+    "url": "https://efts.sec.gov/LATEST/search-index?q=%22restated+consolidated+statements+of+operations%22&dateRange=custom&startdt=2022-01-01&enddt=2024-12-31&forms=10-K%2FA%2C10-Q%2FA&from=0&size=100"
+  },
+  {
+    "captured_at": "2026-12-17T21:43:36.527773+00:00",
+    "category": "presentation",
+    "hits": 100,
+    "http_status": 200,
+    "path": "presentation.json.gz",
+    "sha256": "549530b2e8bc7d6ff30210dda8a9f702937182e508c275be821c2671c91ea23a",
+    "total": {
+      "relation": "eq",
+      "value": 8088
+    },
+    "uncompressed_bytes": 58525,
+    "url": "https://efts.sec.gov/LATEST/search-index?q=%22reclassified+to+conform+to+the+current%22&dateRange=custom&startdt=2022-01-01&enddt=2024-12-31&forms=10-K%2C10-Q&from=0&size=100"
+  },
+  {
+    "captured_at": "2026-12-17T21:43:38.764811+00:00",
+    "category": "unchanged",
+    "hits": 100,
+    "http_status": 200,
+    "path": "unchanged.json.gz",
+    "sha256": "bfe24dc5f5dd31b655a08a26bb0712bc6aec56870bac6c3929984cd370cbfcd3",
+    "total": {
+      "relation": "gte",
+      "value": 10000
+    },
+    "uncompressed_bytes": 58700,
+    "url": "https://efts.sec.gov/LATEST/search-index?q=%22consolidated+statements+of+income%22&dateRange=custom&startdt=2022-01-01&enddt=2024-12-31&forms=10-K%2C10-Q&from=0&size=100"
+  }
+]
