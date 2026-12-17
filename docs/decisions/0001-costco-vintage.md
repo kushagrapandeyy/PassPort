@@ -23,3 +23,5 @@ The FY2023 10-K supplies consolidated revenue of $242,290 million and operating 
 ## Development mapping check
 
 The v0 run recorded 58 `REVIEW_EVIDENCE` rows. Re-reading the primary cell in each *expected accession* with the v2 mapping and the supplemental Microsoft captures reproduced the labeled USD amount in 58 expanded rows. Microsoft supplied 24, Costco 14, Apple 12 and CPI Aerostructures 8. The check required corroboration for the exact duration and one numeric cell position. Because it was handed the expected accession, it measures cell extraction only. Selecting a winner across all filings is exercised separately in the Costco replay. Human adjudication and the new final split remain open.
+
+Kushagra Pandey accepted development label review and chose to leave final-split custody unassigned. The development reviewers can begin immediately with the two Costco comparisons. The final split has no custodian or confirmed events. Code changes informed by this review count as development tuning.
