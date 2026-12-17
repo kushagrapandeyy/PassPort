@@ -25,8 +25,9 @@ Use **Workspace setup** to add one service at a time. Browser-saved credentials 
 
 | Job | Configuration |
 | --- | --- |
-| Verify, read, compare or reconcile a saved bundle | None. Run `passport demo`, or supply the bundle path and local input. |
-| Pull current filings | Set PASSPORT_USER_AGENT to your organization's name and contact email. Choose a persistent project directory. The [quickstart](../README.md#collect-your-own-data) shows the first pull. |
+| Read or compare a saved bundle | No keys. Supply a bundle path and, for reconciliation, an input. |
+| Verify a filing at a cutoff | No keys for the read. Supply a prepared declared project with archived receipts and a frozen inventory. [Try a local example](verify.md#try-the-public-example-offline). |
+| Pull current filings | Set PASSPORT_USER_AGENT to your organization's name and contact email. Choose a persistent project directory. The [CLI guide](usage.md#advanced-and-automation) describes collection. |
 | Publish a declared feed | Complete the relevant source declaration and required review in the project. The installer never supplies signatures. |
 | Import Passport in a notebook | Install the source checkout into that notebook's interpreter with `python -m pip install .`. |
 | Start a local MCP server | Install `python -m pip install '.[mcp]'` in a dedicated environment and set the host's executable and project path. [MCP setup](install-and-mcp.md) |

@@ -2,14 +2,15 @@
 
 Passport checks a warehouse value against SEC filing evidence at a research cutoff. It returns the exact fiscal interval, statement cell, accession, usable time and signed difference in USD. An incomplete filing inventory or unresolved candidate sends the row to review.
 
-## Install and replay the public examples
+## Start here
 
-From a **committed checkout** on macOS or Linux with Python 3.11+, install the exact revision you inspected. The installer prints the absolute executable path. Installing fetches Python dependencies. Replaying filings works offline with no account, API key or SEC contact.
+From the checkout on macOS or Linux with Python 3.11+, run `sh install.sh .`. The installer prints the path to the verified executable. Installation needs dependencies. The filing replay runs offline. [Other install options](docs/installation.md)
 
-```sh
-sh install.sh "git+file://$(pwd)@$(git rev-parse HEAD)"
-passport demo
-```
+| What do you want to do? | Start with |
+| --- | --- |
+| Learn from a real filing change | `passport demo` |
+| Check a file at a historical cutoff or against a saved snapshot | `passport verify --help` |
+| Prepare evidence, compare snapshots or manage reviews in a browser | `passport start` |
 
 Berkshire’s FY2016 revenue appears unchanged in the next annual filing, then decreases by $8,490 million in the following comparative. Hertz’s amendment repeats its original FY2013 revenue, then a later restatement increases it by $3.1 million. The replay checks the packaged SEC bytes and reads each amount directly from its statement row. Run `passport demo --json` to inspect all six source receipts. [Case studies and source links](docs/public-filing-replay.md) · [Archived example bytes](examples/filing-demo)
 
@@ -34,11 +35,20 @@ This abbreviated Berkshire receipt shows the fields to retain with a discrepancy
 
 ## Check your own extract
 
-Prepare a local project with archived filings, an inventory covering the cutoff and a reviewed source declaration. Pass a CSV containing an exact fiscal interval and an amount. The verifier supports annual and quarterly consolidated US-GAAP revenue and operating income in USD, USD thousands or USD millions. Date cutoffs include the entire New York day. Explicit timestamps include the stated instant. [Project setup, input format and Python API](docs/verify.md)
+**Check at a historical date.** Supply the project containing your archived SEC filings, a cutoff and the exact fiscal interval from your file. Start with a read-only preflight. It reports missing preparation before you ask for a value. For a complete local example with public data, follow the [Costco walkthrough](docs/verify.md#try-the-public-example-offline).
 
 ```sh
-passport verify fundamentals.csv --project research --as-of 2019-02-26 --format md
+passport verify fundamentals.csv --project research --as-of 2024-10-09T04:00:00Z --dry-run
+passport verify fundamentals.csv --project research --as-of 2024-10-09T04:00:00Z --format md
 ```
+
+**Match a saved snapshot.** Choose the bundle explicitly. Passport uses the snapshot's own cutoff and units and reports any row exceptions. An inspection bundle retains its inspection status even when every amount matches.
+
+```sh
+passport verify warehouse.csv --bundle ./snapshot --format md
+```
+
+Use exact fiscal dates so a full year cannot accidentally match a quarter, and supply the unit as recorded by your source. The [sample CSV](examples/fundamentals.csv) submits Costco FY2023 revenue in USD millions. Filing proof supports annual or quarterly consolidated US-GAAP revenue and operating income. [Format, cutoffs and Python API](docs/verify.md) · [Modes, side effects and migration](docs/ux-contract.md)
 
 | Verify exit | Meaning |
 | --- | --- |

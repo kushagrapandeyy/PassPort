@@ -4,7 +4,9 @@ Install the distribution `passport-research` from the checkout. Import `Project`
 `passport`, or run the installed `passport` command. Both interfaces use the same local
 DuckDB store and ingestion and export logic. Use one writer per project.
 
-## Common operations
+For the three everyday commands, see the [quickstart](../README.md#start-here). For proof, snapshot agreement or a readiness plan, see the [verification contract](ux-contract.md).
+
+## Advanced and automation
 
 | Task | CLI | Python (with `p = Project("research")`) |
 | --- | --- | --- |
@@ -72,4 +74,4 @@ passport reconcile examples/etsy/warehouse.csv --bundle examples/etsy/before
 passport reconcile examples/etsy/warehouse.csv --bundle examples/etsy/after --fail-on-difference
 ```
 
-The first report contains one match. The second returns a value mismatch for the same fiscal quarter and the later filing accession. `passport demo` runs this example from an installed wheel.
+The first report contains one match. The second returns a value mismatch for the same fiscal quarter and the later filing accession. The ordinary `passport demo` command replays the public Berkshire and Hertz statement examples.

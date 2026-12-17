@@ -2,6 +2,21 @@
 
 Use `passport verify` when a warehouse row has an exact fiscal interval and you need to know which SEC filing supported its value at a research cutoff. The command reads the supplied CSV, the local project and archived responses. It writes one report to stdout. Collection and human declaration review happen separately.
 
+## Try the public example offline
+
+From the development checkout with the virtual environment active, prepare a **new disposable directory** from the pinned public Costco receipts. This explicit fixture step writes local files and uses the existing test declaration. Your own project needs its source owner's declaration.
+
+```sh
+python examples/verify_agent/prepare.py .context/costco-practice
+passport verify examples/fundamentals.csv --project .context/costco-practice --as-of 2024-10-09T04:00:00Z --dry-run
+passport verify examples/fundamentals.csv --project .context/costco-practice --as-of 2024-10-09T03:59:59.999999Z
+passport verify examples/fundamentals.csv --project .context/costco-practice --as-of 2024-10-09T04:00:00Z
+```
+
+Compare `rows[0].reference.accession` in the two JSON results. Both cite $242,290 million for the same annual period. Before the boundary the reference is `0000909832-23-000042`. At the boundary the next annual filing supplies the comparative in `0000909832-24-000049`. Open the reported statement URL at the indicated row and column to inspect it. These previously seen development examples have pending human labels.
+
+To check a saved snapshot, use `passport verify warehouse.csv --bundle snapshot`. The five-column CSV uses the snapshot's own units. The historical filing path also accepts an optional sixth `rounded_to` column. The versioned [interface contract](ux-contract.md) describes preparation and stop reasons for both modes.
+
 ## Prepare a project
 
 For example, to collect Berkshire revenue and start an archive for its FY2016 replay, first configure your SEC contact in the project or export `PASSPORT_USER_AGENT`.
@@ -64,3 +79,9 @@ print(report["run_status"], report["counts"])
 ```
 
 Use `passport reconcile` to compare an extract against an already exported bundle. Verify uses the project store for cutoff selection, exact decimal filing proof and historical replay. The development and holdout results include coverage, review rates and known accession disagreements. [Benchmark results](verify-benchmark.md)
+
+## Use the browser workspace
+
+Run `passport start --account ./practice-account` for a separate practice account. In Workspace setup, choose **Check at a historical date** and explicitly select the absolute path to the evidence project. The form accepts a CSV inside that project. For the walkthrough above, copy the supplied example to the practice **project** first with `cp examples/fundamentals.csv .context/costco-practice/fundamentals.csv`. Enter `fundamentals.csv` and the specified cutoff, preview the plan, then choose the read-only filing check. Inspect the receipt disclosure for the filing, statement cell and trace. The account stores desk settings and the project supplies evidence.
+
+Use **Match a saved snapshot** for an existing export. Compare two saved snapshots to see either a value change or a changed citation at the same amount. Opening an incident or notifying a reviewer requires a separate operator action.
