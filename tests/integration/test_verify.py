@@ -9,6 +9,7 @@ import duckdb
 import pytest
 from lxml import html
 from typer.testing import CliRunner
+from verify_test_inventory import declare
 
 from passport.cli import app
 from passport.comparison import compare_documents
@@ -65,6 +66,7 @@ def project(tmp_path_factory):
                 data,
             )
             facts = []
+            filings = []
             for row in json.loads(data)["units"]["USD"]:
                 if row.get("start") != f"{year}-01-01" or row["end"] != f"{year}-12-31":
                     continue
@@ -76,6 +78,7 @@ def project(tmp_path_factory):
                 doc = html.fromstring(read(index).payload)
                 stamp = doc.xpath("string(//div[text()='Accepted']/following-sibling::div[1])")
                 observed = datetime.fromisoformat(stamp).replace(tzinfo=edgar.ET)
+                filings.append((acc, row["form"], row["filed"], observed))
                 usable = edgar.usable_time(date.fromisoformat(row["filed"]), observed)
                 facts.append(
                     edgar.Fact(
@@ -93,6 +96,7 @@ def project(tmp_path_factory):
             edgar.persist(db, f"edgar:{ticker}:revenue", "test fixture", facts)
             for fact in facts:
                 assert ingest(db, read, ticker, "revenue", fact.accession, cik) > 0
+            declare(db, root, cik, ticker, filings)
     return root
 
 
@@ -183,7 +187,7 @@ def test_review_and_integrity(project, tmp_path):
 
     with duckdb.connect(str(dest)) as db:
         db.execute("DELETE FROM filing_fact_evidence WHERE vintage_id='0001193125-19-048926'")
-    assert run()["rows"][0]["status"] == "REVIEW_EVIDENCE"
+    assert run()["rows"][0]["status"] == "VALUE_MISMATCH"  # Reparse retained source bytes.
     with duckdb.connect(str(dest)) as db:
         blob = db.execute(
             "SELECT blob_hash FROM fetch_event WHERE url LIKE '%Revenues.json' "
@@ -237,7 +241,7 @@ def test_blocked_unknown_and_missing(project, tmp_path):
     for options, expected in [
         ({"series": "edgar:NONE:revenue", "unit": "JPY"}, "UNIT_MISMATCH"),
         ({"series": "edgar:NONE:revenue"}, "UNKNOWN_SERIES"),
-        ({"start": "2016-01-02"}, "MISSING_REFERENCE"),
+        ({"end": "2016-12-30"}, "MISSING_REFERENCE"),
     ]:
         file = extract(tmp_path, **options)
         assert (

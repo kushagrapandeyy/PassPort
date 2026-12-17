@@ -19,7 +19,7 @@ from passport.connectors import edgar
 from passport.connectors.http import Response, json_reader
 from passport.store.duck import open_store
 
-MAPPING = "sec_consolidated_statement_v1"
+MAPPING = "sec_consolidated_statement_v2"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS filing_fact_evidence(
     series_id TEXT, period_start DATE, period_end DATE, vintage_id TEXT, candidate_id TEXT,
@@ -44,6 +44,8 @@ LABELS = {
         "operating income",
         "operating income (loss)",
         "income from operations",
+        "profit/(loss) from operations",
+        "loss from operations",
         "operating loss",
         "operating (loss) income",
     },
@@ -123,6 +125,8 @@ def reviewed_cell(
             fiscal_column=cell["fiscal_column"],
             statement_row=cell["row"],
             statement_column=cell["column"],
+            numeric_column=cell["numeric_column"],
+            statement_title=cell["title"],
             display=cell["display"],
             display_scale=6,
             corroborated=True,
@@ -147,6 +151,32 @@ def accession_base(cik: str, accession: str) -> str:
     return f"https://www.sec.gov/Archives/edgar/data/{cik}/{accession.replace('-', '')}/"
 
 
+def is_income_statement(report: Any) -> bool:
+    title = " ".join((report.findtext("ShortName") or "").lower().split())
+    primary = " - statement - " in (report.findtext("LongName") or "").lower()
+    return (
+        primary
+        and "parenthetical" not in title
+        and (
+            title == "income statements"
+            or bool(
+                re.match(
+                    r"^(?:condensed )?consolidated statements? of (operations|income|earnings)\b",
+                    title,
+                )
+            )
+        )
+    )
+
+
+def rendered_income_title(text: str) -> bool:
+    title = " ".join(text.lower().split())
+    return "usd" in title and (
+        bool(re.match(r"^(?:condensed )?consolidated\b", title))
+        or bool(re.match(r"^income statements\s*(?:-|\()\s*usd\b", title))
+    )
+
+
 def statement_rows(body: bytes, concept: str) -> list[dict[str, Any]]:
     """Map named consolidated rows before member breakdowns. Keep all matching candidates."""
     doc: Any = html.fromstring(body)
@@ -157,7 +187,7 @@ def statement_rows(body: bytes, concept: str) -> list[dict[str, Any]]:
     if len(rows) < 3:
         return []
     title = rows[0][0].text_content().lower()
-    if "usd" not in title or "consolidated" not in title:
+    if not rendered_income_title(title):
         return []
     scale = 6 if "in millions" in title else 3 if "in thousands" in title else 0
     headers = rows[1].xpath("./th")
@@ -174,12 +204,17 @@ def statement_rows(body: bytes, concept: str) -> list[dict[str, Any]]:
         if not cells:
             continue
         label = " ".join(cells[0].text_content().split())
-        if "[member]" in label.lower() or "[axis]" in label.lower():
+        # SEC renderers may mark dimensional sections in the concept link alone.
+        links = cells[0].xpath(".//a/@onclick")
+        if (
+            "[member]" in label.lower()
+            or "[axis]" in label.lower()
+            or any(re.search(r"defref_[\w-]+Axis=[\w-]+", link) for link in links)
+        ):
             break
         if label.lower() not in LABELS[concept]:
             continue
-        tags = cells[0].xpath(".//a/@onclick")
-        tag = re.search(r"defref_us-gaap_(\w+)", str(tags))
+        tag = re.search(r"defref_us-gaap_(\w+)", str(links))
         if not tag or tag[1] not in edgar.TAGS[concept]:
             continue
         for col, (header, span, cell) in enumerate(
@@ -204,6 +239,8 @@ def statement_rows(body: bytes, concept: str) -> list[dict[str, Any]]:
                     fiscal_column=fiscal,
                     end=end,
                     span=span,
+                    title=" ".join(rows[0][0].text_content().split()),
+                    numeric_column=col + 1,
                     display=lexeme,
                     display_usd=number,
                     display_scale=scale,
@@ -265,6 +302,8 @@ def extract_candidates(
                     fiscal_column=cell["fiscal_column"],
                     statement_row=cell["row"],
                     statement_column=cell["column"],
+                    statement_title=cell["title"],
+                    numeric_column=cell["numeric_column"],
                     display=cell["display"],
                     display_scale=cell["display_scale"],
                     corroborated=Decimal(lexeme) == cell["display_usd"],
@@ -327,16 +366,7 @@ def ingest(
     filed = date.fromisoformat(info("Filing Date"))
     accepted = datetime.fromisoformat(info("Accepted")).replace(tzinfo=edgar.ET)
     summary = xml(get("FilingSummary.xml"))
-    reports = [
-        r
-        for r in summary.findall(".//MyReports/Report")
-        if re.search(
-            r"consolidated statements? of (operations|income|earnings)",
-            (r.findtext("ShortName") or "").lower(),
-        )
-        and "parenthetical" not in (r.findtext("ShortName") or "").lower()
-        and " - statement - " in (r.findtext("LongName") or "").lower()
-    ]
+    reports = [r for r in summary.findall(".//MyReports/Report") if is_income_statement(r)]
     records: list[tuple[Any, ...]] = []
     for report in reports:
         statement = str(report.findtext("HtmlFileName"))

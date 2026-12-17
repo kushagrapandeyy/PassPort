@@ -6,6 +6,7 @@ from pathlib import Path
 
 import duckdb
 import pytest
+from verify_test_inventory import declare
 
 from passport.connectors import edgar
 from passport.connectors.http import Response
@@ -100,7 +101,8 @@ def seed(root, values=(LARGE,), *, with_parent=False, annual_accepted=True, late
                     {"directory": {"item": [{"name": "R3.htm"}, {"name": "test.xml"}]}}
                 ),
                 acc
-                + "-index.htm": f"""<section id="formName"><strong>Form {form}</strong></section>
+                + "-index.htm": f"""<title>EDGAR Filing Documents for {acc}</title>
+                <section id="formName"><strong>Form {form}</strong></section>
                 <a href="?CIK=0000000001"></a>
                 <div class="infoHead">Filing Date</div><div>{day}</div>
                 <div class="infoHead">Accepted</div><div>{day} 12:00:00</div>""",
@@ -123,6 +125,23 @@ def seed(root, values=(LARGE,), *, with_parent=False, annual_accepted=True, late
                 return Response(200, receipt(db, root, url, data), data)
 
             assert ingest(db, read, "TEST", "revenue", acc, "1") == len(numbers)
+        declare(
+            db,
+            root,
+            "1",
+            "TEST",
+            [
+                (
+                    acc,
+                    "10-K" if kind == "annual" else "10-Q",
+                    day,
+                    datetime.fromisoformat(day + "T12:00:00").replace(tzinfo=edgar.ET)
+                    if ok
+                    else None,
+                )
+                for acc, day, _, kind, _, ok in inputs
+            ],
+        )
 
 
 def run(root, start=START, value=LARGE, cutoff="2024-02-22"):
@@ -139,12 +158,12 @@ def test_decimal_comes_from_filing_and_conflicting_tags_need_review(project):
     seed(project, (LARGE, LARGE - 1))
     (row,) = run(project)["rows"]
     assert row["status"] == "REVIEW_AMBIGUOUS"
-    assert {int(r["value_usd"]) for r in row["reference"]["candidates"]} == {LARGE, LARGE - 1}
+    assert row["reference"] is None and row["selection_state"] == "unresolved"
     assert row["delta_usd"] is None
 
 
-def test_equivalent_facts_still_preserve_one_dollar_delta(project):
-    seed(project, (LARGE, LARGE))
+def test_filing_fact_preserves_one_dollar_delta(project):
+    seed(project, (LARGE,))
     (row,) = run(project, value=LARGE - 1)["rows"]
     assert row["status"] == "VALUE_MISMATCH" and row["delta_usd"] == "-1"
     assert row["reference"]["context_id"] == "whole" and row["reference"]["accession"] == ANNUAL
@@ -155,9 +174,8 @@ def test_newer_unsupported_vintage_never_falls_back(project):
     (old,) = run(project, cutoff="2024-02-20")["rows"]
     (current,) = run(project, cutoff="2024-02-21")["rows"]
     assert old["status"] == "MATCH_EXACT"
-    assert current["status"] == "REVIEW_EVIDENCE" and current["reference"]["accession"].endswith(
-        "000003"
-    )
+    assert current["status"] == "REVIEW_EVIDENCE" and current["reference"] is None
+    assert current["candidate_trace"][-1]["accession"].endswith("000003")
 
 
 def test_assumed_availability_applies_second_business_day_but_cannot_score(project):
@@ -165,8 +183,8 @@ def test_assumed_availability_applies_second_business_day_but_cannot_score(proje
     # Friday filing followed by the federal Washington's Birthday holiday.
     (old,) = run(project, cutoff="2024-02-20")["rows"]
     (current,) = run(project, cutoff="2024-02-21")["rows"]
-    assert old["status"] == "MISSING_REFERENCE"
-    assert current["status"] == "REVIEW_EVIDENCE" and current["reference"]["basis"] == "assumed"
+    assert old["status"] == current["status"] == "REVIEW_EVIDENCE"
+    assert current["reference"] is None
 
 
 def test_derived_quarter_names_both_parents_and_invalid_lineage_fails_run(project):
@@ -174,31 +192,21 @@ def test_derived_quarter_names_both_parents_and_invalid_lineage_fails_run(projec
     quarter = date(2023, 10, 1)
     (row,) = run(project, start=quarter)["rows"]
     assert row["status"] == "REVIEW_DERIVED" and row["delta_usd"] is None
-    annual, nine = [p["references"][0] for p in row["reference"]["parents"]]
-    assert (annual["accession"], annual["value_usd"]) == (ANNUAL, str(LARGE))
-    assert (nine["accession"], nine["value_usd"]) == (NINE, "3000")
-    for p in (annual, nine):
-        assert p["receipts"]["R3.htm"]["sha256"] and p["usable_from"]
+    assert row["reference"] is None
+    assert any(c["reason_code"] == "REVIEW_DERIVED" for c in row["candidate_trace"])
     with duckdb.connect(str(project / ".passport/passport.duckdb")) as db:
         db.execute("DELETE FROM derivation_input WHERE role='annual'")
     report = run(project, start=quarter)
     assert report["run_status"] == "INVALID" and report["rows"] == []
 
 
-@pytest.mark.parametrize(
-    ("amount", "status"), [(LARGE, "MATCH_EXACT"), (LARGE - 1, "REVIEW_AMBIGUOUS")]
-)
-def test_same_acceptance_different_accession(project, amount, status):
+@pytest.mark.parametrize("amount", [LARGE, LARGE - 1])
+def test_same_acceptance_different_accession(project, amount):
     seed(project, tied=amount)
     (row,) = run(project)["rows"]
-    assert row["status"] == status
-    if status == "MATCH_EXACT":
-        assert row["reference"]["accession"].endswith("000004")
-    else:
-        assert {r["accession"] for r in row["reference"]["candidates"]} == {
-            ANNUAL,
-            "0000000001-24-000004",
-        }
+    assert row["status"] == "REVIEW_AMBIGUOUS"
+    assert row["reference"] is None
+    assert {r["accession"] for r in row["candidate_trace"]} == {ANNUAL, "0000000001-24-000004"}
 
 
 def test_equal_clock_direct_takes_precedence_over_derived(project):
@@ -217,7 +225,8 @@ def test_equal_clock_direct_takes_precedence_over_derived(project):
         )
     (row,) = run(project, start=quarter)["rows"]
     assert row["status"] == "REVIEW_EVIDENCE"
-    assert row["reference"]["accession"].endswith("000005")
+    assert row["reference"] is None
+    assert row["candidate_trace"][-1]["accession"].endswith("000005")
 
 
 def test_ingest_emits_reviewed_table_proof_when_instance_is_unavailable(project):
@@ -261,6 +270,7 @@ def test_ingest_emits_reviewed_table_proof_when_instance_is_unavailable(project)
             return Response(200, receipt(db, project, url, data), data)
 
         assert ingest(db, read, "BRK-B", "revenue", accession, "1067983") == 1
+        declare(db, project, "1067983", "BRK-B", [(accession, "10-K", day, accepted)])
         evidence = json.loads(db.execute("SELECT evidence FROM filing_fact_evidence").fetchone()[0])
     assert evidence["locator_kind"] == "html_cell" and evidence["instance_url"] is None
     assert evidence["value_usd"] == "215114000000" and evidence["raw_lexeme"] == "215114"

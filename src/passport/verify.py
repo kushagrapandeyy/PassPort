@@ -1,11 +1,10 @@
 """Read-only, cutoff-aware verification against accession-level statement proof."""
 
 import hashlib
-import json
 import re
 from collections import Counter
 from dataclasses import asdict
-from datetime import date, datetime
+from datetime import datetime, timedelta
 from decimal import Decimal
 from html import escape
 from importlib.metadata import version
@@ -14,25 +13,29 @@ from typing import Any
 
 import duckdb
 import yaml
+from lxml import etree
 
 from passport._version import __version__
 from passport.config import load_config
-from passport.connectors.edgar import usable_time
-from passport.feed import VINTAGE_RANK, checksum
-from passport.filing_proof import BERKSHIRE_FY2016, MAPPING, accession_base
+from passport.connectors.edgar import ET, usable_time
+from passport.feed import checksum
+from passport.filing_proof import MAPPING
 from passport.passport_.gate import gate
 from passport.passport_.schema import Passport
 from passport.store.duck import SCHEMA_VERSION
+from passport.verify_archive import inspect
 from passport.verify_input import UNIT_SCALE, InputRow, parse_csv, parse_cutoff, score
+from passport.verify_inventory import IntegrityError, Inventory
+from passport.verify_selection import POLICY, Candidate, ProofState, select
 
 Record = dict[str, Any]
 REASONS = {
     "UNIT_MISMATCH": "The input or reference unit is outside the supported USD scales.",
     "UNKNOWN_SERIES": "This project contains no catalog entry for the submitted series.",
     "MISSING_REFERENCE": "No eligible local observation for this exact fiscal interval and cutoff.",
-    "REVIEW_AMBIGUOUS": "Equally ranked filing candidates disagree in amount or accounting scope.",
+    "REVIEW_AMBIGUOUS": "Multiple cells or equally ranked filings prevent a unique citation.",
     "REVIEW_DERIVED": "This quarter is calculated from annual and nine-month parents.",
-    "REVIEW_EVIDENCE": "Missing filing proof or acceptance. Collect accession proof and retry.",
+    "REVIEW_EVIDENCE": "Check inventory coverage, filing acceptance and candidate evidence.",
     "MATCH_EXACT": "The normalized input equals the reported fact.",
     "MATCH_ROUNDED": "The reported fact rounds to the submitted amount using ties-to-even.",
     "VALUE_MISMATCH": "Submitted and reported values differ under the requested rounding rule.",
@@ -45,19 +48,12 @@ def records(db: duckdb.DuckDBPyConnection, sql: str, params: list[Any]) -> list[
     return [dict(zip(columns, r, strict=True)) for r in cursor.fetchall()]
 
 
-class IntegrityError(ValueError):
-    """A safe diagnostic about a failed local provenance check."""
-
-
 class Evidence:
     def __init__(self, db: duckdb.DuckDBPyConnection) -> None:
         self.db = db
         self.checked: set[str] = set()
-        self.has_proof = bool(
-            db.execute(
-                "SELECT 1 FROM information_schema.tables WHERE table_name='filing_fact_evidence'"
-            ).fetchone()
-        )
+        self.inventories: dict[str, Inventory | None] = {}
+        self.qualified: dict[tuple[Any, ...], Candidate] = {}
 
     def receipt(self, fetch_id: str, url: str | None = None) -> Record:
         row = self.db.execute(
@@ -80,7 +76,7 @@ class Evidence:
             self.checked.add(digest)
         return dict(fetch_id=fetch_id, url=address, sha256=digest, retrieved_at=stamp.isoformat())
 
-    def references(self, o: Record) -> list[Record]:
+    def validate_observation(self, o: Record) -> None:
         receipt = self.receipt(o["fetch_id"])
         time = o["usable_from"]
         obs = o["observed_at"]
@@ -98,25 +94,6 @@ class Evidence:
         ):
             raise IntegrityError("Invalid SEC observation timeline.")
         key = [o[k] for k in ("series_id", "period_start", "period_end", "vintage_id")]
-        base = dict(
-            accession=o["vintage_id"],
-            period_start=o["period_start"].isoformat(),
-            period_end=o["period_end"].isoformat(),
-            accepted_at=obs.isoformat() if obs else None,
-            usable_from=time.isoformat(),
-            timing_policy=o["timing_policy"],
-            basis=o["availability_basis"],
-            observation_receipt=receipt,
-            unit=o["unit"],
-            value_usd=None,
-            filing_url=None,
-            context_id=None,
-            cik=(
-                str(int(cik.group(1)))
-                if (cik := re.search(r"/CIK(\d{10})/", receipt["url"]))
-                else None
-            ),
-        )
         if o["derived"]:
             parents = records(
                 self.db,
@@ -142,67 +119,8 @@ class Evidence:
                 != [o["series_id"] + ":annual", o["series_id"] + ":nine_months"]
             ):
                 raise IntegrityError("Invalid derived fiscal interval or parent timing.")
-            base["parents"] = [dict(role=p["role"], references=self.references(p)) for p in parents]
-            return [base]
-        if not self.has_proof:
-            return [base]
-        rows = self.db.execute(
-            """SELECT schema_version,evidence FROM filing_fact_evidence WHERE
-            (series_id,period_start,period_end,vintage_id)=(?,?,?,?) ORDER BY candidate_id""",
-            key,
-        ).fetchall()
-        result = []
-        for schema_version, payload in rows:
-            fact = json.loads(payload)
-            if (
-                schema_version != 1
-                or fact["mapping_version"] != MAPPING
-                or fact["accession"] != o["vintage_id"]
-            ):
-                raise IntegrityError("Invalid stored filing proof version or vintage.")
-            if base["cik"] and fact["cik"] != base["cik"]:
-                raise IntegrityError("Filing CIK differs from the SEC observation receipt.")
-            prefix = accession_base(fact["cik"], fact["accession"])
-            names = fact["fetch_ids"]
-            attachments = {}
-            for name, event in sorted(names.items()):
-                if not re.fullmatch(r"[\w-][\w.-]*", name):
-                    raise IntegrityError("Invalid filing document name.")
-                attachments[name] = self.receipt(event, prefix + name)
-            urls = {a["url"] for a in attachments.values()}
-            required = {fact["statement_url"], fact["filing_url"]}
-            if fact.get("instance_url"):
-                required.add(fact["instance_url"])
-            if fact.get("note_url"):
-                required.add(fact["note_url"])
-            if fact.get("locator_kind") == "html_cell":
-                rule = BERKSHIRE_FY2016.get(fact["accession"])
-                statement = attachments.get("R4.htm", {})
-                if (
-                    rule
-                    != (statement.get("sha256"), fact["statement_row"], fact["statement_column"])
-                    or fact.get("mapping_override") != "berkshire_fy2016_total_revenues_v1"
-                    or (fact["cik"], o["period_start"], o["period_end"], fact["line_label"])
-                    != ("1067983", date(2016, 1, 1), date(2016, 12, 31), "Total revenues")
-                ):
-                    raise IntegrityError(
-                        "Reviewed statement cell does not match its pinned mapping."
-                    )
-            elif not fact.get("instance_url"):
-                raise IntegrityError("XBRL filing proof has no instance URL.")
-            if (
-                not required <= urls
-                or datetime.fromisoformat(fact["accepted_at"]) > time
-                or (obs is not None and datetime.fromisoformat(fact["accepted_at"]) != obs)
-                or usable_time(date.fromisoformat(fact["filed"]), obs) != time
-                or Decimal(fact["value_usd"]) != Decimal(f"{fact['raw_lexeme']}e{fact['scale']}")
-                or not re.fullmatch(r"INF|-?\d+", str(fact.get("decimals") or ""))
-                and fact.get("decimals") is not None
-                or not Decimal(fact["value_usd"]).is_finite()
-            ):
-                raise IntegrityError("Invalid filing locator, reported amount or filing timeline.")
-            result.append({**base, **fact, "receipts": attachments})
-        return result or [base]
+            for parent in parents:
+                self.validate_observation(parent)
 
 
 def verify_one(
@@ -232,52 +150,122 @@ def verify_one(
     def finish(status: str) -> Record:
         return {**output, "status": status, "reason_code": status, "explanation": REASONS[status]}
 
+    output.update(
+        inventory_id=None,
+        inventory_state="unknown",
+        selection_state="unresolved",
+        selection_policy_version=POLICY,
+        candidate_trace=[],
+    )
     if row.unit not in UNIT_SCALE:
         return finish("UNIT_MISMATCH")
+    _, ticker, concept, *frequency = row.series_id.split(":")
+    if ticker not in evidence.inventories:
+        evidence.inventories[ticker] = Inventory.load(db, ticker)
+    inventory = evidence.inventories[ticker]
     catalog = db.execute(
         "SELECT passport_id FROM series WHERE series_id=?", [row.series_id]
     ).fetchone()
-    if not catalog:
+    if not inventory and not catalog:
         return finish("UNKNOWN_SERIES")
-    if catalog[0] != "sec-edgar":
+    if catalog and catalog[0] != "sec-edgar":
         raise IntegrityError("Series belongs to an unexpected source.")
-    candidates = records(
+    observations = records(
         db,
-        f"""SELECT *, dense_rank() OVER (ORDER BY {VINTAGE_RANK}) AS priority
-        FROM observation WHERE
-        (series_id,period_start,period_end)=(?,?,?) AND usable_from {comparator} ?
-        ORDER BY priority, vintage_id DESC""",
+        f"""SELECT * FROM observation
+        WHERE (series_id,period_start,period_end)=(?,?,?) AND usable_from {comparator} ?
+        ORDER BY vintage_id""",
         [row.series_id, row.start, row.end, cutoff],
     )
-    if not candidates:
-        return finish("MISSING_REFERENCE")
-    winners = []
-    refs = []
-    for observation in candidates:
-        validated = evidence.references(observation)
-        if observation["priority"] == 1:
-            winners.append(observation)
-            refs.extend(validated)
-    ref = refs[0]
-    output.update(reference=ref, cik=ref["cik"])
-    if any(o["unit"] != "USD" for o in winners):
-        return finish("UNIT_MISMATCH")
-    if winners[0]["derived"]:
-        return finish("REVIEW_DERIVED")
-    known = {(Decimal(r["value_usd"]), r["scope"]) for r in refs if r["value_usd"] is not None}
-    if len(known) > 1:
-        output["reference"] = {"candidates": refs}
-        return finish("REVIEW_AMBIGUOUS")
-    if any(
-        r.get("basis") == "assumed"
-        or not r.get("accepted_at")
-        or r.get("scope") != "consolidated"
-        or (not r.get("context_id") and r.get("locator_kind") != "html_cell")
-        or not r.get("corroborated")
-        or r.get("decimals") is None
-        for r in refs
-    ):
+    for observation in observations:
+        evidence.validate_observation(observation)
+    if inventory is None:
         return finish("REVIEW_EVIDENCE")
+    date_checked = (
+        ((cutoff - timedelta(microseconds=1)) if comparator == "<" else cutoff)
+        .astimezone(ET)
+        .date()
+    )
+    complete = inventory.complete and inventory.start <= row.end and inventory.end >= date_checked
+    output.update(
+        inventory_id=inventory.ident,
+        cik=inventory.manifest["cik"],
+        inventory_state="complete_for_window" if complete else "partial",
+    )
+    candidates = []
+    for filing in inventory.filings:
+        if filing.filed < row.end:
+            continue
+        if filing.accepted is None:
+            if filing.filed <= date_checked:
+                candidates.append(
+                    Candidate(
+                        filing.accession, None, None, ProofState.UNRESOLVED, "MISSING_ACCEPTANCE"
+                    )
+                )
+            continue
+        if filing.usable > cutoff or (comparator == "<" and filing.usable == cutoff):
+            continue
+        cache_key = (
+            inventory.ident,
+            filing.accession,
+            concept,
+            tuple(frequency),
+            row.start,
+            row.end,
+        )
+        if cache_key not in evidence.qualified:
+            evidence.qualified[cache_key] = inspect(
+                inventory, filing, concept, row.start, row.end, frequency == ["annual"]
+            )
+        candidates.append(evidence.qualified[cache_key])
+    accessions = {c.accession for c in candidates}
+    filings = {f.accession: f for f in inventory.filings}
+    direct = {o["vintage_id"] for o in observations if not o["derived"]}
+    for observation in observations:
+        receipt = evidence.receipt(observation["fetch_id"])
+        matched = re.search(r"/CIK(\d{10})/", receipt["url"])
+        if matched and matched[1] != inventory.manifest["cik"]:
+            raise IntegrityError("Observation CIK conflicts with the frozen issuer identity.")
+        official = filings.get(observation["vintage_id"])
+        if official and not observation["derived"] and official.accepted is not None:
+            if observation["observed_at"] is not None and (
+                observation["observed_at"] != official.accepted
+                or observation["usable_from"] != official.usable
+            ):
+                raise IntegrityError("Observation timing conflicts with the submissions receipt.")
+            if official.usable > cutoff or (comparator == "<" and official.usable == cutoff):
+                continue
+        if observation["derived"]:
+            if not direct and not any(c.state == ProofState.QUALIFIED for c in candidates):
+                candidates.append(
+                    Candidate(
+                        observation["vintage_id"],
+                        observation["usable_from"],
+                        None,
+                        ProofState.UNRESOLVED,
+                        "REVIEW_DERIVED",
+                    )
+                )
+        elif observation["vintage_id"] not in accessions:
+            candidates.append(
+                Candidate(
+                    observation["vintage_id"],
+                    observation["usable_from"],
+                    observation["observed_at"],
+                    ProofState.UNRESOLVED,
+                    "UNLISTED_OBSERVATION",
+                )
+            )
+    result = select(candidates, complete=complete)
+    output.update(
+        reference=result.reference,
+        selection_state=result.state,
+        candidate_trace=[c.trace() for c in sorted(candidates, key=lambda c: c.accession)],
+    )
+    if result.reference is None:
+        return finish(result.reason)
+    ref = result.reference
     outcome = score(row.value, row.unit, row.quantum, Decimal(ref["value_usd"]))
     output.update(outcome)
     return finish(str(outcome["status"]))
@@ -285,8 +273,12 @@ def verify_one(
 
 def verify_rows(extract: str | Path, *, project: str | Path = ".", as_of: str) -> Record:
     """Verify a complete CSV in order against one immutable database snapshot."""
+    return verify_bytes(Path(extract).read_bytes(), project=project, as_of=as_of)
+
+
+def verify_bytes(body: bytes, *, project: str | Path = ".", as_of: str) -> Record:
+    """Apply the same verification contract to an in-memory CSV."""
     project = Path(project)
-    body = Path(extract).read_bytes()
     rows = parse_csv(body)
     cutoff, op, tz = parse_cutoff(as_of)
     report: Record = dict(
@@ -298,6 +290,7 @@ def verify_rows(extract: str | Path, *, project: str | Path = ".", as_of: str) -
             timing="sec_conservative_v1",
             calendar="holidays-" + version("holidays"),
             mapping=MAPPING,
+            selection=POLICY,
             rounding="half_even_v1",
             schema=1,
             passport=__version__,
@@ -344,6 +337,7 @@ def verify_rows(extract: str | Path, *, project: str | Path = ".", as_of: str) -
         ArithmeticError,
         duckdb.Error,
         yaml.YAMLError,
+        etree.LxmlError,
     ):
         report["findings"] = [
             dict(

@@ -1,0 +1,50 @@
+[
+  {
+    "captured_at": "2026-12-17T21:43:00.586510+00:00",
+    "compression": "gzip",
+    "content_type": "text/html",
+    "http_status": 200,
+    "raw_path": "a5210413d30b5450798a12dd675346f034c7daf5cebde78a59542d10339aa078.gz",
+    "schema_version": 1,
+    "sha256": "a5210413d30b5450798a12dd675346f034c7daf5cebde78a59542d10339aa078",
+    "source_id": "sec-a5210413d30b5450798a",
+    "uncompressed_bytes": 73317,
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/R2.htm"
+  },
+  {
+    "captured_at": "2026-12-17T21:43:01.215926+00:00",
+    "compression": "gzip",
+    "content_type": "text/html",
+    "http_status": 200,
+    "raw_path": "8c693c835c541e0aad9b2cac498d42f003554a7b70c50f2c993b0efc7b8ad914.gz",
+    "schema_version": 1,
+    "sha256": "8c693c835c541e0aad9b2cac498d42f003554a7b70c50f2c993b0efc7b8ad914",
+    "source_id": "sec-8c693c835c541e0aad9b",
+    "uncompressed_bytes": 72262,
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017023054855/R2.htm"
+  },
+  {
+    "captured_at": "2026-12-17T21:43:02.149729+00:00",
+    "compression": "gzip",
+    "content_type": "text/html",
+    "http_status": 200,
+    "raw_path": "24acfd78a0873fa50518d9d69970492bc9dd037192bba0b9e36306bd22a00ef9.gz",
+    "schema_version": 1,
+    "sha256": "24acfd78a0873fa50518d9d69970492bc9dd037192bba0b9e36306bd22a00ef9",
+    "source_id": "sec-24acfd78a0873fa50518",
+    "uncompressed_bytes": 73334,
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/R2.htm"
+  },
+  {
+    "captured_at": "2026-12-17T21:43:03.028556+00:00",
+    "compression": "gzip",
+    "content_type": "text/html",
+    "http_status": 200,
+    "raw_path": "abba8e50f0efa78eea6735511a7264d423916b83056c926ccf37942e3ac25cb7.gz",
+    "schema_version": 1,
+    "sha256": "abba8e50f0efa78eea6735511a7264d423916b83056c926ccf37942e3ac25cb7",
+    "source_id": "sec-abba8e50f0efa78eea67",
+    "uncompressed_bytes": 77314,
+    "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024118967/R2.htm"
+  }
+]
