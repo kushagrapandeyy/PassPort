@@ -25,3 +25,9 @@
 ## Development baseline · 0.1.0.dev0
 
 The source distribution includes local SEC, Wikimedia and CSV intake, point-in-time Parquet exports, filing vintage comparisons and an optional MCP stdio server. See the [status matrix](docs/status.md) for supported data and review boundaries.
+
+### Unreleased verification benchmark
+
+- Freeze an issuer's local submissions and filing receipts with `passport freeze-inventory`. Verification ranks usable candidates by exact consolidated statement proof and returns review when a more recent candidate remains unresolved.
+- Replay Berkshire and Hertz filing citations with `passport demo`. Use `passport demo --json` for the exact amounts, clocks and receipt hashes.
+- The development benchmark reproduces the Costco cutoff change with six disputed inputs. Human adjudication and an unseen final run remain pending.

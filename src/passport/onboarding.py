@@ -50,7 +50,7 @@ def save_local(account: Path, values: dict[str, str]) -> None:
 
 
 def seed_example(account: Path) -> int:
-    examples = Path(str(files("passport").joinpath("demo_data")))
+    examples = Path(str(files("passport").joinpath("legacy_incident")))
     if not examples.is_dir():
         examples = Path(__file__).resolve().parents[2] / "examples/etsy"
     with watch.store(account) as db:

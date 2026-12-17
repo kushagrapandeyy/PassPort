@@ -21,3 +21,7 @@ contain sensitive data; this scaffold does not encrypt them or manage retention.
 Statistical outcomes are not implemented. The v0.1 design does not issue a statistical
 pass: multiplicity control and a locked holdout remain v0.2 work. Small samples, changing
 source schemas and incorrect timing metadata can invalidate conclusions.
+
+## Verification benchmark v1
+
+The development smoke covers six expanded inputs from one Costco filing event. The original benchmark returned 126 numeric decisions and 58 reviews across 184 rows and missed four accession expectations. The v1 smoke demonstrates the revised cutoff behavior on previously seen data. Current human-adjudicated release coverage is undefined. A returned value is conditional on the completeness and integrity of the declared local inventory. [Current evidence and denominators](docs/verify-benchmark-v1.md)

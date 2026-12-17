@@ -18,7 +18,7 @@ app = typer.Typer(
     no_args_is_help=True,
     help="Retrieve point-in-time financial records and compare their filing evidence.",
     context_settings={"help_option_names": ["-h", "--help"]},
-    epilog="Start with passport pull ETSY --inspection. Run passport COMMAND --help for options.",
+    epilog="Start with passport demo. Run passport COMMAND --help for options.",
 )
 
 
@@ -357,30 +357,23 @@ def demo(
     incident_account: Annotated[
         Path | None, typer.Option(help="Replay the incident in a new local account directory.")
     ] = None,
+    json_output: Annotated[
+        bool, typer.Option("--json", help="Print all six filing receipts.")
+    ] = False,
 ) -> None:
-    """Verify the installation offline by investigating a recorded Etsy filing revision."""
-    from importlib.resources import files
+    """Replay Berkshire and Hertz revenue statement cells from packaged SEC filings offline."""
+    if incident_account is None:
+        from passport.filing_demo_replay import render, replay
 
-    from passport import reconcile
-
-    examples = Path(str(files("passport").joinpath("demo_data")))
-    if not examples.is_dir():  # Editable checkout uses the tracked example directory.
-        examples = Path(__file__).resolve().parents[2] / "examples" / "etsy"
-    earlier = reconcile(examples / "warehouse.csv", examples / "before")
-    later = reconcile(examples / "warehouse.csv", examples / "after")
-    if earlier["matched"] != 1 or len(later["exceptions"]) != 1:
-        raise ValueError("Unexpected results in the installed Etsy sample")
-    issue = later["exceptions"][0]
-    fact = issue["reference"]
-    if issue["reason"] != "VALUE_MISMATCH" or fact["value"] != 624153000:
-        raise ValueError("Unexpected reference value in the installed Etsy sample")
-    typer.echo(
-        "Etsy · warehouse check · quarter ended 2025-09-30\n"
-        f"At {earlier['as_of']}: extract matches USD 678,026,000.\n"
-        f"At {later['as_of']}: {issue['reason']}, filing reports USD {fact['value']:,.0f}.\n"
-        f"Investigate accession {fact['vintage_id']}. Reference is an inspection bundle."
-    )
-    if incident_account is not None:
+        try:
+            report = replay()
+        except (OSError, ValueError) as exc:
+            typer.echo(f"Demo evidence failed: {exc}", err=True)
+            raise typer.Exit(1) from exc
+        typer.echo(json.dumps(report, indent=2) if json_output else render(report))
+    else:
+        if json_output:
+            raise typer.BadParameter("--json applies to the public filing replay")
         from passport.onboarding import seed_example
 
         try:
@@ -465,6 +458,31 @@ def fetch_filing_proof(
         typer.echo(f"Filing proof collection failed: {exc}", err=True)
         raise typer.Exit(1) from exc
     typer.echo(f"Stored {count} filing candidates.")
+
+
+@app.command("freeze-inventory")
+def freeze_inventory(
+    ticker: str,
+    cik: Annotated[str, typer.Option(help="Issuer's SEC central index key.")],
+    start: Annotated[str, typer.Option(help="First filing date (YYYY-MM-DD).")],
+    end: Annotated[str, typer.Option(help="Last filing date (YYYY-MM-DD).")],
+    project: Annotated[Path, typer.Option()] = Path("."),
+) -> None:
+    """Pin the local SEC receipts for this issuer and filing window."""
+    from datetime import date
+
+    import duckdb
+
+    from passport.verify_inventory import materialize_inventory
+
+    try:
+        ident = materialize_inventory(
+            project, ticker, cik, start=date.fromisoformat(start), end=date.fromisoformat(end)
+        )
+    except (ValueError, OSError, KeyError, duckdb.Error) as exc:
+        typer.echo(f"Unable to freeze inventory: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(ident)
 
 
 @app.command()

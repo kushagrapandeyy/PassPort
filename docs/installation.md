@@ -1,6 +1,6 @@
 # Install the CLI, then configure live collection
 
-The one-command POSIX installer in the [quickstart](../README.md) fetches the current public development branch. It needs curl, network access and Python 3.11+ with venv and pip. No sudo or shell startup file changes are needed. The installer verifies the packaged example before switching the active CLI. A successful run prints the absolute executable path and an Etsy value mismatch. The example’s discrepancy is the expected result.
+The POSIX installer in the [quickstart](../README.md) accepts an exact Git revision or a locally built wheel. It needs Python 3.11+ with venv and pip, and network access for dependencies. A successful run prints the verified executable path after replaying Berkshire and Hertz filing receipts. The two historical value differences and incomplete-inventory review are expected. Run `passport demo --json` to inspect source hashes and statement cells offline.
 
 For a reviewed checkout, run `sh install.sh .` to install that exact tree. For repeatable source selection in CI, pin both the installer and source to the same reviewed Git commit. Set PASSPORT_REV to its full SHA first:
 

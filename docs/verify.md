@@ -4,7 +4,7 @@ Use `passport verify` when a warehouse row has an exact fiscal interval and you 
 
 ## Prepare a project
 
-For example, to collect Berkshire revenue and archive the three relevant statements for its FY2016 replay, first configure your SEC contact in the project or export `PASSPORT_USER_AGENT`.
+For example, to collect Berkshire revenue and start an archive for its FY2016 replay, first configure your SEC contact in the project or export `PASSPORT_USER_AGENT`.
 
 ```sh
 passport init research
@@ -13,7 +13,10 @@ for accession in 0001193125-17-056969 0001193125-18-057033 0001193125-19-048926
 do
   passport fetch filing-proof BRK-B "$accession" --cik 1067983 --project research
 done
+passport freeze-inventory BRK-B --cik 1067983 --start 2016-12-31 --end 2019-02-26 --project research
 ```
+
+The three annual filings illustrate the changing citation. Use the pinned submissions history and returned candidate trace to locate any intervening periodic filings needing review. Collect their primary statement receipts, then freeze again. A later unresolved filing blocks a numeric answer. Freezing records the receipts you actually have and can produce a partial inventory.
 
 Review and complete `research/passports/edgar.yaml` under your organization's source declaration process. A fresh installation contains an unsigned draft. Verification applies the same declaration gate as a declared feed. The benchmark uses a separate disposable test project.
 
@@ -29,7 +32,7 @@ passport verify fundamentals.csv --project research --as-of 2019-02-25
 passport verify fundamentals.csv --project research --as-of 2019-02-26 --format md
 ```
 
-The first cutoff selects the FY2017 filing’s comparative value of $223,604 million. At the second cutoff the FY2018 filing reports $215,114 million for the same period. The old input yields `VALUE_MISMATCH` and a signed delta of `8490000000` USD. The filing presents investment and derivative gains separately. The report includes the accounting caveat and the exact consolidated statement cell.
+With a complete archive and proof for all intervening candidates, the first cutoff selects the FY2017 filing’s comparative value of $223,604 million. At the second cutoff the FY2018 filing reports $215,114 million for the same period. The old input yields `VALUE_MISMATCH` and a signed delta of `8490000000` USD. The filing presents investment and derivative gains separately. The report includes the accounting caveat and the exact consolidated statement cell.
 
 A calendar date includes the entire day in New York. To check the instant at which a vintage becomes usable, pass an offset-aware timestamp such as `2019-02-26T05:00:00Z`. The JSON records the boundary and inclusion rule. A receipt can document a retrieval made years later. Eligibility follows the reported SEC acceptance clock and its modeled business-day delay.
 

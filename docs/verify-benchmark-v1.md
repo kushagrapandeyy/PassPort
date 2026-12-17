@@ -31,3 +31,5 @@ Within the same accession inventory, the cutoff-eligible API-only baseline selec
 - `errors.jsonl` retains scoring and infrastructure errors. `benchmark-card.md`, `manifest.json` and `SHA256SUMS` summarize the run and identify its bytes. The portable example retains the stable outputs. Run locally to generate the machine envelope.
 
 The policy calls for 60 events across at least 20 issuers, including a final split of at least 30 events from ten unseen issuers and twelve real mandatory-review cases. These requirements still need source collection, independent human adjudication and a frozen release candidate. The smoke runner currently accepts one inventory window per ticker per materialization. [Scoring policy](../benchmarks/verify/v1/policy.json)
+
+For an isolated replay from the wheel and source archive, use the [distribution recipe](verify-distribution.md). To begin development adjudication, use the [blank source transcription packet](../benchmarks/verify/v1/review/README.md).

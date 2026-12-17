@@ -113,7 +113,7 @@ def inspect_facts(
 
 
 def archive_document(account: Path, base: str) -> tuple[bytes, dict[str, Any]] | None:
-    samples = Path(str(files("passport").joinpath("demo_data")))
+    samples = Path(str(files("passport").joinpath("legacy_incident")))
     if not samples.is_dir():
         samples = Path(__file__).resolve().parents[2] / "examples/etsy"
     sample = json.loads((samples / "filing.json").read_text())

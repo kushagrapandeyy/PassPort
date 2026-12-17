@@ -1,0 +1,143 @@
+[
+  {
+    "cik": "1067983",
+    "accession": "0001193125-17-056969",
+    "form": "10-K",
+    "period_start": "2016-01-01",
+    "period_end": "2016-12-31",
+    "issuer": "Berkshire Hathaway",
+    "input_usd": "223604000000",
+    "sources": {
+      "statement": {
+        "path": "0001193125-17-056969/R4.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312517056969/R4.htm",
+        "sha256": "6f2aa73cfc54553014dcaab4b936c8ad089d7c48dce3353b8069ab7b51dca6bf"
+      },
+      "index": {
+        "path": "0001193125-17-056969/0001193125-17-056969-index.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312517056969/0001193125-17-056969-index.htm",
+        "sha256": "3ed5e7b09e8741a4983bf3559f9f500907dd487988494f49e7e572fbcc490363"
+      }
+    }
+  },
+  {
+    "cik": "1067983",
+    "accession": "0001193125-18-057033",
+    "form": "10-K",
+    "period_start": "2016-01-01",
+    "period_end": "2016-12-31",
+    "issuer": "Berkshire Hathaway",
+    "input_usd": "223604000000",
+    "sources": {
+      "statement": {
+        "path": "0001193125-18-057033/R4.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/R4.htm",
+        "sha256": "103eddbedfd4d16304a14b6c49c38c8e66e62f89a2a4e6299ad18f4e5979d0d7"
+      },
+      "index": {
+        "path": "0001193125-18-057033/0001193125-18-057033-index.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312518057033/0001193125-18-057033-index.htm",
+        "sha256": "6fec21a401ea4670c8a880b20638dcf7d08e1a47c0a9b8384cc7979b21a65ea0"
+      }
+    }
+  },
+  {
+    "cik": "1067983",
+    "accession": "0001193125-19-048926",
+    "form": "10-K",
+    "period_start": "2016-01-01",
+    "period_end": "2016-12-31",
+    "issuer": "Berkshire Hathaway",
+    "input_usd": "223604000000",
+    "sources": {
+      "statement": {
+        "path": "0001193125-19-048926/R4.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/R4.htm",
+        "sha256": "12d2791f2216ea49cd15bd264b9c91e25e2d1d6e47c05ef95d530b984bb6dd5b"
+      },
+      "index": {
+        "path": "0001193125-19-048926/0001193125-19-048926-index.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/0001193125-19-048926-index.htm",
+        "sha256": "8ace08bcbaf2d2a2235b7294bf9d96a30696125d322b8501796b66b65b27c544"
+      },
+      "note": {
+        "path": "0001193125-19-048926/R9.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312519048926/R9.htm",
+        "sha256": "5971d617e4a8b51ca02361d2bb9566284302bbea16c7446cd5730597ec0b33c8"
+      }
+    }
+  },
+  {
+    "cik": "1364479",
+    "accession": "0001364479-14-000006",
+    "form": "10-K",
+    "period_start": "2013-01-01",
+    "period_end": "2013-12-31",
+    "issuer": "Hertz Global Holdings",
+    "input_usd": "10771900000",
+    "sources": {
+      "statement": {
+        "path": "0001364479-14-000006/R4.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447914000006/R4.htm",
+        "sha256": "b5cde8fbee73508e410a4c49bb4fb9dad8a94857f602f068fb3d48272e2a0c73"
+      },
+      "index": {
+        "path": "0001364479-14-000006/0001364479-14-000006-index.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447914000006/0001364479-14-000006-index.htm",
+        "sha256": "eb79b86bfbc34b511e689df8c265ebfab08b3a3e678f9567c0e4239b82fcce26"
+      }
+    }
+  },
+  {
+    "cik": "1364479",
+    "accession": "0001364479-14-000008",
+    "form": "10-K/A",
+    "period_start": "2013-01-01",
+    "period_end": "2013-12-31",
+    "issuer": "Hertz Global Holdings",
+    "input_usd": "10771900000",
+    "sources": {
+      "statement": {
+        "path": "0001364479-14-000008/R4.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447914000008/R4.htm",
+        "sha256": "b5cde8fbee73508e410a4c49bb4fb9dad8a94857f602f068fb3d48272e2a0c73"
+      },
+      "index": {
+        "path": "0001364479-14-000008/0001364479-14-000008-index.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447914000008/0001364479-14-000008-index.htm",
+        "sha256": "6029d9d042f67598926fb7b8613cbdbd1b31c7c301e2ff7ded3cbc2f9b4f5b58"
+      },
+      "amendment": {
+        "path": "0001364479-14-000008/hgh2013form10-ka.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447914000008/hgh2013form10-ka.htm",
+        "sha256": "15fb5ef317b396ec981ad3d815ce096db09f9a5b62832866c6c7f8f04f0565b1"
+      }
+    }
+  },
+  {
+    "cik": "1364479",
+    "accession": "0001364479-15-000013",
+    "form": "10-K",
+    "period_start": "2013-01-01",
+    "period_end": "2013-12-31",
+    "issuer": "Hertz Global Holdings",
+    "input_usd": "10771900000",
+    "sources": {
+      "statement": {
+        "path": "0001364479-15-000013/R4.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447915000013/R4.htm",
+        "sha256": "379a53a4661bc5852355fb6ff576a1d68ec76f3359f790a6cafe4bce31764e3b"
+      },
+      "index": {
+        "path": "0001364479-15-000013/0001364479-15-000013-index.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447915000013/0001364479-15-000013-index.htm",
+        "sha256": "b63f9ae0b88bb09ced5e66835091a2010405e4fac411830b41eb03c04ae528c5"
+      },
+      "note": {
+        "path": "0001364479-15-000013/R10.htm.gz",
+        "url": "https://www.sec.gov/Archives/edgar/data/1364479/000136447915000013/R10.htm",
+        "sha256": "2ddfdebbf64c2ecb20c11b70d1cc4176254f6ee0b2afc1aace819d1618a94e04"
+      }
+    }
+  }
+]
