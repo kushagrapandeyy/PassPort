@@ -51,8 +51,59 @@ def test_prepare_requires_segregated_fresh_destination(tmp_path):
     dest = tmp_path / "packet"
     summary = KIT["prepare"](source, dest)
     assert summary["selected"] == 1 and summary["unfilled"]["presentation"] == 7
-    assert (dest / "reviewer-A.csv").read_bytes() == (dest / "reviewer-B.csv").read_bytes()
+    assert summary["status"] == "event_draw_awaiting_assignments"
+    assert not (dest / "reviewer-A.csv").exists()
     with pytest.raises(ValueError, match="prior transcriptions"):
         KIT["prepare"](source, dest)
     with pytest.raises(ValueError, match="outside"):
         KIT["prepare"](REPO / "in-checkout.csv", tmp_path / "another")
+
+
+def test_segregated_review_assignments(tmp_path):
+    event = proposal("0009999000", 1, "presentation")
+    events = tmp_path / "events.csv"
+    assignments = tmp_path / "assignments.csv"
+
+    def write(path, rows):
+        with path.open("w", newline="") as stream:
+            writer = csv.DictWriter(stream, list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+
+    write(events, [event])
+    first = {
+        "event_id": event["cik"] + "/" + event["change_accession"],
+        "cik": event["cik"],
+        "metric": "revenue",
+        "interval_kind": "annual",
+        "period_start": "2021-01-01",
+        "period_end": "2021-12-31",
+        "cutoff": "2023-05-01",
+        "submitted_text": "120.0",
+        "submitted_unit": "USDm",
+        "rounded_to": "0.1",
+    }
+    second = {**first, "cutoff": "2023-05-02T14:00:00Z"}
+    write(assignments, [first, second])
+    packet = tmp_path / "packet"
+    result = KIT["prepare"](events, packet, assignments)
+    assert result["status"] == "assignments_prepared" and result["assigned_inputs"] == 2
+    assert (packet / "reviewer-A.csv").read_bytes() == (packet / "reviewer-B.csv").read_bytes()
+    with (packet / "reviewer-A.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert {r["comparator"] for r in rows} == {"<", "<="}
+    assert len({r["input_id"] for r in rows}) == 2
+    assert all(not r["reviewer_id"] and not r["expected_outcome"] for r in rows)
+    write(assignments, [second, first])
+    repeat = KIT["prepare"](events, tmp_path / "repeat", assignments)
+    assert repeat["blank_assignment_sheet_sha256"] == result["blank_assignment_sheet_sha256"]
+    for rows, pattern in [
+        ([first, first], "Duplicate"),
+        ([{**first, "event_id": "other"}], "selected event"),
+        ([{**first, "expected_outcome": "MATCH_EXACT"}], "exact neutral"),
+    ]:
+        write(assignments, rows)
+        with pytest.raises(ValueError, match=pattern):
+            KIT["prepare"](events, tmp_path / "invalid", assignments)
+    with pytest.raises(ValueError, match="outside"):
+        KIT["prepare"](events, tmp_path / "invalid", REPO / "assignments.csv")

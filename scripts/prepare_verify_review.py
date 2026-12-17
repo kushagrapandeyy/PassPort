@@ -3,6 +3,7 @@
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 from collections import Counter
@@ -92,9 +93,67 @@ def draw(rows: list[dict[str, str]], seed: str, exposed: set[str]) -> list[dict[
     return sorted(processed, key=lambda r: r["draw_order"])
 
 
-def prepare(source: Path, output: Path) -> dict:
-    for path in (source, output):
-        if path.resolve().is_relative_to(REPO):
+def read_assignments(path: Path, selected: list[dict[str, str]]) -> list[dict[str, str]]:
+    from passport.verify_input import COLUMNS, UNIT_SCALE, parse_csv, parse_cutoff
+
+    fields = (REVIEW / "templates/final-assignments.csv").read_text().strip().split(",")
+    by_event = {row["event_id"]: row for row in selected}
+    assignments = {}
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        if reader.fieldnames != fields:
+            raise ValueError("Use the exact neutral final-assignments.csv header.")
+        for row in reader:
+            if set(row) != set(fields) or any(row[k] is None for k in fields):
+                raise ValueError("Incomplete assignment row.")
+            event = by_event.get(row["event_id"])
+            if event is None or event["cik"] != row["cik"]:
+                raise ValueError("Every assignment must match a selected event and CIK.")
+            if (
+                row["metric"] not in {"revenue", "operating_income"}
+                or row["interval_kind"] not in {"annual", "quarterly"}
+                or row["submitted_unit"] not in UNIT_SCALE
+            ):
+                raise ValueError("Unsupported assignment metric, period kind or unit.")
+            cutoff, comparator, _ = parse_cutoff(row["cutoff"])
+            series = "edgar:ISSUER:" + row["metric"]
+            if row["interval_kind"] == "annual":
+                series += ":annual"
+            csv_text = io.StringIO()
+            writer = csv.writer(csv_text)
+            writer.writerow([*COLUMNS, "rounded_to"])
+            writer.writerow(
+                [
+                    series,
+                    row["period_start"],
+                    row["period_end"],
+                    row["submitted_text"],
+                    row["submitted_unit"],
+                    row["rounded_to"],
+                ]
+            )
+            parse_csv(csv_text.getvalue().encode())
+            identifier = "input-" + digest(
+                json.dumps(row, sort_keys=True, separators=(",", ":")).encode()
+            )
+            if identifier in assignments:
+                raise ValueError("Duplicate neutral assignment.")
+            assignments[identifier] = dict(
+                row,
+                input_id=identifier,
+                effective_cutoff=cutoff.isoformat(),
+                comparator=comparator,
+                original_statement_url=event["original_statement_url"],
+                change_statement_url=event["change_statement_url"],
+            )
+    if not assignments or {r["event_id"] for r in assignments.values()} != set(by_event):
+        raise ValueError("Supply at least one assignment for every selected event.")
+    return [assignments[k] for k in sorted(assignments)]
+
+
+def prepare(source: Path, output: Path, assignments: Path | None = None) -> dict:
+    for path in (source, output, assignments):
+        if path is not None and path.resolve().is_relative_to(REPO):
             raise ValueError("Keep prospective final cases outside the coding checkout.")
     if output.exists():
         raise ValueError("Choose a new review directory to preserve prior transcriptions.")
@@ -105,9 +164,13 @@ def prepare(source: Path, output: Path) -> dict:
     seed = json.loads(policy.read_bytes())["sampling_seed"]
     sampled = draw(read_eligibility(source), seed, exposed)
     selected = [row for row in sampled if row["status"] == "queued"]
+    questions = read_assignments(assignments, selected) if assignments else []
     counts = Counter(row["proposed_event_type"] for row in selected)
     summary = {
         "version": 1,
+        "status": "assignments_prepared" if questions else "event_draw_awaiting_assignments",
+        "assigned_inputs": len(questions),
+        "assignments_sha256": digest(assignments.read_bytes()) if assignments else None,
         "policy_sha256": digest(policy.read_bytes()),
         "eligibility_sha256": digest(source.read_bytes()),
         "development_intake_sha256": digest(intake.read_bytes()),
@@ -127,8 +190,15 @@ def prepare(source: Path, output: Path) -> dict:
         audit.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in sampled))
         summary["eligibility_audit_sha256"] = digest(audit.read_bytes())
         templates = REVIEW / "templates"
-        for name in ("reviewer-A.csv", "reviewer-B.csv"):
-            (stage / name).write_bytes((templates / "independent-transcription.csv").read_bytes())
+        if questions:
+            fields = (templates / "independent-transcription.csv").read_text().strip().split(",")
+            with (stage / "reviewer-A.csv").open("w", newline="", encoding="utf-8") as stream:
+                writer = csv.DictWriter(stream, fields)
+                writer.writeheader()
+                writer.writerows(questions)
+            sheet = (stage / "reviewer-A.csv").read_bytes()
+            (stage / "reviewer-B.csv").write_bytes(sheet)
+            summary["blank_assignment_sheet_sha256"] = digest(sheet)
         (stage / "reconciliation.csv").write_bytes((templates / "reconciliation.csv").read_bytes())
         (stage / "intake-status.json").write_text(json.dumps(summary, indent=2) + "\n")
         stage.rename(output)
@@ -138,10 +208,11 @@ def prepare(source: Path, output: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--eligibility", type=Path, required=True)
+    parser.add_argument("--assignments", type=Path, help="Optional private neutral question CSV.")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
-        result = prepare(args.eligibility, args.out)
+        result = prepare(args.eligibility, args.out, args.assignments)
     except (ValueError, OSError, csv.Error) as exc:
         parser.exit(2, str(exc) + "\n")
     print(json.dumps(result, sort_keys=True))

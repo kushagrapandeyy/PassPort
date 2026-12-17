@@ -35,7 +35,16 @@ Once appointed, the custodian will hold the prospective final cases and labels i
    python scripts/prepare_verify_review.py --eligibility /private/review/final-events.csv --out /private/review/draw-01
    ```
 
-3. Have two people transcribe the queued events independently using the generated sheets. For each fiscal key, compute pre-boundary and exact-boundary labels for both input variants. Record allowed safe outcomes for mandatory reviews. Draw conclusions from the primary documents before comparing transcriptions. Resolve differences against the archived evidence and record the adjudicator and date. Mark unresolved rows disputed.
-4. Freeze the eligibility audit, adjudication files, candidate bytes, corpus hashes and policy hashes under custodian control. Give the scorer access only after recording the candidate package SHA and release policy. The verifier receives inputs and archive only. Run coverage and safety checks on the declared split including reviews. An author-run evaluation must disclose any prior exposure. Future tuning after reveal requires a fresh final split.
+3. This first run creates an **event draw awaiting assignments**. It contains the custodian’s eligibility audit, with proposed categories, and does not issue reviewer sheets. Copy [final-assignments.csv](templates/final-assignments.csv) outside the checkout. Enter at least one row per queued event with its exact event ID and CIK, supported metric and period kind, fiscal dates, cutoff, submitted numeric text, unit and optional rounding quantum. Include each required input variant and pre-boundary or boundary cutoff in separate rows. Preserve the submitted lexical precision. Keep proposed answers and classification decisions out of this file. Run the same draw into a fresh directory with the private assignment file.
+
+   ```sh
+   python scripts/prepare_verify_review.py --eligibility /private/review/final-events.csv \
+     --assignments /private/review/final-assignments.csv --out /private/review/packet-01
+   ```
+
+   The command derives each immutable input ID from the SHA-256 of all ten neutral input fields serialized as compact sorted-key JSON. Changing a question changes its ID. Reordering the source rows leaves both issued sheets byte-identical. The summary records the assignment and blank sheet digests. Verify those before distribution. Give each reviewer their own A or B sheet and access to the source documents. Retain the proposed-category audit with the custodian.
+
+4. Have two people transcribe the assigned inputs independently. Record allowed safe outcomes for mandatory reviews and retain each original sheet. Resolve differences against the archived evidence and record the adjudicator and date. Mark unresolved rows disputed.
+5. Freeze the eligibility audit, adjudication files, candidate bytes, corpus hashes and policy hashes under custodian control. Give the scorer access only after recording the candidate package SHA and release policy. The verifier receives inputs and archive only. Run coverage and safety checks on the declared split including reviews. An author-run evaluation must disclose any prior exposure. Future tuning after reveal requires a fresh final split.
 
 Keep filled sheets local. Never turn a reviewer's pending verdict into an automatic attestation or release approval.
