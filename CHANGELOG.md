@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Verify a fundamentals CSV at a research cutoff using `passport verify` or `passport.verify_rows`. Numeric discrepancies cite filing evidence. Unresolved rows go to review. [Developer preview and benchmark](docs/verify-benchmark.md)
+- Open a persistent local desk with `passport start`. Try an offline practice incident or configure each data and notification service independently.
+
 - Look up GLEIF legal entities and parent relationships from an incident. Enable per-account ntfy delivery with durable retry for opened and escalated incidents.
 
 - Query FRED series by historical vintage using a project-local API key and retain credential-free retrieval evidence.

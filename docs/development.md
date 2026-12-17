@@ -39,6 +39,16 @@ can require network access.
    Their installer diagnostics go to stderr; CLI JSON and MCP protocol stdout must
    remain parseable on the first launch as well as a warm launch.
 
+## Where to change fundamentals verification
+
+| Responsibility | Module | Verification |
+| --- | --- | --- |
+| Terminal and Python entry points | `cli.py` handles arguments, output format and exit codes. The package exports `verify_rows` from `verify.py`. | Exercise both public interfaces in `tests/integration/test_verify.py`. |
+| Collect filing proof | `filing_proof.py` maps accession documents to statement cells, records receipts through the SEC connector and persists candidates in DuckDB. | Replay the pinned statements. Check the accession, context, fiscal period and document hash. |
+| Interpret the submitted CSV | `verify_input.py` parses cutoff dates, validates keys and applies exact decimal scaling and rounding. | Run `tests/unit/test_verify_input.py` for timestamps, scale and half-even ties. |
+| Select and score a reference | `verify.py` applies the declaration gate and validates eligible evidence in a read-only transaction. | Run `tests/integration/test_verify_edges.py` for vintage ties, derived rows, missing proof and large amounts. |
+| Measure coverage | `scripts/replay_verify.py` compares production output with frozen labels under `tests/fixtures/`. | Preserve the original labels and report review outcomes separately. See the [benchmark](verify-benchmark.md). |
+
 ## Verification by change type
 
 | Change | Focused check | Evidence reviewers need |
