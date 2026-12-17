@@ -113,7 +113,7 @@ def proof_errors(ref, candidate, sources):
         bad.append("numeric_column")
     if str(ref.get("decimals")) != str(loc["decimals"]):
         bad.append("decimals")
-    if ref.get("dimensions") != [] or not ref.get("corroborated"):
+    if ref.get("dimensions") != [] or ref.get("corroborated") is not True:
         bad.append("consolidation")
     if Decimal(str(ref.get("value_usd"))) != Decimal(loc["value_usd"]):
         bad.append("value_usd")
@@ -123,12 +123,25 @@ def proof_errors(ref, candidate, sources):
     ):
         bad.append("clock")
     receipts = ref.get("receipts", {})
+    if not isinstance(receipts, dict):
+        return [*bad, "source_receipts"]
     received = {(r["url"], r["sha256"]) for r in receipts.values()}
     known = {(s["url"], s["sha256"]) for s in sources.values() if s.get("sha256")}
     if not received or not received <= known:
         bad.append("source_receipts")
-    required_urls = {ref.get("filing_url"), loc["statement_url"]}
-    if loc.get("locator_kind") != "html_cell":
+    filing_url = (
+        loc["statement_url"].rsplit("/", 1)[0] + "/" + candidate["accession"] + "-index.htm"
+    )
+    if ref.get("filing_url") != filing_url:
+        bad.append("filing_url")
+    kind = loc.get("locator_kind", "xbrl_fact")
+    if ref.get("locator_kind") != kind:
+        bad.append("locator_kind")
+    required_urls = {filing_url, loc["statement_url"]}
+    if kind != "html_cell":
+        instance = sources.get(loc.get("instance_source_id"), {})
+        if not instance or ref.get("instance_url") != instance["url"]:
+            bad.append("instance_url")
         required_urls.add(ref.get("instance_url"))
     if None in required_urls or not required_urls <= {u for u, _ in received}:
         bad.append("missing_source_receipt")

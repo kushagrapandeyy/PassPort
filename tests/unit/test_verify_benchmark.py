@@ -1,5 +1,7 @@
 """The judge uses hand-constructed reports, independently of production selection."""
 
+import json
+import shutil
 import sys
 from copy import deepcopy
 from decimal import Decimal
@@ -9,7 +11,7 @@ import pytest
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-from verify_benchmark_corpus import validate  # noqa: E402
+from verify_benchmark_corpus import validate, validate_records  # noqa: E402
 from verify_benchmark_score import meets, monetary, score  # noqa: E402
 
 
@@ -36,8 +38,10 @@ def example():
         rounded_to=None,
     )
     sources = {k: dict(url=k, sha256=k * 64) for k in ("a", "b", "c")}
+    sources["a"]["url"] = "filing/R3.htm"
+    sources["c"]["url"] = "filing/first-index.htm"
     loc = dict(
-        statement_url="a",
+        statement_url=sources["a"]["url"],
         row=3,
         numeric_column=1,
         row_label="Total revenue",
@@ -75,8 +79,9 @@ def example():
     )
     ref = dict(
         accession="first",
-        statement_url="a",
-        filing_url="c",
+        statement_url=sources["a"]["url"],
+        filing_url=sources["c"]["url"],
+        locator_kind="xbrl_fact",
         instance_url="b",
         statement_row=3,
         statement_column=2,
@@ -224,3 +229,67 @@ def test_smoke_manifest_receipts_and_disputed_denominator():
     corpus = validate(SCRIPTS.parent / "benchmarks/verify/v1/smoke")
     assert len(corpus.tables["sources"]) >= 30
     assert all(r["gradeability"] == "disputed" for r in corpus.tables["labels"].values())
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("instance_url", "filing/R3.htm"),
+        ("filing_url", "b"),
+        ("locator_kind", "html_cell"),
+        ("corroborated", "false"),
+        ("receipts", []),
+    ],
+)
+def test_receipts_must_identify_the_claimed_document(field, value):
+    args = example()
+    args[-1][0][1]["reference"][field] = value
+    report, _, _, errors = score(*args)
+    assert report["proof_completeness"]["count"] == 0
+    assert "wrong_locator" in {e["code"] for e in errors}
+
+
+def test_development_intake_issuer_cannot_enter_final():
+    corpus = validate(SCRIPTS.parent / "benchmarks/verify/v1/smoke")
+    event = next(iter(corpus.tables["events"].values()))
+    event.update(cik="0001279704", split="final")
+    corpus.manifest["counts"]["by_split"] = {"final": 1}
+    with pytest.raises(ValueError, match="seen issuer in final"):
+        validate_records(corpus)
+
+
+def test_qualified_xbrl_locator_requires_context():
+    corpus = validate(SCRIPTS.parent / "benchmarks/verify/v1/smoke")
+    winner = next(k for k in corpus.tables["candidates"].values() if k["locator"])
+    winner["locator"]["context_id"] = None
+    with pytest.raises(ValueError, match="incomplete locator identity"):
+        validate_records(corpus)
+
+
+def test_gradeable_label_requires_its_reviewers_human_agreement(tmp_path):
+    root = tmp_path / "corpus"
+    shutil.copytree(SCRIPTS.parent / "benchmarks/verify/v1/smoke", root)
+    corpus = validate(root)
+    label = next(iter(corpus.tables["labels"].values()))
+    label.update(
+        gradeability="mandatory_review",
+        allowed_review_reasons=["REVIEW_EVIDENCE"],
+        reviewer_ids=["one", "two"],
+    )
+    path = root / "decisions" / (label["decision_id"] + ".json")
+    decision = json.loads(path.read_bytes())
+    decision["reviewers"] = [
+        {"id": "one", "reviewed_at": "2026-12-17"},
+        {"id": "two", "reviewed_at": "2026-12-17", "verdict": "agreed"},
+        {"id": "unrelated", "reviewer_kind": "human", "verdict": "agreed"},
+    ]
+    path.write_text(json.dumps(decision))
+    with pytest.raises(ValueError, match="documented human"):
+        validate_records(corpus)
+    decision["reviewers"][0].update(reviewer_kind="human", verdict="disagreed")
+    path.write_text(json.dumps(decision))
+    with pytest.raises(ValueError, match="documented human"):
+        validate_records(corpus)
+    decision["reviewers"][0]["verdict"] = "agreed"
+    path.write_text(json.dumps(decision))
+    validate_records(corpus)

@@ -211,6 +211,9 @@ def validate_records(c):
                 submitted.setdefault((cik, accession), metadata) == metadata,
                 "inconsistent SEC submissions metadata",
             )
+    development_ciks = set(c.policy["development_ciks"])
+    leads = SCHEMA.parent / "review/discovery/development-leads.jsonl"
+    development_ciks.update(read_json(line)["cik"] for line in leads.read_bytes().splitlines())
     issuer_splits = {}
     episode_splits = {}
     event_groups = set()
@@ -228,7 +231,7 @@ def validate_records(c):
             "overlapping split",
         )
         require(
-            e["split"] != "final" or e["cik"] not in c.policy["development_ciks"],
+            e["split"] != "final" or e["cik"] not in development_ciks,
             "seen issuer in final",
         )
         group = e["cik"], e["change_accession"]
@@ -308,6 +311,17 @@ def validate_records(c):
             require(
                 loc["period_start"] == f["period_start"] and loc["period_end"] == f["period_end"],
                 "locator interval mismatch",
+            )
+            kind = loc.get("locator_kind", "xbrl_fact")
+            require(
+                kind == "html_cell"
+                or (
+                    kind == "xbrl_fact"
+                    and all(
+                        loc.get(k) for k in ("instance_source_id", "namespace", "tag", "context_id")
+                    )
+                ),
+                "incomplete locator identity",
             )
             for sid in filter(None, (loc["statement_source_id"], loc["instance_source_id"])):
                 require(
@@ -392,9 +406,19 @@ def validate_records(c):
             )
             require(seen_gold.setdefault(sid, truth) == truth, "contradictory selection labels")
             reviewers = decision.get("reviewers", [])
+            ids = set(label["reviewer_ids"])
+            documented = {r.get("id") for r in reviewers}
             require(
-                len(set(label["reviewer_ids"])) >= 2
-                and any(r.get("reviewer_kind") == "human" for r in reviewers),
+                len(ids) >= 2
+                and ids
+                <= {r.get("id") for r in reviewers if r.get("reviewed_at") and r.get("verdict")}
+                and len(documented) == len(reviewers)
+                and any(
+                    r.get("id") in ids
+                    and r.get("reviewer_kind") == "human"
+                    and r.get("verdict") == "agreed"
+                    for r in reviewers
+                ),
                 "accepted label requires documented human and independent review",
             )
         if label["gradeability"] == "numeric":
