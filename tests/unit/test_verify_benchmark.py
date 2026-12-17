@@ -293,3 +293,28 @@ def test_gradeable_label_requires_its_reviewers_human_agreement(tmp_path):
     decision["reviewers"][0]["verdict"] = "agreed"
     path.write_text(json.dumps(decision))
     validate_records(corpus)
+
+
+def test_verifier_receipts_survive_withholding_adjudication(tmp_path):
+    from verify_benchmark_runtime import execute, materialize, offline
+
+    root = SCRIPTS.parent / "benchmarks/verify/v1/smoke"
+    tables = validate(root).tables
+    inputs, sources, inventories = (tables[name] for name in ("inputs", "sources", "inventory"))
+    evidence = tmp_path / "evidence"
+    for relative in {
+        "fixture-edgar.yaml",
+        *(s["raw_path"] for s in sources.values() if s["raw_path"]),
+    }:
+        destination = evidence / relative
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / relative, destination)
+    runs = []
+    with offline():
+        for number, sidecar in enumerate((root, evidence)):
+            project = tmp_path / f"archive-{number}"
+            ids = materialize(project, sidecar, inputs, sources, inventories)
+            results, errors = execute(inputs, project, ids)
+            assert not errors and len(results) == 6
+            runs.append(results)
+    assert runs[0] == runs[1]
