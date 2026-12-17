@@ -107,3 +107,13 @@ def test_no_inventory_abstains_without_asserting_reference(project, tmp_path):
     report = verify_bytes(csv(), project=path, as_of=BEFORE)
     assert report["rows"][0]["status"] == "REVIEW_EVIDENCE"
     assert report["rows"][0]["reference"] is None
+
+
+def test_refreeze_preserves_both_inventory_versions(tmp_path):
+    path = tmp_path / "history.duckdb"
+    with open_store(path) as db:
+        first = freeze(db, "COST", CIK, date(2023, 1, 1), date(2024, 1, 1))
+        second = freeze(db, "COST", CIK, date(2023, 1, 1), date(2024, 2, 1))
+        assert db.execute("SELECT inventory_id FROM verify_inventory").fetchone() == (second,)
+        ids = db.execute("SELECT inventory_id FROM verify_inventory_history").fetchall()
+        assert set(ids) == {(first,), (second,)}

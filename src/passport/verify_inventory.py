@@ -217,6 +217,20 @@ def freeze(db: duckdb.DuckDBPyConnection, ticker: str, cik: str, start: date, en
     Inventory(db, manifest, ident)
     db.execute(DDL)
     db.execute(
+        "CREATE TABLE IF NOT EXISTS verify_inventory_history "
+        "(inventory_id TEXT PRIMARY KEY, ticker TEXT NOT NULL, manifest JSON NOT NULL)"
+    )
+    # Preserve a project's existing active inventory on its first freeze after upgrading.
+    db.execute(
+        "INSERT INTO verify_inventory_history SELECT inventory_id,ticker,manifest "
+        "FROM verify_inventory WHERE ticker=? ON CONFLICT DO NOTHING",
+        [ticker],
+    )
+    db.execute(
+        "INSERT INTO verify_inventory_history VALUES (?,?,?) ON CONFLICT DO NOTHING",
+        [ident, ticker, json.dumps(manifest)],
+    )
+    db.execute(
         "INSERT OR REPLACE INTO verify_inventory VALUES (?,?,?)",
         [ticker, ident, json.dumps(manifest)],
     )

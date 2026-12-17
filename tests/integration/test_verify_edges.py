@@ -283,3 +283,95 @@ def test_ingest_emits_reviewed_table_proof_when_instance_is_unavailable(project)
     )
     (row,) = verify_rows(csv, project=project, as_of="2019-02-26")["rows"]
     assert row["status"] == "VALUE_MISMATCH" and row["delta_usd"] == "8490000000"
+
+
+def replace_capture(db, root, suffix, transform, *, headers=None):
+    url, path = db.execute(
+        "SELECT url,body_path FROM fetch_event JOIN content_blob USING(blob_hash) "
+        "WHERE ends_with(url,?) ORDER BY response_received_at DESC LIMIT 1",
+        [suffix],
+    ).fetchone()
+    stamp = datetime(2026, 2, 1, tzinfo=UTC)
+    record_fetch(
+        db,
+        root / ".passport/raw",
+        body=transform(Path(path).read_bytes()),
+        source_id="sec-edgar",
+        url=url,
+        requested_at=stamp,
+        response_received_at=stamp,
+        http_status=200,
+        response_headers=headers or {},
+        client_label="explicit synthetic archive mutation",
+    )
+
+
+def freeze_replacement(db):
+    from passport.verify_inventory import freeze
+
+    freeze(db, "TEST", "1", date(2010, 1, 1), date(2025, 12, 30))
+
+
+def test_corrupt_compressed_receipt_on_second_row_invalidates_entire_run(project):
+    from passport.verify import verify_bytes
+
+    seed(project)
+    with open_store(project / ".passport/passport.duckdb") as db:
+        replace_capture(
+            db, project, "/test.xml", lambda _: b"corrupt", headers={"content-encoding": "gzip"}
+        )
+        freeze_replacement(db)
+    report = verify_bytes(
+        b"series_id,period_start,period_end,value,unit\n"
+        b"edgar:OTHER:revenue,2023-01-01,2023-03-31,3,USD\n"
+        b"edgar:TEST:revenue:annual,2023-01-01,2023-12-31,3,USD\n",
+        project=project,
+        as_of="2024-02-22",
+    )
+    assert report["run_status"] == "INVALID"
+    assert report["rows"] == [] and report["counts"]["checked"] == 0
+
+
+def test_unmatched_independent_context_supersedes_cached_proof(project):
+    seed(project)
+    with open_store(project / ".passport/passport.duckdb") as db:
+        replace_capture(db, project, "/test.xml", lambda b: b.replace(b"2023-01-01", b"2023-01-02"))
+        freeze_replacement(db)
+    (row,) = run(project)["rows"]
+    assert row["status"] == "REVIEW_EVIDENCE"
+    assert row["reference"] is None and row["candidate_trace"][0]["reason_code"] == "UNPROVEN_CELL"
+
+
+def test_missing_required_submissions_page_bounds_no_winner(project):
+    seed(project)
+
+    def add_page(b):
+        data = json.loads(b)
+        data["filings"]["files"] = [
+            dict(
+                name="CIK0000000001-submissions-001.json",
+                filingCount=1,
+                filingFrom="2024-02-16",
+                filingTo="2024-02-22",
+            )
+        ]
+        return json.dumps(data).encode()
+
+    with open_store(project / ".passport/passport.duckdb") as db:
+        replace_capture(db, project, "CIK0000000001.json", add_page)
+        freeze_replacement(db)
+    (row,) = run(project)["rows"]
+    assert row["inventory_state"] == "partial"
+    assert row["reference"] is None and row["status"] == "REVIEW_EVIDENCE"
+
+
+def test_quarterly_form_can_present_a_proven_annual_primary_column(project):
+    seed(project)
+    with open_store(project / ".passport/passport.duckdb") as db:
+        for name in ["CIK0000000001.json", "-index.htm"]:
+            replace_capture(db, project, name, lambda b: b.replace(b"10-K", b"10-Q"))
+        freeze_replacement(db)
+    (row,) = run(project)["rows"]
+    assert row["status"] == "MATCH_EXACT"
+    assert row["reference"]["form"] == "10-Q"
+    assert row["reference"]["period_start"] == "2023-01-01"

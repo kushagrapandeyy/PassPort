@@ -43,6 +43,18 @@ with socket.socket() as s:
     else:
         raise RuntimeError("network sandbox failed")
 PY
+"${deny[@]}" "$tmp/env/bin/passport" demo --json > "$out/demo.json"
+"$py" - "$out/demo.json" <<'PYCODE'
+import json
+import sys
+from pathlib import Path
+demo = json.loads(Path(sys.argv[1]).read_bytes())
+assert len(demo["receipts"]) == 6
+assert [row["delta_usd"] for row in demo["receipts"] if row["status"] == "VALUE_MISMATCH"] == [
+    "8490000000", "-3100000"
+]
+PYCODE
+git -C "$root" rev-parse HEAD > "$out/checkout.sha"
 shasum -a 256 "$dist" "$lock" > "$out/distribution.sha256"
 "${deny[@]}" "$py" "$root/scripts/benchmark_verify.py" \
   --corpus "$corpus" --split "$split" --output-dir "$out/benchmark" --check
