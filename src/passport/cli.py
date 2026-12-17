@@ -443,3 +443,53 @@ def start(
 
     directory = account if account else Path.home() / ".local" / "share" / "passport" / "personal"
     launch_desk(directory.resolve(), port, launch, False)
+
+
+@fetch_app.command("filing-proof")
+def fetch_filing_proof(
+    ticker: str,
+    accession: str,
+    cik: Annotated[int, typer.Option()],
+    concept: Annotated[str, typer.Option()] = "revenue",
+    project: Annotated[Path, typer.Option()] = Path("."),
+) -> None:
+    """Collect consolidated statement proof for an ingested SEC accession."""
+    import duckdb
+    from lxml import etree
+
+    from passport.filing_proof import collect_proof
+
+    try:
+        count = collect_proof(project, ticker, concept, accession, cik)
+    except (ValueError, OSError, KeyError, duckdb.Error, etree.XMLSyntaxError) as exc:
+        typer.echo(f"Filing proof collection failed: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(f"Stored {count} filing candidates.")
+
+
+@app.command()
+def verify(
+    csv: Path,
+    as_of: Annotated[str, typer.Option(help="Eastern calendar date or offset-aware timestamp.")],
+    project: Annotated[Path, typer.Option()] = Path("."),
+    format: Annotated[str, typer.Option(help="json or md")] = "json",
+) -> None:
+    """Check submitted fundamentals against eligible local SEC filing evidence."""
+    from passport.verify import markdown, verify_rows
+    from passport.verify_input import InputError
+
+    if format not in {"json", "md"}:
+        raise typer.BadParameter("Choose json or md.", param_hint="--format")
+    try:
+        report = verify_rows(csv, project=project, as_of=as_of)
+    except InputError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(2) from exc
+    except OSError as exc:
+        typer.echo("Unable to read the input CSV.", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(markdown(report).rstrip() if format == "md" else json.dumps(report, indent=2))
+    if report["run_status"] != "OK":
+        raise typer.Exit(1)
+    if any(not r["status"].startswith("MATCH_") for r in report["rows"]):
+        raise typer.Exit(3)

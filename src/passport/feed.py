@@ -17,14 +17,15 @@ from passport.passport_.schema import Passport
 
 # Explicit tie break: prefer directly reported values at the same usable instant,
 # then later observed filings, then the stable vintage key.
-SELECTION = """
+VINTAGE_RANK = "usable_from DESC, derived ASC, observed_at DESC NULLS LAST"
+SELECTION = f"""
 SELECT o.*, f.url AS source_url, f.blob_hash, f.response_received_at AS retrieved_at,
        f.source_id
 FROM observation o JOIN fetch_event f USING (fetch_id)
 WHERE series_id IN (SELECT unnest(?)) AND usable_from <= ?
 QUALIFY row_number() OVER (
     PARTITION BY series_id, period_start, period_end
-    ORDER BY usable_from DESC, derived ASC, observed_at DESC NULLS LAST,
+    ORDER BY {VINTAGE_RANK},
         CASE WHEN f.source_id='wikimedia-pageviews' THEN f.response_received_at END DESC,
         vintage_id DESC
 ) = 1

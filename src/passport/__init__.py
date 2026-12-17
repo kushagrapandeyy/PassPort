@@ -7,3 +7,4 @@ from passport.project import Feed as Feed
 from passport.project import Project as Project
 from passport.reconcile import reconcile as reconcile
 from passport.render import read_bundle as read_bundle
+from passport.verify import verify_rows as verify_rows
